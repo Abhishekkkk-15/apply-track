@@ -1,6 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { LogOut, Menu, Plus, Search } from "lucide-react";
+import { Link } from "react-router-dom";
+import { LogOut, Menu, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useIntegrations } from "@/features/integrations/api";
 import { useCurrentUser, useLogout } from "@/lib/auth";
@@ -16,35 +15,15 @@ export function Header({ onOpenMobileNav, onAddApplication }: HeaderProps) {
   const { data: user } = useCurrentUser();
   const { data: integrations } = useIntegrations();
   const logout = useLogout();
-  const navigate = useNavigate();
-  const [query, setQuery] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
 
   const gmailConnected = integrations?.some((i) => i.provider === "gmail" && i.status === "connected");
   const sheetsConnected = integrations?.some(
     (i) => i.provider === "google_sheets" && i.status === "connected",
   );
 
-  useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        inputRef.current?.focus();
-      }
-    }
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  function handleSearchSubmit(e: FormEvent) {
-    e.preventDefault();
-    const trimmed = query.trim();
-    navigate(trimmed ? `/applications?search=${encodeURIComponent(trimmed)}` : "/applications");
-  }
-
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-border/70 bg-background/90 px-4 backdrop-blur-md sm:px-6">
-      <div className="flex min-w-0 flex-1 items-center gap-3">
+      <div className="flex items-center gap-3">
         <Button
           type="button"
           variant="ghost"
@@ -55,24 +34,6 @@ export function Header({ onOpenMobileNav, onAddApplication }: HeaderProps) {
         >
           <Menu />
         </Button>
-
-        <form
-          onSubmit={handleSearchSubmit}
-          className="flex w-full max-w-md items-center gap-2 rounded border border-input/70 bg-background px-2.5 py-1.5 text-muted-foreground focus-within:border-primary"
-        >
-          <Search className="size-3.5 shrink-0" />
-          <input
-            ref={inputRef}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search companies or roles..."
-            className="w-full bg-transparent text-xs text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
-          />
-          <kbd className="hidden rounded border border-border bg-surface-high px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-block">
-            ⌘K
-          </kbd>
-        </form>
       </div>
 
       <div className="flex items-center gap-2.5">
