@@ -348,25 +348,25 @@ export function ApplicationsPage() {
         <ApplicationsKanban items={items} />
       ) : (
         <Card className="w-full overflow-hidden border-border/70 shadow-none">
-          <Table className="w-full">
+          <Table className="w-full table-fixed">
             <TableHeader>
               <TableRow className="bg-surface-subtle hover:bg-surface-subtle">
-                <TableHead className="text-[10px] uppercase tracking-wider">
+                <TableHead className="w-[42%] text-[10px] uppercase tracking-wider">
                   Company &amp; Role
                 </TableHead>
-                <TableHead className="text-[10px] uppercase tracking-wider">
+                <TableHead className="w-[18%] text-[10px] uppercase tracking-wider">
                   Stage / Status
                 </TableHead>
-                <TableHead className="hidden text-[10px] uppercase tracking-wider sm:table-cell">
+                <TableHead className="hidden w-[13%] text-[10px] uppercase tracking-wider sm:table-cell">
                   Applied Date
                 </TableHead>
-                <TableHead className="hidden text-[10px] uppercase tracking-wider lg:table-cell">
+                <TableHead className="hidden w-[14%] text-[10px] uppercase tracking-wider lg:table-cell">
                   Capture Source
                 </TableHead>
-                <TableHead className="hidden text-[10px] uppercase tracking-wider md:table-cell">
+                <TableHead className="hidden w-[13%] text-[10px] uppercase tracking-wider md:table-cell">
                   Follow-up
                 </TableHead>
-                <TableHead className="text-right text-[10px] uppercase tracking-wider">
+                <TableHead className="w-[88px] text-right text-[10px] uppercase tracking-wider">
                   Actions
                 </TableHead>
               </TableRow>
