@@ -1,0 +1,60 @@
+from datetime import datetime
+from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict
+
+from app.shared.enums import ApplicationStatus, JobSource
+
+
+class ApplicationCreate(BaseModel):
+    job_id: UUID
+    status: ApplicationStatus = ApplicationStatus.APPLIED
+    applied_at: datetime | None = None
+    source: JobSource = JobSource.MANUAL
+    external_reference: str | None = None
+    notes: str | None = None
+    follow_up_at: datetime | None = None
+
+
+class ApplicationUpdate(BaseModel):
+    status: ApplicationStatus | None = None
+    applied_at: datetime | None = None
+    external_reference: str | None = None
+    notes: str | None = None
+    follow_up_at: datetime | None = None
+
+
+class JobSummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    title: str
+    job_url: str | None = None
+    location: str | None = None
+
+
+class CompanySummary(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    name: str
+    website: str | None = None
+
+
+class ApplicationListItem(BaseModel):
+    id: UUID
+    job: JobSummary
+    company: CompanySummary | None
+    status: str
+    source: str
+    applied_at: datetime | None
+    follow_up_at: datetime | None
+    last_activity_at: datetime
+    created_at: datetime
+    updated_at: datetime
+
+
+class ApplicationDetailResponse(ApplicationListItem):
+    external_reference: str | None
+    notes: str | None
+    job_description: str | None = None

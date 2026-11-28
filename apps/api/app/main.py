@@ -1,0 +1,107 @@
+import asyncio
+from collections.abc import Awaitable, Callable
+
+from fastapi import APIRouter, Depends, FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from redis.asyncio import from_url as redis_from_url
+from sqlalchemy import text
+
+from app.core.config import get_settings
+from app.core.database import async_session_factory
+from app.core.logging import configure_logging
+from app.modules.analytics.router import router as analytics_router
+from app.modules.applications.router import router as applications_router
+from app.modules.auth.router import router as auth_router
+from app.modules.companies.router import router as companies_router
+from app.modules.integrations.gmail.review_router import router as email_review_router
+from app.modules.integrations.gmail.router import router as gmail_router
+from app.modules.integrations.google_sheets.router import router as sheets_router
+from app.modules.integrations.router import router as integrations_router
+from app.modules.jobs.router import router as jobs_router
+from app.modules.reminders.router import router as reminders_router
+from app.shared.exceptions import register_exception_handlers
+from app.shared.schemas import HealthResponse
+
+ProbeFn = Callable[[], Awaitable[bool]]
+
+
+async def check_database() -> bool:
+    """Probe PostgreSQL connectivity."""
+    try:
+        async with async_session_factory() as session:
+            await asyncio.wait_for(session.execute(text("SELECT 1")), timeout=2.0)
+        return True
+    except Exception:
+        return False
+
+
+async def check_redis() -> bool:
+    """Probe Redis connectivity."""
+    settings = get_settings()
+    client = redis_from_url(settings.redis_url, socket_connect_timeout=2.0, socket_timeout=2.0)
+    try:
+        await client.ping()
+        return True
+    except Exception:
+        return False
+    finally:
+        await client.aclose()
+
+
+def get_health_probes() -> tuple[ProbeFn, ProbeFn]:
+    """Dependency provider for health probes (overridable in tests)."""
+    return check_database, check_redis
+
+
+def create_app() -> FastAPI:
+    """Application factory for the ApplyTrack modular monolith."""
+    settings = get_settings()
+    configure_logging(debug=settings.debug)
+
+    app = FastAPI(
+        title=settings.app_name,
+        version="0.1.0",
+        docs_url=f"{settings.api_prefix}/docs",
+        openapi_url=f"{settings.api_prefix}/openapi.json",
+    )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[settings.frontend_url],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    register_exception_handlers(app)
+
+    api_router = APIRouter(prefix=settings.api_prefix)
+
+    @api_router.get("/health", response_model=HealthResponse, tags=["system"])
+    async def health_check(
+        probes: tuple[ProbeFn, ProbeFn] = Depends(get_health_probes),
+    ) -> HealthResponse:
+        db_probe, redis_probe = probes
+        db_ok, redis_ok = await asyncio.gather(db_probe(), redis_probe())
+        overall = "ok" if (db_ok and redis_ok) else "degraded"
+        return HealthResponse(
+            status=overall,
+            database="ok" if db_ok else "unavailable",
+            redis="ok" if redis_ok else "unavailable",
+        )
+
+    api_router.include_router(auth_router)
+    api_router.include_router(companies_router)
+    api_router.include_router(jobs_router)
+    api_router.include_router(applications_router)
+    api_router.include_router(reminders_router)
+    api_router.include_router(analytics_router)
+    api_router.include_router(integrations_router)
+    api_router.include_router(sheets_router)
+    api_router.include_router(gmail_router)
+    api_router.include_router(email_review_router)
+    app.include_router(api_router)
+    return app
+
+
+app = create_app()
