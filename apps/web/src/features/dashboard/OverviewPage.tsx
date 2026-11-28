@@ -13,6 +13,7 @@ import {
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatDate } from "@/lib/utils";
 import {
   useApplicationTrends,
@@ -25,9 +26,9 @@ import { JobFormModal } from "../jobs/JobFormModal";
 export function OverviewPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const { data: overview, isLoading, isError } = useOverviewAnalytics();
-  const { data: reminders } = useReminders();
-  const { data: trends } = useApplicationTrends("week");
-  const { data: sources } = useSourcePerformance();
+  const { data: reminders, isLoading: remindersLoading } = useReminders();
+  const { data: trends, isLoading: trendsLoading } = useApplicationTrends("week");
+  const { data: sources, isLoading: sourcesLoading } = useSourcePerformance();
 
   const metrics = [
     { label: "Total Applications", value: overview?.total_applications ?? 0, icon: Briefcase },
@@ -68,9 +69,13 @@ export function OverviewPage() {
                 <span className="text-xs font-medium">{label}</span>
                 <Icon className="size-3.5" />
               </div>
-              <p className="text-2xl font-semibold tracking-tight tabular-nums text-foreground">
-                {isLoading ? "…" : value}
-              </p>
+              {isLoading ? (
+                <Skeleton className="h-8 w-14" />
+              ) : (
+                <p className="text-2xl font-semibold tracking-tight tabular-nums text-foreground">
+                  {value}
+                </p>
+              )}
             </CardContent>
           </Card>
         ))}
@@ -82,7 +87,13 @@ export function OverviewPage() {
             <CardTitle>Recent Activity</CardTitle>
           </CardHeader>
           <CardContent>
-            {!overview?.recent_activity.length ? (
+            {isLoading ? (
+              <div className="flex flex-col gap-3">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-5/6" />
+                <Skeleton className="h-4 w-4/6" />
+              </div>
+            ) : !overview?.recent_activity.length ? (
               <p className="text-sm text-muted-foreground">No recent application events yet.</p>
             ) : (
               <ul className="flex flex-col gap-3">
@@ -110,7 +121,12 @@ export function OverviewPage() {
             <CalendarClock className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            {!reminders?.length ? (
+            {remindersLoading ? (
+              <div className="flex flex-col gap-3">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-3/4" />
+              </div>
+            ) : !reminders?.length ? (
               <p className="text-sm text-muted-foreground">No upcoming follow-up reminders.</p>
             ) : (
               <ul className="flex flex-col gap-3">
@@ -139,7 +155,13 @@ export function OverviewPage() {
             <CardTitle>Weekly Application Trends</CardTitle>
           </CardHeader>
           <CardContent>
-            {!trends?.length ? (
+            {trendsLoading ? (
+              <div className="flex flex-col gap-2.5">
+                <Skeleton className="h-3 w-full" />
+                <Skeleton className="h-3 w-4/5" />
+                <Skeleton className="h-3 w-3/5" />
+              </div>
+            ) : !trends?.length ? (
               <p className="text-sm text-muted-foreground">No trend data yet.</p>
             ) : (
               <div className="flex flex-col gap-2.5">
@@ -167,7 +189,12 @@ export function OverviewPage() {
             <CardTitle>Source Performance</CardTitle>
           </CardHeader>
           <CardContent>
-            {!sources?.length ? (
+            {sourcesLoading ? (
+              <div className="flex flex-col gap-3">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-2/3" />
+              </div>
+            ) : !sources?.length ? (
               <p className="text-sm text-muted-foreground">No source metrics yet.</p>
             ) : (
               <div className="flex flex-col gap-3 text-sm">

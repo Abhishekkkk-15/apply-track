@@ -5,6 +5,7 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Select,
   SelectContent,
@@ -151,11 +152,15 @@ export function ApplicationsPage() {
               </TableHeader>
               <TableBody>
                 {isLoading ? (
-                  <TableRow>
-                    <TableCell colSpan={11} className="py-8 text-center text-muted-foreground">
-                      Loading applications...
-                    </TableCell>
-                  </TableRow>
+                  Array.from({ length: 5 }).map((_, idx) => (
+                    <TableRow key={idx}>
+                      {Array.from({ length: 11 }).map((__, colIdx) => (
+                        <TableCell key={colIdx}>
+                          <Skeleton className="h-4 w-24" />
+                        </TableCell>
+                      ))}
+                    </TableRow>
+                  ))
                 ) : !data?.items.length ? (
                   <TableRow>
                     <TableCell colSpan={11} className="py-8 text-center text-muted-foreground">

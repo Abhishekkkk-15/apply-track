@@ -3,6 +3,8 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 import { formatDate } from "@/lib/utils";
 import {
   useConnectGmail,
@@ -37,7 +39,19 @@ export function IntegrationsPage() {
         </div>
       )}
       {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading integrations...</p>
+        <div className="grid gap-6 md:grid-cols-3">
+          {Array.from({ length: 3 }).map((_, idx) => (
+            <Card key={idx}>
+              <CardHeader>
+                <Skeleton className="h-5 w-32" />
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-8 w-28" />
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       ) : (
         <div className="grid gap-6 md:grid-cols-3">
           <Card>
@@ -75,6 +89,7 @@ export function IntegrationsPage() {
                     }
                     disabled={syncSheets.isPending}
                   >
+                    {syncSheets.isPending && <Spinner data-icon="inline-start" />}
                     Sync Now
                   </Button>
                   <Button
@@ -120,6 +135,7 @@ export function IntegrationsPage() {
                     onClick={() => syncGmail.mutate()}
                     disabled={syncGmail.isPending}
                   >
+                    {syncGmail.isPending && <Spinner data-icon="inline-start" />}
                     Sync Now
                   </Button>
                   <Button

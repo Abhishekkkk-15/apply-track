@@ -1,4 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
+import { Spinner } from "@/components/ui/spinner";
 import { useCurrentUser } from "@/lib/auth";
 
 export function ProtectedRoute() {
@@ -6,8 +7,9 @@ export function ProtectedRoute() {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground">
-        Loading workspace...
+      <div className="flex min-h-screen items-center justify-center gap-2 bg-background text-sm text-muted-foreground">
+        <Spinner />
+        <span>Loading workspace...</span>
       </div>
     );
   }

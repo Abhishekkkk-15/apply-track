@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
   TableBody,
@@ -40,11 +41,15 @@ export function CompaniesPage() {
           </TableHeader>
           <TableBody>
             {isLoading ? (
-              <TableRow>
-                <TableCell colSpan={4} className="py-8 text-center text-muted-foreground">
-                  Loading companies...
-                </TableCell>
-              </TableRow>
+              Array.from({ length: 4 }).map((_, idx) => (
+                <TableRow key={idx}>
+                  {Array.from({ length: 4 }).map((__, colIdx) => (
+                    <TableCell key={colIdx}>
+                      <Skeleton className="h-4 w-28" />
+                    </TableCell>
+                  ))}
+                </TableRow>
+              ))
             ) : !data?.items.length ? (
               <TableRow>
                 <TableCell colSpan={4} className="py-8 text-center text-muted-foreground">

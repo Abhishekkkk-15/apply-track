@@ -7,6 +7,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import { useConfigureSheets } from "./api";
 
 interface SheetsConfigModalProps {
@@ -67,6 +68,7 @@ export function SheetsConfigModal({ open, onClose }: SheetsConfigModalProps) {
               Cancel
             </Button>
             <Button type="submit" disabled={configure.isPending}>
+              {configure.isPending && <Spinner data-icon="inline-start" />}
               {configure.isPending ? "Saving..." : "Save Configuration"}
             </Button>
           </div>

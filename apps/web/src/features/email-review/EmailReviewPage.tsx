@@ -3,6 +3,8 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Select,
   SelectContent,
@@ -25,7 +27,20 @@ export function EmailReviewPage() {
   return (
     <PageContainer title="Email Review">
       {isLoading ? (
-        <p className="text-sm text-muted-foreground">Loading review queue...</p>
+        <div className="flex flex-col gap-4">
+          {Array.from({ length: 2 }).map((_, idx) => (
+            <Card key={idx}>
+              <CardHeader>
+                <Skeleton className="h-5 w-64" />
+                <Skeleton className="h-3 w-40" />
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-9 w-72" />
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       ) : !emails?.length ? (
         <Card>
           <CardContent className="py-8 text-center text-sm text-muted-foreground">
@@ -85,7 +100,8 @@ export function EmailReviewPage() {
                         })
                       }
                     >
-                      Link & Confirm
+                      {matchEmail.isPending && <Spinner data-icon="inline-start" />}
+                      Link &amp; Confirm
                     </Button>
                     <Button
                       size="sm"

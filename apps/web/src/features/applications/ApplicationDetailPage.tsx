@@ -4,6 +4,8 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Spinner } from "@/components/ui/spinner";
 import {
   Select,
   SelectContent,
@@ -38,7 +40,29 @@ export function ApplicationDetailPage() {
   if (isLoading) {
     return (
       <PageContainer title="Application Details">
-        <p className="text-sm text-muted-foreground">Loading application...</p>
+        <div className="grid gap-6 lg:grid-cols-3">
+          <div className="flex flex-col gap-6 lg:col-span-2">
+            <Card>
+              <CardHeader>
+                <Skeleton className="h-5 w-48" />
+                <Skeleton className="h-3 w-36" />
+              </CardHeader>
+              <CardContent className="flex flex-col gap-3">
+                <Skeleton className="h-9 w-56" />
+                <Skeleton className="h-24 w-full" />
+              </CardContent>
+            </Card>
+          </div>
+          <Card>
+            <CardHeader>
+              <Skeleton className="h-5 w-32" />
+            </CardHeader>
+            <CardContent className="flex flex-col gap-3">
+              <Skeleton className="h-9 w-full" />
+              <Skeleton className="h-9 w-full" />
+            </CardContent>
+          </Card>
+        </div>
       </PageContainer>
     );
   }
@@ -164,6 +188,7 @@ export function ApplicationDetailPage() {
                   recruiterNameDraft !== null ||
                   recruiterEmailDraft !== null) && (
                   <Button type="submit" size="sm" className="self-start" disabled={updateApp.isPending}>
+                    {updateApp.isPending && <Spinner data-icon="inline-start" />}
                     Save Details
                   </Button>
                 )}
@@ -217,6 +242,7 @@ export function ApplicationDetailPage() {
                   required
                 />
                 <Button type="submit" size="sm" className="w-full" disabled={createReminder.isPending}>
+                  {createReminder.isPending && <Spinner data-icon="inline-start" />}
                   Add Reminder
                 </Button>
               </form>

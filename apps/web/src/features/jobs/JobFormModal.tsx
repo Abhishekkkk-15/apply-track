@@ -7,6 +7,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useCreateApplication } from "../applications/api";
 import { useCreateJob } from "./api";
@@ -106,6 +107,9 @@ export function JobFormModal({ open, onClose }: JobFormModalProps) {
               Cancel
             </Button>
             <Button type="submit" disabled={createJob.isPending || createApplication.isPending}>
+              {(createJob.isPending || createApplication.isPending) && (
+                <Spinner data-icon="inline-start" />
+              )}
               {createJob.isPending ? "Saving..." : "Save Job"}
             </Button>
           </div>
