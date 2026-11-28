@@ -10,7 +10,7 @@ from app.modules.companies.schemas import CompanyCreate, CompanyUpdate
 from app.modules.jobs.models import Job
 from app.modules.matching.normalizer import extract_domain, normalize_company_name
 from app.shared.exceptions import AppError
-from app.shared.pagination import PaginatedResponse, PaginationParams
+from app.shared.pagination import PaginatedResult, PaginationParams
 
 
 async def get_or_create_company(
@@ -69,7 +69,7 @@ async def list_companies(
     user_id: UUID,
     pagination: PaginationParams,
     search: str | None = None,
-) -> PaginatedResponse[Company]:
+) -> PaginatedResult[Company]:
     filters = [Company.user_id == user_id]
     if search:
         pattern = f"%{search.strip()}%"
@@ -92,7 +92,7 @@ async def list_companies(
         .scalars()
         .all()
     )
-    return PaginatedResponse(
+    return PaginatedResult(
         items=list(rows),
         total=total,
         page=pagination.page,

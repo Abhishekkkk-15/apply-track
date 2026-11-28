@@ -1,4 +1,14 @@
+from dataclasses import dataclass
+
 from pydantic import BaseModel, Field
+
+
+@dataclass(slots=True)
+class PaginatedResult[T]:
+    items: list[T]
+    total: int
+    page: int
+    page_size: int
 
 
 class PaginationParams(BaseModel):

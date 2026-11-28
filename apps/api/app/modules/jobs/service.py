@@ -16,7 +16,7 @@ from app.modules.matching.job_matcher import find_matching_job
 from app.modules.matching.normalizer import normalize_url
 from app.shared.enums import ApplicationEventType, ApplicationStatus
 from app.shared.exceptions import AppError
-from app.shared.pagination import PaginatedResponse, PaginationParams
+from app.shared.pagination import PaginatedResult, PaginationParams
 
 
 async def create_job(db: AsyncSession, user_id: UUID, data: JobCreate) -> Job:
@@ -229,7 +229,7 @@ async def list_jobs(
     source: str | None = None,
     unapplied_only: bool = False,
     sort: str = "-created_at",
-) -> PaginatedResponse[Job]:
+) -> PaginatedResult[Job]:
     filters = [Job.user_id == user_id, Job.is_deleted.is_(False)]
     if search:
         filters.append(Job.title.ilike(f"%{search.strip()}%"))
@@ -259,7 +259,7 @@ async def list_jobs(
         .scalars()
         .all()
     )
-    return PaginatedResponse(
+    return PaginatedResult(
         items=list(rows), total=total, page=pagination.page, page_size=pagination.page_size
     )
 
