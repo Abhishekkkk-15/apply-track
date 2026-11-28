@@ -29,7 +29,7 @@ async def check_database() -> bool:
     """Probe PostgreSQL connectivity."""
     try:
         async with async_session_factory() as session:
-            await asyncio.wait_for(session.execute(text("SELECT 1")), timeout=2.0)
+            await asyncio.wait_for(session.execute(text("SELECT 1")), timeout=10.0)
         return True
     except Exception:
         return False
@@ -38,7 +38,7 @@ async def check_database() -> bool:
 async def check_redis() -> bool:
     """Probe Redis connectivity."""
     settings = get_settings()
-    client = redis_from_url(settings.redis_url, socket_connect_timeout=2.0, socket_timeout=2.0)
+    client = redis_from_url(settings.redis_url, socket_connect_timeout=5.0, socket_timeout=5.0)
     try:
         await client.ping()
         return True
