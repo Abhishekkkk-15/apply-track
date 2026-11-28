@@ -153,3 +153,31 @@ async def test_sheets_connect_configure_sync_reconcile_and_disconnect(
     assert integration.status == "disconnected"
     assert integration.access_token_encrypted is None
     assert integration.refresh_token_encrypted is None
+
+
+async def test_ensure_fresh_access_token_refreshes_expired_token(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from datetime import timedelta
+
+    from app.core.encryption import decrypt_token, encrypt_token
+    from app.core.models_base import utcnow
+    from app.modules.integrations import oauth_refresh
+
+    async def _fake_refresh(_refresh_token: str) -> tuple[str, int]:
+        return "new-fresh-access-token", 3600
+
+    monkeypatch.setattr(oauth_refresh, "refresh_google_access_token", _fake_refresh)
+
+    integ = Integration(
+        user_id=None,  # type: ignore[arg-type]
+        provider="google_sheets",
+        status="connected",
+        access_token_encrypted=encrypt_token("old-expired-token"),
+        refresh_token_encrypted=encrypt_token("valid-refresh-token"),
+        token_expires_at=utcnow() - timedelta(minutes=5),
+    )
+
+    token = await oauth_refresh.ensure_fresh_access_token(integ)
+    assert token == "new-fresh-access-token"
+    assert decrypt_token(integ.access_token_encrypted) == "new-fresh-access-token"

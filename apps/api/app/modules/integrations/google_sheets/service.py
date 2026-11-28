@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
-from app.core.encryption import decrypt_token, encrypt_token
+from app.core.encryption import encrypt_token
 from app.core.models_base import utcnow
 from app.core.security import create_oauth_state_token, decode_token
 from app.modules.applications.models import Application
@@ -20,6 +20,7 @@ from app.modules.integrations.google_sheets.mapper import (
 )
 from app.modules.integrations.google_sheets.schemas import SheetsConfigureRequest
 from app.modules.integrations.models import Integration, SheetSyncState
+from app.modules.integrations.oauth_refresh import ensure_fresh_access_token
 from app.modules.integrations.outbox_service import enqueue_outbox_event
 from app.modules.jobs.models import Job
 from app.shared.enums import IntegrationProvider, IntegrationStatus
@@ -231,7 +232,7 @@ async def sync_application_row(
         return False
 
     app, job, company = row_tuple
-    access_token = decrypt_token(integration.access_token_encrypted)
+    access_token = await ensure_fresh_access_token(integration)
     worksheet = state.worksheet_name
 
     existing_rows = await sheets_client.read_values(

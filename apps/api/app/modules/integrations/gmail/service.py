@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
-from app.core.encryption import decrypt_token, encrypt_token
+from app.core.encryption import encrypt_token
 from app.core.models_base import utcnow
 from app.core.security import create_oauth_state_token, decode_token
 from app.modules.applications.schemas import ApplicationUpdate
@@ -19,6 +19,7 @@ from app.modules.integrations.gmail.classifier import classify_email
 from app.modules.integrations.gmail.client import GmailClient
 from app.modules.integrations.gmail.parser import parse_gmail_message
 from app.modules.integrations.models import EmailRecord, EmailSyncState, Integration
+from app.modules.integrations.oauth_refresh import ensure_fresh_access_token
 from app.modules.matching.email_matcher import AUTO_MATCH_THRESHOLD, match_email_to_application
 from app.shared.enums import (
     ApplicationEventType,
@@ -149,7 +150,7 @@ async def sync_gmail_for_user(
         db.add(sync_state)
         await db.flush()
 
-    access_token = decrypt_token(integration.access_token_encrypted)
+    access_token = await ensure_fresh_access_token(integration)
     try:
         if sync_state.history_id:
             msg_ids, new_history_id = await gmail_client.list_history(
