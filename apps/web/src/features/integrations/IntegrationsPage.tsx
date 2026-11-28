@@ -24,12 +24,18 @@ export function IntegrationsPage() {
   const syncGmail = useSyncGmail();
   const disconnectGmail = useDisconnectGmail();
   const [sheetsModalOpen, setSheetsModalOpen] = useState(false);
+  const [syncNotice, setSyncNotice] = useState<string | null>(null);
 
   const sheets = integrations?.find((i) => i.provider === "google_sheets");
   const gmail = integrations?.find((i) => i.provider === "gmail");
 
   return (
     <PageContainer title="Integrations">
+      {syncNotice && (
+        <div className="mb-4 rounded-md border border-border bg-muted/50 px-4 py-2.5 text-sm">
+          {syncNotice}
+        </div>
+      )}
       {isLoading ? (
         <p className="text-sm text-slate-500">Loading integrations...</p>
       ) : (
@@ -60,7 +66,13 @@ export function IntegrationsPage() {
                   </Button>
                   <Button
                     size="sm"
-                    onClick={() => syncSheets.mutate()}
+                    onClick={() =>
+                      syncSheets.mutate(undefined, {
+                        onSuccess: (res) => setSyncNotice(res.message),
+                        onError: (err) =>
+                          setSyncNotice(err instanceof Error ? err.message : "Sync failed"),
+                      })
+                    }
                     disabled={syncSheets.isPending}
                   >
                     Sync Now
