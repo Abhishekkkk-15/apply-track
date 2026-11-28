@@ -30,11 +30,15 @@ export interface CreateJobPayload {
   workplace_type?: string | null;
 }
 
-export function useJobs(search = "", page = 1) {
-  const params = new URLSearchParams({ page: String(page), page_size: "20" });
+export function useJobs(search = "", page = 1, unappliedOnly = true) {
+  const params = new URLSearchParams({
+    page: String(page),
+    page_size: "20",
+    unapplied_only: String(unappliedOnly),
+  });
   if (search) params.set("search", search);
   return useQuery({
-    queryKey: ["jobs", search, page],
+    queryKey: ["jobs", search, page, unappliedOnly],
     queryFn: () => apiRequest<PaginatedJobs>(`/jobs?${params.toString()}`),
   });
 }

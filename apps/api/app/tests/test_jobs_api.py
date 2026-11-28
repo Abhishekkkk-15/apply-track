@@ -106,3 +106,27 @@ async def test_soft_delete_job_when_referenced_by_application(
     app_id = app_resp.json()["id"]
     app_detail = await client.get(f"/api/v1/applications/{app_id}", headers=headers_a)
     assert app_detail.status_code == status.HTTP_200_OK
+
+
+async def test_list_jobs_unapplied_only_excludes_applied_jobs(
+    api_client: tuple[AsyncClient, dict[str, str], dict[str, str]],
+) -> None:
+    client, headers_a, _ = api_client
+    saved_id = (
+        await client.post("/api/v1/jobs", json={"title": "Saved Role"}, headers=headers_a)
+    ).json()["id"]
+    applied_id = (
+        await client.post("/api/v1/jobs", json={"title": "Applied Role"}, headers=headers_a)
+    ).json()["id"]
+
+    await client.post(
+        "/api/v1/applications",
+        json={"job_id": applied_id, "status": "applied"},
+        headers=headers_a,
+    )
+
+    unapplied = (
+        await client.get("/api/v1/jobs", params={"unapplied_only": True}, headers=headers_a)
+    ).json()
+    assert unapplied["total"] == 1
+    assert unapplied["items"][0]["id"] == saved_id

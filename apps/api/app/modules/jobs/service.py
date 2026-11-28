@@ -227,6 +227,7 @@ async def list_jobs(
     search: str | None = None,
     company_id: UUID | None = None,
     source: str | None = None,
+    unapplied_only: bool = False,
     sort: str = "-created_at",
 ) -> PaginatedResponse[Job]:
     filters = [Job.user_id == user_id, Job.is_deleted.is_(False)]
@@ -236,6 +237,9 @@ async def list_jobs(
         filters.append(Job.company_id == company_id)
     if source:
         filters.append(Job.source_type == source)
+    if unapplied_only:
+        applied_job_ids = select(Application.job_id).where(Application.user_id == user_id)
+        filters.append(Job.id.notin_(applied_job_ids))
 
     total = (
         await db.execute(select(func.count()).select_from(Job).where(*filters))

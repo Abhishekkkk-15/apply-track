@@ -50,6 +50,7 @@ async def get_jobs(
     search: str | None = Query(default=None),
     company_id: UUID | None = Query(default=None),
     source: str | None = Query(default=None),
+    unapplied_only: bool = Query(default=False),
     page: int = Query(default=1, ge=1),
     page_size: int = Query(default=20, ge=1, le=100),
     sort: str = Query(default="-created_at"),
@@ -63,6 +64,7 @@ async def get_jobs(
         search=search,
         company_id=company_id,
         source=source,
+        unapplied_only=unapplied_only,
         sort=sort,
     )
     return PaginatedResponse[JobResponse](

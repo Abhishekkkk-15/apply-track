@@ -156,6 +156,7 @@ export function useCreateApplication() {
       }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["applications"] });
+      qc.invalidateQueries({ queryKey: ["jobs"] });
       qc.invalidateQueries({ queryKey: ["analytics"] });
     },
   });
@@ -176,6 +177,7 @@ export function useUpdateApplication(applicationId: string) {
       }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["applications"] });
+      qc.invalidateQueries({ queryKey: ["jobs"] });
       qc.invalidateQueries({ queryKey: ["analytics"] });
     },
   });
