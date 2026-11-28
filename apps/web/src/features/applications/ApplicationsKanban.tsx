@@ -11,24 +11,26 @@ export function ApplicationsKanban({ items }: { items: ApplicationListItem[] }) 
       {KANBAN_COLUMNS.map((col) => {
         const colItems = items.filter((i) => i.status === col);
         return (
-          <div key={col} className="rounded-lg border border-slate-200 bg-slate-100/70 p-3">
-            <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase text-slate-600">
+          <div key={col} className="rounded-xl border border-border bg-muted/40 p-3">
+            <div className="mb-2.5 flex items-center justify-between text-xs font-semibold uppercase tracking-wider text-muted-foreground">
               <span>{col.replace("_", " ")}</span>
-              <span>{colItems.length}</span>
+              <span className="rounded bg-background px-1.5 py-0.5 tabular-nums text-foreground">
+                {colItems.length}
+              </span>
             </div>
-            <div className="space-y-2">
+            <div className="flex flex-col gap-2">
               {colItems.map((item) => (
-                <Card key={item.id} className="p-3">
+                <Card key={item.id} className="p-3 transition-colors hover:border-primary/40">
                   <Link
                     to={`/applications/${item.id}`}
-                    className="block text-sm font-medium text-slate-900 hover:underline"
+                    className="block text-sm font-medium text-foreground hover:text-primary hover:underline"
                   >
                     {item.job.title}
                   </Link>
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-muted-foreground">
                     {item.company?.name ?? "Unknown"}
                   </p>
-                  <p className="mt-1 text-[11px] text-slate-400">
+                  <p className="mt-1.5 text-[11px] text-muted-foreground">
                     {formatDate(item.last_activity_at)}
                   </p>
                 </Card>

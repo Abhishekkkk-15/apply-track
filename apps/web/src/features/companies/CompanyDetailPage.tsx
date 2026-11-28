@@ -13,19 +13,19 @@ export function CompanyDetailPage() {
   if (isLoading || !company) {
     return (
       <PageContainer title="Company Details">
-        <p className="text-sm text-slate-500">{isLoading ? "Loading..." : "Company not found."}</p>
+        <p className="text-sm text-muted-foreground">{isLoading ? "Loading..." : "Company not found."}</p>
       </PageContainer>
     );
   }
 
   return (
     <PageContainer title={company.name}>
-      <div className="space-y-6">
+      <div className="flex flex-col gap-6">
         <Card>
           <CardHeader>
             <CardTitle>{company.name}</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-2 text-sm text-slate-700">
+          <CardContent className="flex flex-col gap-2 text-sm text-muted-foreground">
             <p>Website: {company.website ?? "—"}</p>
             <p>Location: {company.location ?? "—"}</p>
             <p>Industry: {company.industry ?? "—"}</p>
@@ -38,9 +38,9 @@ export function CompanyDetailPage() {
           </CardHeader>
           <CardContent>
             {!apps?.length ? (
-              <p className="text-sm text-slate-500">No applications for this company yet.</p>
+              <p className="text-sm text-muted-foreground">No applications for this company yet.</p>
             ) : (
-              <ul className="space-y-2">
+              <ul className="flex flex-col gap-2">
                 {apps.map((a) => (
                   <li key={a.id} className="flex items-center justify-between text-sm">
                     <Link to={`/applications/${a.id}`} className="font-medium hover:underline">
@@ -48,7 +48,7 @@ export function CompanyDetailPage() {
                     </Link>
                     <div className="flex items-center gap-3">
                       <StatusBadge status={a.status} />
-                      <span className="text-xs text-slate-500">{formatDate(a.last_activity_at)}</span>
+                      <span className="text-xs text-muted-foreground">{formatDate(a.last_activity_at)}</span>
                     </div>
                   </li>
                 ))}

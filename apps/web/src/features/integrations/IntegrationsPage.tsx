@@ -32,12 +32,12 @@ export function IntegrationsPage() {
   return (
     <PageContainer title="Integrations">
       {syncNotice && (
-        <div className="mb-4 rounded-md border border-border bg-muted/50 px-4 py-2.5 text-sm">
+        <div className="mb-4 rounded-lg border border-border bg-muted/60 px-4 py-2.5 text-sm text-foreground">
           {syncNotice}
         </div>
       )}
       {isLoading ? (
-        <p className="text-sm text-slate-500">Loading integrations...</p>
+        <p className="text-sm text-muted-foreground">Loading integrations...</p>
       ) : (
         <div className="grid gap-6 md:grid-cols-3">
           <Card>
@@ -46,18 +46,18 @@ export function IntegrationsPage() {
               <Badge
                 className={
                   sheets?.status === "connected"
-                    ? "bg-emerald-100 text-emerald-800"
-                    : "bg-slate-100 text-slate-700"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : "bg-muted text-muted-foreground"
                 }
               >
                 {sheets?.status ?? "disconnected"}
               </Badge>
             </CardHeader>
-            <CardContent className="space-y-3 text-sm text-slate-600">
+            <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
               <p>One-way sync from ApplyTrack to a Google Spreadsheet.</p>
               <p className="text-xs">Last synced: {formatDate(sheets?.last_synced_at)}</p>
               {sheets?.last_error && (
-                <p className="text-xs text-red-600">{sheets.last_error}</p>
+                <p className="text-xs text-destructive">{sheets.last_error}</p>
               )}
               {sheets?.status === "connected" ? (
                 <div className="flex flex-wrap gap-2 pt-1">
@@ -100,18 +100,18 @@ export function IntegrationsPage() {
               <Badge
                 className={
                   gmail?.status === "connected"
-                    ? "bg-emerald-100 text-emerald-800"
-                    : "bg-slate-100 text-slate-700"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : "bg-muted text-muted-foreground"
                 }
               >
                 {gmail?.status ?? "disconnected"}
               </Badge>
             </CardHeader>
-            <CardContent className="space-y-3 text-sm text-slate-600">
+            <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
               <p>Detect interview, assessment, offer, and rejection emails.</p>
               <p className="text-xs">Last synced: {formatDate(gmail?.last_synced_at)}</p>
               {gmail?.last_error && (
-                <p className="text-xs text-red-600">{gmail.last_error}</p>
+                <p className="text-xs text-destructive">{gmail.last_error}</p>
               )}
               {gmail?.status === "connected" ? (
                 <div className="flex flex-wrap gap-2 pt-1">
@@ -146,11 +146,11 @@ export function IntegrationsPage() {
           <Card>
             <CardHeader className="flex flex-row items-center justify-between">
               <CardTitle>Chrome Extension</CardTitle>
-              <Badge className="bg-blue-100 text-blue-800">Manifest V3</Badge>
+              <Badge variant="secondary">Manifest V3</Badge>
             </CardHeader>
-            <CardContent className="space-y-2 text-sm text-slate-600">
+            <CardContent className="flex flex-col gap-2 text-sm text-muted-foreground">
               <p>Capture job listings directly from any career page or ATS.</p>
-              <p className="text-xs text-slate-500">Load `apps/extension/dist` in Chrome.</p>
+              <p className="text-xs">Load `apps/extension/dist` in Chrome.</p>
             </CardContent>
           </Card>
         </div>

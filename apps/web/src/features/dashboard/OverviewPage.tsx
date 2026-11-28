@@ -1,6 +1,15 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus } from "lucide-react";
+import {
+  Activity,
+  Award,
+  Briefcase,
+  CalendarClock,
+  CheckCircle2,
+  Plus,
+  TrendingUp,
+  XCircle,
+} from "lucide-react";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -21,40 +30,46 @@ export function OverviewPage() {
   const { data: sources } = useSourcePerformance();
 
   const metrics = [
-    { label: "Total Applications", value: overview?.total_applications ?? 0 },
-    { label: "Active", value: overview?.active_applications ?? 0 },
-    { label: "Interviews", value: overview?.interviews ?? 0 },
-    { label: "Offers", value: overview?.offers ?? 0 },
-    { label: "Rejections", value: overview?.rejections ?? 0 },
+    { label: "Total Applications", value: overview?.total_applications ?? 0, icon: Briefcase },
+    { label: "Active", value: overview?.active_applications ?? 0, icon: Activity },
+    { label: "Interviews", value: overview?.interviews ?? 0, icon: CheckCircle2 },
+    { label: "Offers", value: overview?.offers ?? 0, icon: Award },
+    { label: "Rejections", value: overview?.rejections ?? 0, icon: XCircle },
     {
       label: "Response Rate",
       value: overview ? `${Math.round(overview.response_rate * 100)}%` : "0%",
+      icon: TrendingUp,
     },
   ];
+
+  const maxTrend = Math.max(1, ...(trends?.map((t) => t.count) ?? [1]));
 
   return (
     <PageContainer
       title="Overview"
       actions={
         <Button onClick={() => setModalOpen(true)}>
-          <Plus className="h-4 w-4" />
+          <Plus data-icon="inline-start" />
           Quick Add Job
         </Button>
       }
     >
       {isError && (
-        <div className="mb-4 rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <div className="mb-4 rounded-lg border border-destructive/30 bg-destructive/10 p-4 text-sm text-destructive">
           Failed to load overview metrics.
         </div>
       )}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
-        {metrics.map((m) => (
-          <Card key={m.label}>
-            <CardContent className="py-4">
-              <p className="text-xs font-medium text-slate-500">{m.label}</p>
-              <p className="mt-1 text-2xl font-semibold text-slate-900">
-                {isLoading ? "…" : m.value}
+        {metrics.map(({ label, value, icon: Icon }) => (
+          <Card key={label} className="transition-colors hover:border-primary/40">
+            <CardContent className="flex flex-col gap-2 py-4">
+              <div className="flex items-center justify-between text-muted-foreground">
+                <span className="text-xs font-medium">{label}</span>
+                <Icon className="size-3.5" />
+              </div>
+              <p className="text-2xl font-semibold tracking-tight tabular-nums text-foreground">
+                {isLoading ? "…" : value}
               </p>
             </CardContent>
           </Card>
@@ -68,18 +83,20 @@ export function OverviewPage() {
           </CardHeader>
           <CardContent>
             {!overview?.recent_activity.length ? (
-              <p className="text-sm text-slate-500">No recent application events yet.</p>
+              <p className="text-sm text-muted-foreground">No recent application events yet.</p>
             ) : (
-              <ul className="space-y-3">
+              <ul className="flex flex-col gap-3">
                 {overview.recent_activity.map((event) => (
-                  <li key={event.id} className="flex items-center justify-between text-sm">
+                  <li key={event.id} className="flex items-center justify-between gap-3 text-sm">
                     <Link
                       to={`/applications/${event.application_id}`}
-                      className="font-medium text-slate-800 hover:underline"
+                      className="truncate font-medium text-foreground hover:text-primary hover:underline"
                     >
                       {event.title}
                     </Link>
-                    <span className="text-xs text-slate-500">{formatDate(event.occurred_at)}</span>
+                    <span className="shrink-0 text-xs text-muted-foreground">
+                      {formatDate(event.occurred_at)}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -88,23 +105,26 @@ export function OverviewPage() {
         </Card>
 
         <Card>
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>Upcoming Follow-ups</CardTitle>
+            <CalendarClock className="size-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             {!reminders?.length ? (
-              <p className="text-sm text-slate-500">No upcoming follow-up reminders.</p>
+              <p className="text-sm text-muted-foreground">No upcoming follow-up reminders.</p>
             ) : (
-              <ul className="space-y-3">
+              <ul className="flex flex-col gap-3">
                 {reminders.map((r) => (
-                  <li key={r.id} className="flex items-center justify-between text-sm">
+                  <li key={r.id} className="flex items-center justify-between gap-3 text-sm">
                     <Link
                       to={`/applications/${r.application_id}`}
-                      className="font-medium text-slate-800 hover:underline"
+                      className="truncate font-medium text-foreground hover:text-primary hover:underline"
                     >
                       {r.title}
                     </Link>
-                    <span className="text-xs text-slate-500">{formatDate(r.remind_at)}</span>
+                    <span className="shrink-0 text-xs text-muted-foreground">
+                      {formatDate(r.remind_at)}
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -120,19 +140,21 @@ export function OverviewPage() {
           </CardHeader>
           <CardContent>
             {!trends?.length ? (
-              <p className="text-sm text-slate-500">No trend data yet.</p>
+              <p className="text-sm text-muted-foreground">No trend data yet.</p>
             ) : (
-              <div className="space-y-2">
+              <div className="flex flex-col gap-2.5">
                 {trends.slice(-8).map((pt) => (
                   <div key={pt.period} className="flex items-center gap-3 text-xs">
-                    <span className="w-20 text-slate-600">{pt.period}</span>
-                    <div className="h-2.5 flex-1 rounded bg-slate-100">
+                    <span className="w-20 text-muted-foreground tabular-nums">{pt.period}</span>
+                    <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-muted">
                       <div
-                        className="h-2.5 rounded bg-slate-900"
-                        style={{ width: `${Math.min(100, pt.count * 15)}%` }}
+                        className="h-full rounded-full bg-primary transition-all"
+                        style={{ width: `${Math.round((pt.count / maxTrend) * 100)}%` }}
                       />
                     </div>
-                    <span className="w-6 text-right font-medium text-slate-900">{pt.count}</span>
+                    <span className="w-6 text-right font-medium tabular-nums text-foreground">
+                      {pt.count}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -146,15 +168,15 @@ export function OverviewPage() {
           </CardHeader>
           <CardContent>
             {!sources?.length ? (
-              <p className="text-sm text-slate-500">No source metrics yet.</p>
+              <p className="text-sm text-muted-foreground">No source metrics yet.</p>
             ) : (
-              <div className="space-y-2 text-sm">
+              <div className="flex flex-col gap-3 text-sm">
                 {sources.map((s) => (
                   <div key={s.source} className="flex items-center justify-between">
-                    <span className="font-medium text-slate-800">
+                    <span className="font-medium capitalize text-foreground">
                       {s.source.replace("_", " ")}
                     </span>
-                    <span className="text-xs text-slate-600">
+                    <span className="text-xs tabular-nums text-muted-foreground">
                       {s.total} apps · {s.interviews} interviews · {Math.round(s.response_rate * 100)}% resp
                     </span>
                   </div>
