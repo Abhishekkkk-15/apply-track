@@ -1,0 +1,150 @@
+import { useState } from "react";
+import { PageContainer } from "@/components/layout/PageContainer";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { formatDate } from "@/lib/utils";
+import {
+  useConnectGmail,
+  useConnectSheets,
+  useDisconnectGmail,
+  useDisconnectSheets,
+  useIntegrations,
+  useSyncGmail,
+  useSyncSheets,
+} from "./api";
+import { SheetsConfigModal } from "./SheetsConfigModal";
+
+export function IntegrationsPage() {
+  const { data: integrations, isLoading } = useIntegrations();
+  const connectSheets = useConnectSheets();
+  const syncSheets = useSyncSheets();
+  const disconnectSheets = useDisconnectSheets();
+  const connectGmail = useConnectGmail();
+  const syncGmail = useSyncGmail();
+  const disconnectGmail = useDisconnectGmail();
+  const [sheetsModalOpen, setSheetsModalOpen] = useState(false);
+
+  const sheets = integrations?.find((i) => i.provider === "google_sheets");
+  const gmail = integrations?.find((i) => i.provider === "gmail");
+
+  return (
+    <PageContainer title="Integrations">
+      {isLoading ? (
+        <p className="text-sm text-slate-500">Loading integrations...</p>
+      ) : (
+        <div className="grid gap-6 md:grid-cols-3">
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle>Google Sheets</CardTitle>
+              <Badge
+                className={
+                  sheets?.status === "connected"
+                    ? "bg-emerald-100 text-emerald-800"
+                    : "bg-slate-100 text-slate-700"
+                }
+              >
+                {sheets?.status ?? "disconnected"}
+              </Badge>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm text-slate-600">
+              <p>One-way sync from ApplyTrack to a Google Spreadsheet.</p>
+              <p className="text-xs">Last synced: {formatDate(sheets?.last_synced_at)}</p>
+              {sheets?.last_error && (
+                <p className="text-xs text-red-600">{sheets.last_error}</p>
+              )}
+              {sheets?.status === "connected" ? (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <Button size="sm" variant="outline" onClick={() => setSheetsModalOpen(true)}>
+                    Configure
+                  </Button>
+                  <Button
+                    size="sm"
+                    onClick={() => syncSheets.mutate()}
+                    disabled={syncSheets.isPending}
+                  >
+                    Sync Now
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    onClick={() => disconnectSheets.mutate()}
+                    disabled={disconnectSheets.isPending}
+                  >
+                    Disconnect
+                  </Button>
+                </div>
+              ) : (
+                <Button size="sm" onClick={() => connectSheets.mutate()} disabled={connectSheets.isPending}>
+                  Connect Google Sheets
+                </Button>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle>Gmail</CardTitle>
+              <Badge
+                className={
+                  gmail?.status === "connected"
+                    ? "bg-emerald-100 text-emerald-800"
+                    : "bg-slate-100 text-slate-700"
+                }
+              >
+                {gmail?.status ?? "disconnected"}
+              </Badge>
+            </CardHeader>
+            <CardContent className="space-y-3 text-sm text-slate-600">
+              <p>Detect interview, assessment, offer, and rejection emails.</p>
+              <p className="text-xs">Last synced: {formatDate(gmail?.last_synced_at)}</p>
+              {gmail?.last_error && (
+                <p className="text-xs text-red-600">{gmail.last_error}</p>
+              )}
+              {gmail?.status === "connected" ? (
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <Button
+                    size="sm"
+                    onClick={() => syncGmail.mutate()}
+                    disabled={syncGmail.isPending}
+                  >
+                    Sync Now
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="destructive"
+                    onClick={() => disconnectGmail.mutate()}
+                    disabled={disconnectGmail.isPending}
+                  >
+                    Disconnect
+                  </Button>
+                </div>
+              ) : (
+                <Button
+                  size="sm"
+                  onClick={() => connectGmail.mutate()}
+                  disabled={connectGmail.isPending}
+                >
+                  Connect Gmail
+                </Button>
+              )}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader className="flex flex-row items-center justify-between">
+              <CardTitle>Chrome Extension</CardTitle>
+              <Badge className="bg-blue-100 text-blue-800">Manifest V3</Badge>
+            </CardHeader>
+            <CardContent className="space-y-2 text-sm text-slate-600">
+              <p>Capture job listings directly from any career page or ATS.</p>
+              <p className="text-xs text-slate-500">Load `apps/extension/dist` in Chrome.</p>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+      <SheetsConfigModal open={sheetsModalOpen} onClose={() => setSheetsModalOpen(false)} />
+    </PageContainer>
+  );
+}
