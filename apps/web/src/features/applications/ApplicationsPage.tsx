@@ -348,30 +348,29 @@ export function ApplicationsPage() {
         <ApplicationsKanban items={items} />
       ) : (
         <Card className="w-full overflow-hidden border-border/70 shadow-none">
-          <div className="w-full overflow-x-auto">
-            <Table className="min-w-max">
-              <TableHeader>
-                <TableRow className="bg-surface-subtle hover:bg-surface-subtle">
-                  <TableHead className="text-[10px] uppercase tracking-wider">
-                    Company &amp; Role
-                  </TableHead>
-                  <TableHead className="text-[10px] uppercase tracking-wider">
-                    Stage / Status
-                  </TableHead>
-                  <TableHead className="text-[10px] uppercase tracking-wider">
-                    Applied Date
-                  </TableHead>
-                  <TableHead className="text-[10px] uppercase tracking-wider">
-                    Capture Source
-                  </TableHead>
-                  <TableHead className="text-[10px] uppercase tracking-wider">
-                    Follow-up
-                  </TableHead>
-                  <TableHead className="text-right text-[10px] uppercase tracking-wider">
-                    Actions
-                  </TableHead>
-                </TableRow>
-              </TableHeader>
+          <Table className="w-full">
+            <TableHeader>
+              <TableRow className="bg-surface-subtle hover:bg-surface-subtle">
+                <TableHead className="text-[10px] uppercase tracking-wider">
+                  Company &amp; Role
+                </TableHead>
+                <TableHead className="text-[10px] uppercase tracking-wider">
+                  Stage / Status
+                </TableHead>
+                <TableHead className="hidden text-[10px] uppercase tracking-wider sm:table-cell">
+                  Applied Date
+                </TableHead>
+                <TableHead className="hidden text-[10px] uppercase tracking-wider lg:table-cell">
+                  Capture Source
+                </TableHead>
+                <TableHead className="hidden text-[10px] uppercase tracking-wider md:table-cell">
+                  Follow-up
+                </TableHead>
+                <TableHead className="text-right text-[10px] uppercase tracking-wider">
+                  Actions
+                </TableHead>
+              </TableRow>
+            </TableHeader>
               <TableBody>
                 {isLoading ? (
                   Array.from({ length: 5 }).map((_, idx) => (
@@ -434,15 +433,15 @@ export function ApplicationsPage() {
                         <TableCell>
                           <StatusBadge status={item.status} />
                         </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">
+                        <TableCell className="hidden text-xs text-muted-foreground sm:table-cell">
                           {formatDate(item.applied_at)}
                         </TableCell>
-                        <TableCell>
+                        <TableCell className="hidden lg:table-cell">
                           <span className="rounded bg-surface-low px-2 py-0.5 font-mono text-[11px] capitalize text-muted-foreground">
                             {item.source.replace("_", " ")}
                           </span>
                         </TableCell>
-                        <TableCell className="text-xs text-muted-foreground">
+                        <TableCell className="hidden text-xs text-muted-foreground md:table-cell">
                           {formatDate(item.follow_up_at)}
                         </TableCell>
                         <TableCell className="text-right">
@@ -474,7 +473,6 @@ export function ApplicationsPage() {
                 )}
               </TableBody>
             </Table>
-          </div>
         </Card>
       )}
 
