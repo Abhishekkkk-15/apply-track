@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface": "#f9f9ff",
+          "surface-bright": "#f9f9ff",
+          "outline-variant": "#c6c6cd",
+          "on-primary-container": "#7d8497",
+          "on-primary-fixed-variant": "#404758",
+          "surface-variant": "#dce2f3",
+          "secondary": "#0051d5",
+          "secondary-container": "#316bf3",
+          "on-tertiary": "#ffffff",
+          "surface-container-low": "#f0f3ff",
+          "primary-fixed": "#dce2f7",
+          "on-primary": "#ffffff",
+          "on-secondary-container": "#fefcff",
+          "primary-container": "#141b2b",
+          "secondary-fixed-dim": "#b4c5ff",
+          "error-container": "#ffdad6",
+          "inverse-primary": "#c0c6db",
+          "primary-fixed-dim": "#c0c6db",
+          "on-secondary-fixed-variant": "#003ea8",
+          "on-surface-variant": "#45464c",
+          "tertiary-fixed-dim": "#4edea3",
+          "background": "#f9f9ff",
+          "on-primary-fixed": "#141b2b",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-highest": "#dce2f3",
+          "tertiary-fixed": "#6ffbbe",
+          "on-tertiary-container": "#009668",
+          "tertiary": "#000000",
+          "surface-container": "#e7eefe",
+          "on-tertiary-fixed-variant": "#005236",
+          "outline": "#76777d",
+          "on-error-container": "#93000a",
+          "surface-container-high": "#e2e8f8",
+          "inverse-surface": "#2a313d",
+          "surface-dim": "#d3daea",
+          "on-error": "#ffffff",
+          "on-background": "#151c27",
+          "primary": "#000000",
+          "secondary-fixed": "#dbe1ff",
+          "on-secondary": "#ffffff",
+          "on-secondary-fixed": "#00174b",
+          "on-tertiary-fixed": "#002113",
+          "error": "#ba1a1a",
+          "inverse-on-surface": "#ebf1ff",
+          "tertiary-container": "#002113",
+          "surface-tint": "#575e70",
+          "on-surface": "#151c27"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "margin-desktop": "2rem",
+          "gutter-desktop": "1.5rem",
+          "space-xl": "2rem",
+          "gutter": "1rem",
+          "space-lg": "1.25rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "1rem",
+          "space-md": "0.75rem"
+        },
+        "fontFamily": {
+          "headline-sm": [
+            "Geist"
+          ],
+          "display": [
+            "Geist"
+          ],
+          "body-md": [
+            "Geist"
+          ],
+          "headline-md": [
+            "Geist"
+          ],
+          "label-md": [
+            "Geist"
+          ],
+          "body-lg": [
+            "Geist"
+          ],
+          "headline-lg": [
+            "Geist"
+          ],
+          "code-mono": [
+            "JetBrains Mono"
+          ],
+          "display-mobile": [
+            "Geist"
+          ],
+          "body-sm": [
+            "Geist"
+          ],
+          "label-sm": [
+            "Geist"
+          ]
+        },
+        "fontSize": {
+          "headline-sm": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "500"
+            }
+          ],
+          "display": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "600"
+            }
+          ],
+          "code-mono": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "display-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest border-r border-outline-variant/40 z-50 flex flex-col justify-between"><div class="flex flex-col flex-1"><div class="h-14 flex items-center justify-between px-space-md border-b border-outline-variant/40"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-medium">ApplyTrack</span><span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface px-1.5 py-0.5 rounded-lg border border-outline-variant/60 font-semibold tracking-wider">PRO</span></div></div><div class="p-space-sm flex-1"><div class="px-space-sm pt-space-sm pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">Workspace</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary text-on-primary font-medium"><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="overview" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-md text-body-md">Overview</span></div></a><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="applications" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">task_alt</span><span class="font-body-md text-body-md">Applications</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-code-mono">42</span></a><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="saved-jobs" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">bookmark</span><span class="font-body-md text-body-md">Saved Jobs</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-code-mono">8</span></a><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="companies" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">corporate_fare</span><span class="font-body-md text-body-md">Companies</span></div></a><a aria-current="page" class="group flex items-center justify-between px-space-sm py-1.5 rounded transition-colors bg-primary text-on-primary font-medium" data-path="email-review" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">mark_email_unread</span><span class="font-body-md text-body-md">Email Review</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-error-container text-on-error-container font-code-mono text-code-mono font-medium">3</span></a><div class="my-space-xs border-t border-outline-variant/30"></div><div class="px-space-sm pt-space-xs pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">System</div><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="integrations" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">hub</span><span class="font-body-md text-body-md">Integrations</span></div></a><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Settings</span></div></a></nav></div></div><div class="p-space-md border-t border-outline-variant/40 bg-surface-container-low/40"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim inline-block animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-medium">Sync Active</span></div><span class="font-code-mono text-code-mono text-[10px] text-outline">Just now</span></div><div class="mt-1 text-[11px] text-outline-variant font-code-mono truncate">Pipeline synchronized</div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/40 z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-lg"><div class="flex items-center gap-space-sm w-full bg-surface-container-low px-space-sm py-1 rounded border border-outline-variant/50 text-outline"><span class="material-symbols-outlined text-[16px]">search</span><span class="flex-1 font-body-sm text-body-sm text-on-surface-variant/70">Search candidates, companies, roles...</span><kbd class="font-code-mono text-code-mono text-[10px] bg-surface-container-lowest px-1 py-0.5 rounded border border-outline-variant/60 text-on-surface-variant">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 border-r border-outline-variant/40 pr-space-md"><div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface border border-outline-variant/40 font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span><span>Gmail</span></div><div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface border border-outline-variant/40 font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span><span>Sheets</span></div><div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface border border-outline-variant/40 font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span><span>Extension</span></div></div><div class="flex items-center gap-space-sm"><button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 px-gutter-desktop min-h-screen bg-surface"><div class="flex flex-col w-full">
+<!-- Top Meta / Editorial Sub-Header Banner -->
+<div class="py-space-md flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b-0">
+<div class="flex flex-col gap-1 max-w-3xl">
+<div class="flex items-center gap-space-xs font-code-mono text-code-mono text-outline uppercase tracking-wider">
+<span>Pipeline Safeguard</span>
+<span>/</span>
+<span class="text-secondary font-medium">Inbound Heuristics</span>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap mt-0.5">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Email Review Queue</h1>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-error-container text-on-error-container font-code-mono text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+          3 Inbound Items Requiring Review
+        </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 leading-relaxed">
+        Inbound messages parsed via Gmail API where matching confidence is below 85% or multiple active roles match the sender domain. Review and manually link to update the application timeline.
+      </p>
+</div>
+<!-- Quick Manual Sync CTA -->
+<div class="flex items-center gap-space-xs self-start md:self-auto">
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-label-md text-label-md transition-colors" onclick="refreshQueue()">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant">sync</span>
+<span>Re-scan Mailbox</span>
+</button>
+<button class="flex items-center gap-1.5 px-3 py-1.5 rounded bg-primary text-on-primary font-label-md text-label-md hover:bg-surface-variant hover:text-on-surface transition-colors" onclick="dismissAllAlert()">
+<span class="material-symbols-outlined text-[16px]">done_all</span>
+<span>Batch Auto-Resolve</span>
+</button>
+</div>
+</div>
+<!-- Telemetry Bar / Architecture Stats Counter Strip -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-space-sm mt-space-md">
+<!-- Stat 1 -->
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-code-mono">Total Ingested</span>
+<span class="material-symbols-outlined text-[16px] text-outline">mark_email_read</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-display text-display text-on-surface font-semibold tracking-tight">42</span>
+<span class="font-code-mono text-label-sm text-outline">inbound / 14d</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Stat 2 -->
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-code-mono">Auto-Matched</span>
+<span class="material-symbols-outlined text-[16px] text-tertiary-fixed-dim">verified</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-display text-display text-on-surface font-semibold tracking-tight">39</span>
+<span class="font-code-mono text-label-sm text-tertiary-fixed-dim font-medium">92.8%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-secondary-container h-full rounded-full" style="width: 92.8%;"></div>
+</div>
+</div>
+<!-- Stat 3 -->
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-code-mono">In Review</span>
+<span class="material-symbols-outlined text-[16px] text-error">rule</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-display text-display text-error font-semibold tracking-tight" id="review-count">3</span>
+<span class="font-code-mono text-label-sm text-error font-medium">7.2% manual</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 7.2%;"></div>
+</div>
+</div>
+<!-- Stat 4 -->
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-code-mono">Avg Resolution</span>
+<span class="material-symbols-outlined text-[16px] text-outline">timelapse</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-2">
+<span class="font-display text-display text-on-surface font-semibold tracking-tight">1.4</span>
+<span class="font-headline-sm text-headline-sm text-outline font-normal">hrs</span>
+</div>
+<div class="w-full bg-surface-container-high h-1 rounded-full mt-space-sm overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 48%;"></div>
+</div>
+</div>
+</div>
+<!-- Operational Filter Strip -->
+<div class="mt-space-md p-space-sm rounded bg-surface-container-lowest shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm w-full md:w-auto flex-1 max-w-md">
+<div class="flex items-center gap-2 bg-surface-container-low px-space-sm py-1.5 rounded w-full text-on-surface">
+<span class="material-symbols-outlined text-[18px] text-outline">search</span>
+<input class="bg-transparent border-0 outline-none font-body-sm text-body-sm w-full placeholder:text-outline text-on-surface" id="queue-search" oninput="handleFilter()" placeholder="Filter by subject, domain, candidate name..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-space-xs w-full md:w-auto justify-between md:justify-end overflow-x-auto">
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="font-code-mono text-outline">Category:</span>
+<select class="bg-surface-container-low px-2 py-1 rounded border-0 outline-none text-on-surface font-body-sm text-body-sm cursor-pointer" id="category-filter" onchange="handleFilter()">
+<option value="all">All Detected (3)</option>
+<option value="interview">Interview Invitations</option>
+<option value="assessment">Assessments</option>
+<option value="status">Status &amp; Rejections</option>
+</select>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="font-code-mono text-outline">Sort:</span>
+<select class="bg-surface-container-low px-2 py-1 rounded border-0 outline-none text-on-surface font-body-sm text-body-sm cursor-pointer">
+<option>Newest Received</option>
+<option>Lowest Confidence</option>
+<option>Highest Confidence</option>
+<option>Company Name</option>
+</select>
+</div>
+<div class="flex items-center gap-0.5 bg-surface-container-low p-0.5 rounded">
+<button class="p-1 rounded bg-surface-container-lowest text-on-surface shadow-xs" title="Comfortable View">
+<span class="material-symbols-outlined text-[16px] block">view_agenda</span>
+</button>
+<button class="p-1 rounded text-outline hover:text-on-surface" title="Compact Table View">
+<span class="material-symbols-outlined text-[16px] block">reorder</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Notification Banner Info -->
+<div class="mt-space-md p-space-sm rounded bg-surface-container-high/60 flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-secondary text-[20px]">smart_toy</span>
+<span class="font-body-sm text-body-sm">
+<strong>Gmail Auto-Linker active:</strong> High confidence threshold set to <code class="font-code-mono text-[11px] bg-surface-container-lowest px-1 py-0.5 rounded">85%</code>. Items linked here train the parsing model for sender heuristics.
+      </span>
+</div>
+<a class="font-code-mono text-label-sm text-secondary hover:underline whitespace-nowrap" href="#">Edit Rules →</a>
+</div>
+<!-- Inbound Queue Stack -->
+<div class="mt-space-md flex flex-col gap-space-md mb-space-xl" id="review-cards-container">
+<!-- Card 1: Ambiguous Notion Match (Interview) -->
+<div class="queue-card rounded bg-surface-container-lowest shadow-sm transition-all duration-200" data-category="interview" id="card-1">
+<!-- Card Top Ribbon / Diagnostic Alert Bar -->
+<div class="px-space-lg py-2.5 bg-surface-container-low rounded-t flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">event_available</span>
+            Interview Invitation
+          </span>
+<div class="h-3 w-px bg-outline-variant/60 hidden sm:block"></div>
+<span class="font-code-mono text-label-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+            78% Match Score — Ambiguous: 2 active Notion applications (Senior Fullstack Engineer vs Engineering Manager)
+          </span>
+</div>
+<div class="flex items-center gap-2 font-code-mono text-label-sm text-outline">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>Today, 11:24 AM (2h ago)</span>
+</div>
+</div>
+<!-- Main Review Body -->
+<div class="p-space-lg flex flex-col lg:flex-row gap-space-lg">
+<!-- Left: Parsed Email Content Inspection -->
+<div class="flex-1 flex flex-col justify-between">
+<div class="space-y-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<!-- Company Avatar / Initial Box -->
+<div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center font-headline-sm text-headline-sm font-semibold tracking-tight shadow-sm">
+                  N
+                </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Notion Recruiting</span>
+<span class="font-code-mono text-code-mono text-outline">&lt;talent@notion.so&gt;</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface font-medium mt-0.5">
+                    Next Steps: Engineering Manager Interview with Notion
+                  </div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container font-code-mono text-on-surface-variant">
+                Direct Thread #NOT-4891
+              </span>
+</div>
+<!-- Extracted Message Snippet Block -->
+<div class="p-space-md rounded bg-surface-container-low font-body-md text-body-md text-on-surface relative">
+<span class="material-symbols-outlined absolute top-2 right-2 text-outline/40 text-[20px]">format_quote</span>
+<p class="pr-6 text-on-surface-variant leading-relaxed">
+                “Hi Sarah, we thoroughly enjoyed your portfolio and system architecture review. We'd love to invite you to a 45-minute architectural chat with our Head of Engineering next Tuesday. Please let us know which of the following times works best for your schedule...”
+              </p>
+<div class="mt-2 flex items-center gap-space-md font-code-mono text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">link</span> Calendar invite detected (Google Meet)</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">attachment</span> role-spec-em-v2.pdf</span>
+</div>
+</div>
+</div>
+<!-- Matching Engine Signals -->
+<div class="mt-space-md pt-space-xs flex items-center gap-space-sm flex-wrap text-outline font-label-sm text-label-sm">
+<span class="font-code-mono uppercase text-[10px] tracking-wider text-outline">Signals:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono">domain: notion.so (Exact)</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono">recipient: sarah.chen@gmail.com</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-code-mono">keyword: "Engineering Manager" (Title mismatch)</span>
+</div>
+</div>
+<!-- Right: Intent Match Resolution Action Area -->
+<div class="w-full lg:w-96 p-space-md rounded bg-surface-container flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-medium uppercase tracking-wider text-outline font-code-mono">Select Target Application</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">merge</span>
+</div>
+<div class="mt-1 flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Resolve conflict:</label>
+<select class="w-full bg-surface-container-lowest px-3 py-2 rounded text-body-sm font-body-sm text-on-surface outline-none cursor-pointer" id="select-card-1">
+<option selected="" value="em">Create New Application: Notion — Engineering Manager</option>
+<option value="fs">Notion — Senior Fullstack Engineer (Applied Nov 15)</option>
+<option value="other">Search another active record...</option>
+</select>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">
+                Linking will transition Notion stage from <span class="font-medium text-on-surface">Screening</span> → <span class="text-secondary font-medium">Interview Round 1</span>.
+              </p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2 pt-2">
+<button class="w-full h-8 px-3 rounded bg-primary text-on-primary font-label-md text-label-md font-medium hover:bg-surface-variant hover:text-on-surface transition-colors flex items-center justify-center gap-1.5" onclick="linkApplication('card-1', 'Notion — Engineering Manager')">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Link &amp; Confirm Status
+            </button>
+<div class="flex items-center gap-2">
+<button class="flex-1 h-8 px-3 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md" onclick="ignoreEmail('card-1')">
+                Ignore &amp; Dismiss
+              </button>
+<button class="h-8 px-2 rounded bg-surface-container-lowest text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center" onclick="alert('Raw Headers:\nFrom: talent@notion.so\nMessage-ID: &lt;0100018c.notion.so&gt;\nDKIM: pass')" title="View full raw MIME email headers">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Assessment from HackerRank (Datadog) -->
+<div class="queue-card rounded bg-surface-container-lowest shadow-sm transition-all duration-200" data-category="assessment" id="card-2">
+<!-- Card Top Ribbon -->
+<div class="px-space-lg py-2.5 bg-surface-container-low rounded-t flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-primary-container text-on-primary font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">code_blocks</span>
+            Assessment Invitation
+          </span>
+<div class="h-3 w-px bg-outline-variant/60 hidden sm:block"></div>
+<span class="font-code-mono text-label-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+            64% Match Score — Sender is third-party test provider (HackerRank)
+          </span>
+</div>
+<div class="flex items-center gap-2 font-code-mono text-label-sm text-outline">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>Yesterday, 4:15 PM</span>
+</div>
+</div>
+<!-- Main Review Body -->
+<div class="p-space-lg flex flex-col lg:flex-row gap-space-lg">
+<!-- Left: Content -->
+<div class="flex-1 flex flex-col justify-between">
+<div class="space-y-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<!-- Company Avatar -->
+<div class="w-9 h-9 rounded bg-secondary text-on-secondary flex items-center justify-center font-headline-sm text-headline-sm font-semibold tracking-tight shadow-sm">
+                  DD
+                </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Datadog via HackerRank</span>
+<span class="font-code-mono text-code-mono text-outline">&lt;no-reply@hackerrank.net&gt;</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface font-medium mt-0.5">
+                    Invitation: Datadog Systems Engineering Coding Evaluation
+                  </div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container font-code-mono text-on-surface-variant">
+                ATS Test ID #DD-SYS-994
+              </span>
+</div>
+<!-- Extracted Snippet -->
+<div class="p-space-md rounded bg-surface-container-low font-body-md text-body-md text-on-surface relative">
+<span class="material-symbols-outlined absolute top-2 right-2 text-outline/40 text-[20px]">format_quote</span>
+<p class="pr-6 text-on-surface-variant leading-relaxed">
+                “You have been invited by Datadog to complete the 90-minute Systems Architecture &amp; Concurrency assessment. Please complete before Dec 1. Click below to launch your dedicated testing environment...”
+              </p>
+<div class="mt-2 flex items-center gap-space-md font-code-mono text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">timer</span> 90 minutes limit</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">event</span> Deadline: Dec 1, 2026 23:59 UTC</span>
+</div>
+</div>
+</div>
+<!-- Matching Engine Signals -->
+<div class="mt-space-md pt-space-xs flex items-center gap-space-sm flex-wrap text-outline font-label-sm text-label-sm">
+<span class="font-code-mono uppercase text-[10px] tracking-wider text-outline">Signals:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono">3rd Party Relay: hackerrank.net</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-code-mono">Entity recognized: "Datadog"</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono">Confidence penalty: -25% (No Direct Domain)</span>
+</div>
+</div>
+<!-- Right: Action Area -->
+<div class="w-full lg:w-96 p-space-md rounded bg-surface-container flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-medium uppercase tracking-wider text-outline font-code-mono">Target Application Match</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">link</span>
+</div>
+<div class="mt-1 flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Assign to pipeline:</label>
+<select class="w-full bg-surface-container-lowest px-3 py-2 rounded text-body-sm font-body-sm text-on-surface outline-none cursor-pointer" id="select-card-2">
+<option selected="" value="datadog">Datadog — Systems Design Engineer</option>
+<option value="none">No current match (Store as orphan)</option>
+</select>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">
+                Automatically sets deadline <span class="font-medium text-on-surface font-code-mono">Dec 1, 2026</span> in your dashboard tasks.
+              </p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2 pt-2">
+<button class="w-full h-8 px-3 rounded bg-primary text-on-primary font-label-md text-label-md font-medium hover:bg-surface-variant hover:text-on-surface transition-colors flex items-center justify-center gap-1.5" onclick="linkApplication('card-2', 'Datadog — Systems Design Engineer')">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Link &amp; Confirm Status
+            </button>
+<div class="flex items-center gap-2">
+<button class="flex-1 h-8 px-3 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md" onclick="ignoreEmail('card-2')">
+                Ignore
+              </button>
+<button class="h-8 px-2 rounded bg-surface-container-lowest text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center" onclick="alert('Raw Headers:\nFrom: no-reply@hackerrank.net\nSubject: Invitation: Datadog\nAuth: DKIM Pass')" title="View full raw MIME email headers">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3: Rejection / Closure from Greenhouse (Airbnb) -->
+<div class="queue-card rounded bg-surface-container-lowest shadow-sm transition-all duration-200" data-category="status" id="card-3">
+<!-- Card Top Ribbon -->
+<div class="px-space-lg py-2.5 bg-surface-container-low rounded-t flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">cancel</span>
+            Rejection / Closure
+          </span>
+<div class="h-3 w-px bg-outline-variant/60 hidden sm:block"></div>
+<span class="font-code-mono text-label-sm text-on-surface-variant flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+            72% Match Score — Shared ATS Provider (greenhouse.io)
+          </span>
+</div>
+<div class="flex items-center gap-2 font-code-mono text-label-sm text-outline">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>Nov 27, 2026 (3 days ago)</span>
+</div>
+</div>
+<!-- Main Review Body -->
+<div class="p-space-lg flex flex-col lg:flex-row gap-space-lg">
+<!-- Left: Content -->
+<div class="flex-1 flex flex-col justify-between">
+<div class="space-y-space-sm">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<!-- Company Avatar -->
+<div class="w-9 h-9 rounded bg-surface-variant text-on-surface flex items-center justify-center font-headline-sm text-headline-sm font-semibold tracking-tight shadow-sm">
+                  AB
+                </div>
+<div>
+<div class="flex items-center gap-space-xs">
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">Airbnb Careers</span>
+<span class="font-code-mono text-code-mono text-outline">&lt;no-reply@greenhouse.io&gt;</span>
+</div>
+<div class="font-body-md text-body-md text-on-surface font-medium mt-0.5">
+                    Update regarding your application to Airbnb
+                  </div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded bg-surface-container font-code-mono text-on-surface-variant">
+                GH Ref: #AB-COR-1102
+              </span>
+</div>
+<!-- Extracted Snippet -->
+<div class="p-space-md rounded bg-surface-container-low font-body-md text-body-md text-on-surface relative">
+<span class="material-symbols-outlined absolute top-2 right-2 text-outline/40 text-[20px]">format_quote</span>
+<p class="pr-6 text-on-surface-variant leading-relaxed">
+                “Thank you for your interest in the Core Services Engineer role at Airbnb. At this time we have decided to move forward with other candidates whose experience more closely matches our immediate requirements...”
+              </p>
+<div class="mt-2 flex items-center gap-space-md font-code-mono text-label-sm text-outline">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">flag</span> Status change trigger: "Archive / Rejected"</span>
+</div>
+</div>
+</div>
+<!-- Matching Engine Signals -->
+<div class="mt-space-md pt-space-xs flex items-center gap-space-sm flex-wrap text-outline font-label-sm text-label-sm">
+<span class="font-code-mono uppercase text-[10px] tracking-wider text-outline">Signals:</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono">ATS domain: greenhouse.io</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono">Role match: Core Services Engineer</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline font-code-mono">Sentiment: Negative (Turn-down)</span>
+</div>
+</div>
+<!-- Right: Action Area -->
+<div class="w-full lg:w-96 p-space-md rounded bg-surface-container flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm font-medium uppercase tracking-wider text-outline font-code-mono">Target Application Match</span>
+<span class="material-symbols-outlined text-[16px] text-outline">archive</span>
+</div>
+<div class="mt-1 flex flex-col gap-2">
+<label class="font-label-sm text-label-sm text-on-surface-variant">Update active pipeline:</label>
+<select class="w-full bg-surface-container-lowest px-3 py-2 rounded text-body-sm font-body-sm text-on-surface outline-none cursor-pointer" id="select-card-3">
+<option selected="" value="airbnb">Airbnb — Core Services Engineer</option>
+<option value="ignore">Do not record</option>
+</select>
+<p class="font-body-sm text-body-sm text-outline mt-0.5">
+                Will mark status as <span class="text-error font-medium">Archived (Rejected)</span> and update response turnaround metrics.
+              </p>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col gap-2 pt-2">
+<button class="w-full h-8 px-3 rounded bg-primary text-on-primary font-label-md text-label-md font-medium hover:bg-surface-variant hover:text-on-surface transition-colors flex items-center justify-center gap-1.5" onclick="linkApplication('card-3', 'Airbnb — Core Services Engineer')">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+              Link &amp; Confirm Status
+            </button>
+<div class="flex items-center gap-2">
+<button class="flex-1 h-8 px-3 rounded bg-surface-container-lowest text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md" onclick="ignoreEmail('card-3')">
+                Ignore
+              </button>
+<button class="h-8 px-2 rounded bg-surface-container-lowest text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors flex items-center justify-center" onclick="alert('Raw Headers:\nFrom: no-reply@greenhouse.io\nSender: Airbnb Careers\nDKIM: Pass')" title="View full raw MIME email headers">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State Container (Hidden by default) -->
+<div class="hidden p-space-xl rounded bg-surface-container-lowest shadow-sm flex flex-col items-center justify-center text-center" id="queue-empty-state">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant mb-space-sm">
+<span class="material-symbols-outlined text-[24px]">all_inbox</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface">Queue All Clear</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm mt-1">
+        All parsed inbound emails have been reconciled with your active job pipeline. New ambiguously matched emails will appear here automatically.
+      </p>
+<button class="mt-space-md px-3 py-1.5 rounded bg-surface-container-high hover:bg-surface-container text-on-surface font-label-md text-label-md transition-colors" onclick="resetDemo()">
+        Restore Demo Records
+      </button>
+</div>
+</div>
+<!-- Toast Feedback Element -->
+<div class="fixed bottom-6 right-6 z-50 bg-primary text-on-primary px-4 py-2.5 rounded shadow-lg font-body-sm text-body-sm flex items-center gap-2 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none" id="toast">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed-dim" id="toast-icon">check_circle</span>
+<span id="toast-message">Application timeline updated</span>
+</div>
+</div>
+<script>
+  let activeCount = 3;
+
+  function updateCounter() {
+    const counterEl = document.getElementById('review-count');
+    if (counterEl) {
+      counterEl.textContent = activeCount;
+    }
+    if (activeCount === 0) {
+      document.getElementById('queue-empty-state').classList.remove('hidden');
+    } else {
+      document.getElementById('queue-empty-state').classList.add('hidden');
+    }
+  }
+
+  function showToast(msg, icon = 'check_circle') {
+    const toast = document.getElementById('toast');
+    const msgEl = document.getElementById('toast-message');
+    const iconEl = document.getElementById('toast-icon');
+    
+    msgEl.textContent = msg;
+    iconEl.textContent = icon;
+    
+    toast.classList.remove('translate-y-24', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+    
+    setTimeout(() => {
+      toast.classList.add('translate-y-24', 'opacity-0');
+      toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 2800);
+  }
+
+  function linkApplication(cardId, appName) {
+    const card = document.getElementById(cardId);
+    if (!card) return;
+    
+    card.classList.add('opacity-40', 'scale-[0.99]');
+    setTimeout(() => {
+      card.remove();
+      activeCount--;
+      updateCounter();
+      showToast(`Linked message to "${appName}" and updated status`);
+    }, 220);
+  }
+
+  function ignoreEmail(cardId) {
+    const card = document.getElementById(cardId);
+    if (!card) return;
+
+    card.classList.add('opacity-30', 'scale-[0.98]');
+    setTimeout(() => {
+      card.remove();
+      activeCount--;
+      updateCounter();
+      showToast('Message dismissed from review queue', 'archive');
+    }, 200);
+  }
+
+  function refreshQueue() {
+    showToast('Re-scanned Gmail API: No new unmatched threads found', 'sync');
+  }
+
+  function dismissAllAlert() {
+    if (activeCount === 0) {
+      showToast('Queue already empty', 'info');
+      return;
+    }
+    const cards = document.querySelectorAll('.queue-card');
+    cards.forEach(c => c.remove());
+    activeCount = 0;
+    updateCounter();
+    showToast('Batch auto-resolved 3 pending review cards', 'done_all');
+  }
+
+  function handleFilter() {
+    const query = document.getElementById('queue-search').value.toLowerCase();
+    const cat = document.getElementById('category-filter').value;
+    const cards = document.querySelectorAll('.queue-card');
+
+    cards.forEach(card => {
+      const text = card.textContent.toLowerCase();
+      const cardCat = card.getAttribute('data-category');
+      
+      const matchesSearch = text.includes(query);
+      const matchesCat = cat === 'all' || cardCat === cat;
+
+      if (matchesSearch && matchesCat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  function resetDemo() {
+    window.location.reload();
+  }
+</script></main></div></body></html>

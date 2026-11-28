@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface": "#f9f9ff",
+          "surface-bright": "#f9f9ff",
+          "outline-variant": "#c6c6cd",
+          "on-primary-container": "#7d8497",
+          "on-primary-fixed-variant": "#404758",
+          "surface-variant": "#dce2f3",
+          "secondary": "#0051d5",
+          "secondary-container": "#316bf3",
+          "on-tertiary": "#ffffff",
+          "surface-container-low": "#f0f3ff",
+          "primary-fixed": "#dce2f7",
+          "on-primary": "#ffffff",
+          "on-secondary-container": "#fefcff",
+          "primary-container": "#141b2b",
+          "secondary-fixed-dim": "#b4c5ff",
+          "error-container": "#ffdad6",
+          "inverse-primary": "#c0c6db",
+          "primary-fixed-dim": "#c0c6db",
+          "on-secondary-fixed-variant": "#003ea8",
+          "on-surface-variant": "#45464c",
+          "tertiary-fixed-dim": "#4edea3",
+          "background": "#f9f9ff",
+          "on-primary-fixed": "#141b2b",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-highest": "#dce2f3",
+          "tertiary-fixed": "#6ffbbe",
+          "on-tertiary-container": "#009668",
+          "tertiary": "#000000",
+          "surface-container": "#e7eefe",
+          "on-tertiary-fixed-variant": "#005236",
+          "outline": "#76777d",
+          "on-error-container": "#93000a",
+          "surface-container-high": "#e2e8f8",
+          "inverse-surface": "#2a313d",
+          "surface-dim": "#d3daea",
+          "on-error": "#ffffff",
+          "on-background": "#151c27",
+          "primary": "#000000",
+          "secondary-fixed": "#dbe1ff",
+          "on-secondary": "#ffffff",
+          "on-secondary-fixed": "#00174b",
+          "on-tertiary-fixed": "#002113",
+          "error": "#ba1a1a",
+          "inverse-on-surface": "#ebf1ff",
+          "tertiary-container": "#002113",
+          "surface-tint": "#575e70",
+          "on-surface": "#151c27"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "margin-desktop": "2rem",
+          "gutter-desktop": "1.5rem",
+          "space-xl": "2rem",
+          "gutter": "1rem",
+          "space-lg": "1.25rem",
+          "space-xs": "0.25rem",
+          "space-sm": "0.5rem",
+          "margin": "1rem",
+          "space-md": "0.75rem"
+        },
+        "fontFamily": {
+          "headline-sm": [
+            "Geist"
+          ],
+          "display": [
+            "Geist"
+          ],
+          "body-md": [
+            "Geist"
+          ],
+          "headline-md": [
+            "Geist"
+          ],
+          "label-md": [
+            "Geist"
+          ],
+          "body-lg": [
+            "Geist"
+          ],
+          "headline-lg": [
+            "Geist"
+          ],
+          "code-mono": [
+            "JetBrains Mono"
+          ],
+          "display-mobile": [
+            "Geist"
+          ],
+          "body-sm": [
+            "Geist"
+          ],
+          "label-sm": [
+            "Geist"
+          ]
+        },
+        "fontSize": {
+          "headline-sm": [
+            "16px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.015em",
+              "fontWeight": "500"
+            }
+          ],
+          "display": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.03em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "-0.005em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-md": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "500"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-lg": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "32px",
+              "letterSpacing": "-0.025em",
+              "fontWeight": "600"
+            }
+          ],
+          "code-mono": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "display-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "label-sm": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest border-r border-outline-variant/40 z-50 flex flex-col justify-between"><div class="flex flex-col flex-1"><div class="h-14 flex items-center justify-between px-space-md border-b border-outline-variant/40"><div class="flex items-center gap-space-sm"><span class="font-headline-sm text-headline-sm text-primary tracking-tight font-medium">ApplyTrack</span><span class="font-label-sm text-label-sm bg-surface-container-high text-on-surface px-1.5 py-0.5 rounded-lg border border-outline-variant/60 font-semibold tracking-wider">PRO</span></div></div><div class="p-space-sm flex-1"><div class="px-space-sm pt-space-sm pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">Workspace</div><nav class="flex flex-col gap-space-xs" data-active-classes="bg-primary text-on-primary font-medium"><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="overview" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">grid_view</span><span class="font-body-md text-body-md">Overview</span></div></a><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="applications" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">task_alt</span><span class="font-body-md text-body-md">Applications</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-code-mono">42</span></a><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="saved-jobs" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">bookmark</span><span class="font-body-md text-body-md">Saved Jobs</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-code-mono">8</span></a><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="companies" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">corporate_fare</span><span class="font-body-md text-body-md">Companies</span></div></a><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="email-review" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">mark_email_unread</span><span class="font-body-md text-body-md">Email Review</span></div><span class="font-label-sm text-label-sm px-1.5 py-0.2 rounded bg-error-container text-on-error-container font-code-mono text-code-mono font-medium">3</span></a><div class="my-space-xs border-t border-outline-variant/30"></div><div class="px-space-sm pt-space-xs pb-space-xs font-label-sm text-label-sm text-outline tracking-wider uppercase">System</div><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="integrations" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">hub</span><span class="font-body-md text-body-md">Integrations</span></div></a><a class="group flex items-center justify-between px-space-sm py-1.5 rounded text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">settings</span><span class="font-body-md text-body-md">Settings</span></div></a></nav></div></div><div class="p-space-md border-t border-outline-variant/40 bg-surface-container-low/40"><div class="flex items-center justify-between"><div class="flex items-center gap-space-xs"><span class="w-2 h-2 rounded-full bg-tertiary-fixed-dim inline-block animate-pulse"></span><span class="font-label-sm text-label-sm text-on-surface font-medium">Sync Active</span></div><span class="font-code-mono text-code-mono text-[10px] text-outline">Just now</span></div><div class="mt-1 text-[11px] text-outline-variant font-code-mono truncate">Pipeline synchronized</div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/40 z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md flex-1 max-w-lg"><div class="flex items-center gap-space-sm w-full bg-surface-container-low px-space-sm py-1 rounded border border-outline-variant/50 text-outline"><span class="material-symbols-outlined text-[16px]">search</span><span class="flex-1 font-body-sm text-body-sm text-on-surface-variant/70">Search candidates, companies, roles...</span><kbd class="font-code-mono text-code-mono text-[10px] bg-surface-container-lowest px-1 py-0.5 rounded border border-outline-variant/60 text-on-surface-variant">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-1.5 border-r border-outline-variant/40 pr-space-md"><div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface border border-outline-variant/40 font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span><span>Gmail</span></div><div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface border border-outline-variant/40 font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span><span>Sheets</span></div><div class="flex items-center gap-1 px-2 py-0.5 rounded bg-surface-container text-on-surface border border-outline-variant/40 font-label-sm text-label-sm"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span><span>Extension</span></div></div><div class="flex items-center gap-space-sm"><button class="w-8 h-8 rounded flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-14 px-gutter-desktop min-h-screen bg-surface"><div class="flex flex-col w-full">
+<!-- Minimalist Architectural Grid Overlay container -->
+<div class="py-space-md space-y-space-md">
+<!-- Top Breadcrumb & Hierarchy Ribbon -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="font-code-mono text-code-mono text-outline uppercase tracking-wider text-[11px]">Workspace</span>
+<span class="font-code-mono text-code-mono text-outline-variant text-[11px]">/</span>
+<span class="font-code-mono text-code-mono text-on-surface uppercase tracking-wider text-[11px] font-medium">Saved Jobs &amp; Discovery</span>
+</div>
+<div class="flex items-center gap-space-sm font-code-mono text-code-mono text-label-sm text-outline">
+<span class="inline-flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+          Auto-sync active (Greenhouse, Lever, LinkedIn)
+        </span>
+</div>
+</div>
+<!-- Page Header & Global Command Line -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm">
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight font-semibold">Saved Jobs</h1>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container text-on-surface font-code-mono text-code-mono font-medium text-[11px]">8 Backlog Items</span>
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm">Parser v2.4</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Roles captured from LinkedIn, Wellfound, Greenhouse, and ATS portals awaiting review &amp; active application submission.</p>
+</div>
+<!-- Main Action Group -->
+<div class="flex items-center gap-space-xs flex-wrap">
+<button class="h-8 px-space-md bg-surface-container-lowest text-on-surface font-label-md text-label-md rounded flex items-center gap-1.5 hover:bg-surface-container transition-colors shadow-sm" id="quick-paste-btn">
+<span class="material-symbols-outlined text-[16px]">content_paste</span>
+<span>Quick Paste URL</span>
+</button>
+<button class="h-8 px-space-md bg-primary text-on-primary font-label-md text-label-md rounded flex items-center gap-1.5 hover:bg-primary-container transition-colors shadow-sm" id="add-job-btn">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>+ Add Job</span>
+</button>
+</div>
+</div>
+<!-- KPI / High-Density Metric Band -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-space-xs">
+<div class="bg-surface-container-lowest p-space-md rounded flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Total Backlog</span>
+<span class="material-symbols-outlined text-[16px]">bookmark</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-display text-display text-on-surface font-semibold tracking-tight">08</span>
+<span class="font-code-mono text-code-mono text-[11px] text-outline">roles queued</span>
+</div>
+<div class="mt-2 text-[11px] text-on-surface-variant font-code-mono truncate">Ready for conversion</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">High Priority Targets</span>
+<span class="material-symbols-outlined text-[16px] text-secondary">star</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-display text-display text-on-surface font-semibold tracking-tight">03</span>
+<span class="font-code-mono text-code-mono text-[11px] text-secondary font-medium">Stripe, Anthropic, Vercel</span>
+</div>
+<div class="mt-2 text-[11px] text-outline font-code-mono truncate">Referral routes available</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Avg. Est. Base Comp</span>
+<span class="material-symbols-outlined text-[16px]">payments</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-display text-display text-on-surface font-semibold tracking-tight">$192k</span>
+<span class="font-code-mono text-code-mono text-[11px] text-outline">median</span>
+</div>
+<div class="mt-2 text-[11px] text-outline font-code-mono truncate">Range: $165k — $250k</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">30d Velocity Conversion</span>
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-container">arrow_outward</span>
+</div>
+<div class="mt-space-sm flex items-baseline gap-space-xs">
+<span class="font-display text-display text-on-surface font-semibold tracking-tight">63.6%</span>
+<span class="font-code-mono text-code-mono text-[11px] text-on-tertiary-container font-medium">14 applied</span>
+</div>
+<div class="mt-2 text-[11px] text-outline font-code-mono truncate">Avg 1.8 days in backlog</div>
+</div>
+</div>
+<!-- Filter, Search & View Configuration Strip -->
+<div class="bg-surface-container-lowest p-space-sm rounded shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm flex-1">
+<!-- Search Input -->
+<div class="flex items-center gap-space-xs bg-surface-container-low px-space-sm py-1 rounded flex-1 max-w-md">
+<span class="material-symbols-outlined text-[16px] text-outline">search</span>
+<input class="bg-transparent border-0 outline-none w-full font-body-sm text-body-sm text-on-surface placeholder:text-outline/70 focus:ring-0" placeholder="Search saved jobs by title, company, tech stack..." type="text"/>
+<kbd class="font-code-mono text-code-mono text-[10px] bg-surface-container-lowest px-1.5 py-0.5 rounded text-on-surface-variant shadow-sm">⌘K</kbd>
+</div>
+<!-- Filter Dropdowns -->
+<div class="hidden sm:flex items-center gap-space-xs">
+<div class="relative">
+<button class="h-8 px-space-sm bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm rounded flex items-center gap-1.5 transition-colors">
+<span class="text-outline">Source:</span>
+<span class="font-medium">All Sources</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+<div class="relative">
+<button class="h-8 px-space-sm bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm rounded flex items-center gap-1.5 transition-colors">
+<span class="text-outline">Mode:</span>
+<span class="font-medium">Remote &amp; Hybrid</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+<div class="relative">
+<button class="h-8 px-space-sm bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm rounded flex items-center gap-1.5 transition-colors">
+<span class="text-outline">Saved:</span>
+<span class="font-medium">Last 30 Days</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- View Toggles and Bulk Trigger -->
+<div class="flex items-center justify-between sm:justify-end gap-space-xs">
+<button class="h-8 px-space-sm bg-surface-container-low hover:bg-surface-container text-on-surface-variant font-label-sm text-label-sm rounded flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">select_all</span>
+<span>Bulk Actions (0)</span>
+</button>
+<div class="flex items-center bg-surface-container-low p-0.5 rounded">
+<button class="w-7 h-7 flex items-center justify-center rounded bg-surface-container-lowest text-on-surface shadow-sm" title="Table View">
+<span class="material-symbols-outlined text-[16px]">table_rows</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:text-on-surface" title="Kanban View">
+<span class="material-symbols-outlined text-[16px]">view_kanban</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content Workspace Split: Saved Jobs Data Table & Selected Item Inspector Drawer -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md items-start">
+<!-- Primary Data Grid (8 or 12 Cols depending on drawer) -->
+<div class="xl:col-span-8 flex flex-col space-y-space-md">
+<div class="bg-surface-container-lowest rounded shadow-sm overflow-hidden">
+<!-- Table Header -->
+<div class="grid grid-cols-12 gap-space-sm px-space-md py-space-sm bg-surface-container-low font-label-sm text-label-sm text-outline uppercase tracking-wider items-center select-none">
+<div class="col-span-1 flex items-center gap-2">
+<input class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary cursor-pointer accent-primary" type="checkbox"/>
+<span>Co.</span>
+</div>
+<div class="col-span-4">Role &amp; Details</div>
+<div class="col-span-2 hidden md:block">Location / Mode</div>
+<div class="col-span-2 hidden lg:block">Est. Comp</div>
+<div class="col-span-3 text-right">Direct Pipeline Action</div>
+</div>
+<!-- Table Rows Container -->
+<div class="divide-y-0" id="jobs-rows-wrapper">
+<!-- Item 1: Stripe (High Match) -->
+<div class="grid grid-cols-12 gap-space-sm px-space-md py-space-sm items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group" onclick="selectJobItem(1)">
+<div class="col-span-1 flex items-center gap-2 min-w-0">
+<input class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary cursor-pointer accent-primary" onclick="event.stopPropagation()" type="checkbox"/>
+<div class="w-7 h-7 rounded bg-surface-container text-primary font-code-mono text-label-md font-semibold flex items-center justify-center shrink-0">
+                  S
+                </div>
+</div>
+<div class="col-span-4 min-w-0 pr-space-xs">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">Staff Infrastructure Engineer</span>
+<a class="text-outline hover:text-secondary shrink-0" href="#" onclick="event.stopPropagation()" title="Open original job posting">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-[11px] font-code-mono text-on-surface-variant truncate">
+<span class="font-semibold text-on-surface">Stripe</span>
+<span>•</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary text-[10px] font-medium">96% Match</span>
+<span>•</span>
+<span class="text-outline">Chrome Ext • 2d ago</span>
+</div>
+</div>
+<div class="col-span-2 hidden md:block min-w-0">
+<div class="font-body-sm text-body-sm text-on-surface truncate">San Francisco, CA</div>
+<div class="font-label-sm text-label-sm text-outline truncate">Hybrid (2 days/wk)</div>
+</div>
+<div class="col-span-2 hidden lg:block min-w-0">
+<span class="font-code-mono text-code-mono text-[12px] text-on-surface font-medium">$220k - $275k</span>
+<div class="text-[10px] font-code-mono text-outline">+ 0.08% Equity</div>
+</div>
+<div class="col-span-7 sm:col-span-7 md:col-span-5 lg:col-span-3 flex items-center justify-end gap-1.5">
+<button class="h-7 px-space-sm bg-primary text-on-primary font-label-sm text-label-sm rounded hover:bg-primary-container transition-colors flex items-center gap-1 shrink-0" onclick="event.stopPropagation(); convertJob(1)">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Mark Applied</span>
+</button>
+<div class="relative">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 2: OpenAI (Selected Target) -->
+<div class="grid grid-cols-12 gap-space-sm px-space-md py-space-sm items-center bg-surface-container-low/70 transition-colors cursor-pointer group" onclick="selectJobItem(2)">
+<div class="col-span-1 flex items-center gap-2 min-w-0">
+<input checked="" class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary cursor-pointer accent-primary" onclick="event.stopPropagation()" type="checkbox"/>
+<div class="w-7 h-7 rounded bg-primary text-on-primary font-code-mono text-label-md font-semibold flex items-center justify-center shrink-0">
+                  O
+                </div>
+</div>
+<div class="col-span-4 min-w-0 pr-space-xs">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">Staff Distributed Systems Engineer</span>
+<a class="text-outline hover:text-secondary shrink-0" href="#" onclick="event.stopPropagation()" title="Open original job posting">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-[11px] font-code-mono text-on-surface-variant truncate">
+<span class="font-semibold text-on-surface">OpenAI</span>
+<span>•</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface font-medium text-[10px]">Ref: Sarah C.</span>
+<span>•</span>
+<span class="text-outline">Greenhouse • 3d ago</span>
+</div>
+</div>
+<div class="col-span-2 hidden md:block min-w-0">
+<div class="font-body-sm text-body-sm text-on-surface truncate">San Francisco, CA</div>
+<div class="font-label-sm text-label-sm text-outline truncate">Onsite (Pioneer Bldg)</div>
+</div>
+<div class="col-span-2 hidden lg:block min-w-0">
+<span class="font-code-mono text-code-mono text-[12px] text-on-surface font-medium">$245k - $310k</span>
+<div class="text-[10px] font-code-mono text-outline">+ PPU units</div>
+</div>
+<div class="col-span-7 sm:col-span-7 md:col-span-5 lg:col-span-3 flex items-center justify-end gap-1.5">
+<button class="h-7 px-space-sm bg-primary text-on-primary font-label-sm text-label-sm rounded hover:bg-primary-container transition-colors flex items-center gap-1 shrink-0" onclick="event.stopPropagation(); convertJob(2)">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Mark Applied</span>
+</button>
+<div class="relative">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 3: Anthropic -->
+<div class="grid grid-cols-12 gap-space-sm px-space-md py-space-sm items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group" onclick="selectJobItem(3)">
+<div class="col-span-1 flex items-center gap-2 min-w-0">
+<input class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary cursor-pointer accent-primary" onclick="event.stopPropagation()" type="checkbox"/>
+<div class="w-7 h-7 rounded bg-surface-container text-primary font-code-mono text-label-md font-semibold flex items-center justify-center shrink-0">
+                  A
+                </div>
+</div>
+<div class="col-span-4 min-w-0 pr-space-xs">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">Lead Fullstack Product Architect</span>
+<a class="text-outline hover:text-secondary shrink-0" href="#" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-[11px] font-code-mono text-on-surface-variant truncate">
+<span class="font-semibold text-on-surface">Anthropic</span>
+<span>•</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary text-[10px] font-medium">91% Match</span>
+<span>•</span>
+<span class="text-outline">LinkedIn • 4d ago</span>
+</div>
+</div>
+<div class="col-span-2 hidden md:block min-w-0">
+<div class="font-body-sm text-body-sm text-on-surface truncate">Remote — US</div>
+<div class="font-label-sm text-label-sm text-outline truncate">Any US timezone</div>
+</div>
+<div class="col-span-2 hidden lg:block min-w-0">
+<span class="font-code-mono text-code-mono text-[12px] text-on-surface font-medium">$210k - $260k</span>
+<div class="text-[10px] font-code-mono text-outline">+ Generous Equity</div>
+</div>
+<div class="col-span-7 sm:col-span-7 md:col-span-5 lg:col-span-3 flex items-center justify-end gap-1.5">
+<button class="h-7 px-space-sm bg-primary text-on-primary font-label-sm text-label-sm rounded hover:bg-primary-container transition-colors flex items-center gap-1 shrink-0" onclick="event.stopPropagation(); convertJob(3)">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Mark Applied</span>
+</button>
+<div class="relative">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 4: Vercel -->
+<div class="grid grid-cols-12 gap-space-sm px-space-md py-space-sm items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group" onclick="selectJobItem(4)">
+<div class="col-span-1 flex items-center gap-2 min-w-0">
+<input class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary cursor-pointer accent-primary" onclick="event.stopPropagation()" type="checkbox"/>
+<div class="w-7 h-7 rounded bg-surface-container text-primary font-code-mono text-label-md font-semibold flex items-center justify-center shrink-0">
+                  V
+                </div>
+</div>
+<div class="col-span-4 min-w-0 pr-space-xs">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">Principal DX Engineer (Frameworks)</span>
+<a class="text-outline hover:text-secondary shrink-0" href="#" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-[11px] font-code-mono text-on-surface-variant truncate">
+<span class="font-semibold text-on-surface">Vercel</span>
+<span>•</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface font-medium text-[10px]">Next.js Ecosystem</span>
+<span>•</span>
+<span class="text-outline">Chrome Ext • 5d ago</span>
+</div>
+</div>
+<div class="col-span-2 hidden md:block min-w-0">
+<div class="font-body-sm text-body-sm text-on-surface truncate">Remote — Global</div>
+<div class="font-label-sm text-label-sm text-outline truncate">Async first culture</div>
+</div>
+<div class="col-span-2 hidden lg:block min-w-0">
+<span class="font-code-mono text-code-mono text-[12px] text-on-surface font-medium">$205k - $240k</span>
+<div class="text-[10px] font-code-mono text-outline">Tier 1 Remote pay</div>
+</div>
+<div class="col-span-7 sm:col-span-7 md:col-span-5 lg:col-span-3 flex items-center justify-end gap-1.5">
+<button class="h-7 px-space-sm bg-primary text-on-primary font-label-sm text-label-sm rounded hover:bg-primary-container transition-colors flex items-center gap-1 shrink-0" onclick="event.stopPropagation(); convertJob(4)">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Mark Applied</span>
+</button>
+<div class="relative">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 5: Linear -->
+<div class="grid grid-cols-12 gap-space-sm px-space-md py-space-sm items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group" onclick="selectJobItem(5)">
+<div class="col-span-1 flex items-center gap-2 min-w-0">
+<input class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary cursor-pointer accent-primary" onclick="event.stopPropagation()" type="checkbox"/>
+<div class="w-7 h-7 rounded bg-surface-container text-primary font-code-mono text-label-md font-semibold flex items-center justify-center shrink-0">
+                  L
+                </div>
+</div>
+<div class="col-span-4 min-w-0 pr-space-xs">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">Senior Product Designer</span>
+<a class="text-outline hover:text-secondary shrink-0" href="#" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-[11px] font-code-mono text-on-surface-variant truncate">
+<span class="font-semibold text-on-surface">Linear</span>
+<span>•</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface font-medium text-[10px]">Portfolio Required</span>
+<span>•</span>
+<span class="text-outline">Wellfound • 6d ago</span>
+</div>
+</div>
+<div class="col-span-2 hidden md:block min-w-0">
+<div class="font-body-sm text-body-sm text-on-surface truncate">Remote (US/EU)</div>
+<div class="font-label-sm text-label-sm text-outline truncate">Sync meetings &lt; 2hr/wk</div>
+</div>
+<div class="col-span-2 hidden lg:block min-w-0">
+<span class="font-code-mono text-code-mono text-[12px] text-on-surface font-medium">$180k - $215k</span>
+<div class="text-[10px] font-code-mono text-outline">Standard package</div>
+</div>
+<div class="col-span-7 sm:col-span-7 md:col-span-5 lg:col-span-3 flex items-center justify-end gap-1.5">
+<button class="h-7 px-space-sm bg-primary text-on-primary font-label-sm text-label-sm rounded hover:bg-primary-container transition-colors flex items-center gap-1 shrink-0" onclick="event.stopPropagation(); convertJob(5)">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Mark Applied</span>
+</button>
+<div class="relative">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 6: Figma -->
+<div class="grid grid-cols-12 gap-space-sm px-space-md py-space-sm items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group" onclick="selectJobItem(6)">
+<div class="col-span-1 flex items-center gap-2 min-w-0">
+<input class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary cursor-pointer accent-primary" onclick="event.stopPropagation()" type="checkbox"/>
+<div class="w-7 h-7 rounded bg-surface-container text-primary font-code-mono text-label-md font-semibold flex items-center justify-center shrink-0">
+                  F
+                </div>
+</div>
+<div class="col-span-4 min-w-0 pr-space-xs">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">Systems Software Engineer (C++/Wasm)</span>
+<a class="text-outline hover:text-secondary shrink-0" href="#" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-[11px] font-code-mono text-on-surface-variant truncate">
+<span class="font-semibold text-on-surface">Figma</span>
+<span>•</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-secondary text-[10px] font-medium">88% Match</span>
+<span>•</span>
+<span class="text-outline">Chrome Ext • 1w ago</span>
+</div>
+</div>
+<div class="col-span-2 hidden md:block min-w-0">
+<div class="font-body-sm text-body-sm text-on-surface truncate">San Francisco / NY</div>
+<div class="font-label-sm text-label-sm text-outline truncate">Hybrid model</div>
+</div>
+<div class="col-span-2 hidden lg:block min-w-0">
+<span class="font-code-mono text-code-mono text-[12px] text-on-surface font-medium">$215k - $250k</span>
+<div class="text-[10px] font-code-mono text-outline">+ RSU package</div>
+</div>
+<div class="col-span-7 sm:col-span-7 md:col-span-5 lg:col-span-3 flex items-center justify-end gap-1.5">
+<button class="h-7 px-space-sm bg-primary text-on-primary font-label-sm text-label-sm rounded hover:bg-primary-container transition-colors flex items-center gap-1 shrink-0" onclick="event.stopPropagation(); convertJob(6)">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Mark Applied</span>
+</button>
+<div class="relative">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 7: Datadog -->
+<div class="grid grid-cols-12 gap-space-sm px-space-md py-space-sm items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group" onclick="selectJobItem(7)">
+<div class="col-span-1 flex items-center gap-2 min-w-0">
+<input class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary cursor-pointer accent-primary" onclick="event.stopPropagation()" type="checkbox"/>
+<div class="w-7 h-7 rounded bg-surface-container text-primary font-code-mono text-label-md font-semibold flex items-center justify-center shrink-0">
+                  DD
+                </div>
+</div>
+<div class="col-span-4 min-w-0 pr-space-xs">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">Senior Cloud Platform Architect</span>
+<a class="text-outline hover:text-secondary shrink-0" href="#" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-[11px] font-code-mono text-on-surface-variant truncate">
+<span class="font-semibold text-on-surface">Datadog</span>
+<span>•</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface font-medium text-[10px]">K8s Core</span>
+<span>•</span>
+<span class="text-outline">Greenhouse ATS • 1w ago</span>
+</div>
+</div>
+<div class="col-span-2 hidden md:block min-w-0">
+<div class="font-body-sm text-body-sm text-on-surface truncate">Boston, MA / Remote</div>
+<div class="font-label-sm text-label-sm text-outline truncate">US East Coast</div>
+</div>
+<div class="col-span-2 hidden lg:block min-w-0">
+<span class="font-code-mono text-code-mono text-[12px] text-on-surface font-medium">$190k - $225k</span>
+<div class="text-[10px] font-code-mono text-outline">+ ESPP Benefit</div>
+</div>
+<div class="col-span-7 sm:col-span-7 md:col-span-5 lg:col-span-3 flex items-center justify-end gap-1.5">
+<button class="h-7 px-space-sm bg-primary text-on-primary font-label-sm text-label-sm rounded hover:bg-primary-container transition-colors flex items-center gap-1 shrink-0" onclick="event.stopPropagation(); convertJob(7)">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Mark Applied</span>
+</button>
+<div class="relative">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Item 8: Retool -->
+<div class="grid grid-cols-12 gap-space-sm px-space-md py-space-sm items-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group" onclick="selectJobItem(8)">
+<div class="col-span-1 flex items-center gap-2 min-w-0">
+<input class="w-3.5 h-3.5 rounded bg-surface-container-lowest text-primary cursor-pointer accent-primary" onclick="event.stopPropagation()" type="checkbox"/>
+<div class="w-7 h-7 rounded bg-surface-container text-primary font-code-mono text-label-md font-semibold flex items-center justify-center shrink-0">
+                  R
+                </div>
+</div>
+<div class="col-span-4 min-w-0 pr-space-xs">
+<div class="flex items-center gap-1.5 truncate">
+<span class="font-headline-sm text-headline-sm text-on-surface font-medium truncate">Developer Advocate / Lead DX</span>
+<a class="text-outline hover:text-secondary shrink-0" href="#" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-[11px] font-code-mono text-on-surface-variant truncate">
+<span class="font-semibold text-on-surface">Retool</span>
+<span>•</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container text-on-surface font-medium text-[10px]">Community Track</span>
+<span>•</span>
+<span class="text-outline">Manual entry • 12d ago</span>
+</div>
+</div>
+<div class="col-span-2 hidden md:block min-w-0">
+<div class="font-body-sm text-body-sm text-on-surface truncate">San Francisco, CA</div>
+<div class="font-label-sm text-label-sm text-outline truncate">In-office flexible</div>
+</div>
+<div class="col-span-2 hidden lg:block min-w-0">
+<span class="font-code-mono text-code-mono text-[12px] text-on-surface font-medium">$175k - $210k</span>
+<div class="text-[10px] font-code-mono text-outline">+ Travel stipend</div>
+</div>
+<div class="col-span-7 sm:col-span-7 md:col-span-5 lg:col-span-3 flex items-center justify-end gap-1.5">
+<button class="h-7 px-space-sm bg-primary text-on-primary font-label-sm text-label-sm rounded hover:bg-primary-container transition-colors flex items-center gap-1 shrink-0" onclick="event.stopPropagation(); convertJob(8)">
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+<span>Mark Applied</span>
+</button>
+<div class="relative">
+<button class="w-7 h-7 flex items-center justify-center rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface" onclick="event.stopPropagation()">
+<span class="material-symbols-outlined text-[16px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Table Bottom Bar -->
+<div class="px-space-md py-space-sm bg-surface-container-low flex items-center justify-between text-outline text-[11px] font-code-mono">
+<div class="flex items-center gap-space-sm">
+<span>Displaying 8 of 8 saved opportunities</span>
+<span class="hidden sm:inline">•</span>
+<span class="hidden sm:inline">Auto-archive inactive links enabled</span>
+</div>
+<div class="flex items-center gap-1 text-on-surface">
+<span class="text-outline">Batch select:</span>
+<kbd class="px-1 py-0.5 bg-surface-container rounded text-[10px]">Shift</kbd> + click
+            </div>
+</div>
+</div>
+<!-- Collapsible Empty State & Extension Discovery Banner (For empty states reference) -->
+<div class="p-space-md rounded bg-surface-container-lowest shadow-sm flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded bg-surface-container text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[22px]">extension</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-medium">Capture jobs with 1-click using ApplyTrack Extension</h4>
+<span class="font-code-mono text-code-mono text-[10px] px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface">Chrome / Brave</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Parse job specs directly from LinkedIn, Lever, Greenhouse, Workday, and Ashby without leaving the tab.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm shrink-0 w-full md:w-auto justify-end">
+<button class="h-8 px-space-md bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md rounded transition-colors">
+              Install Add-on
+            </button>
+<button class="h-8 px-space-md bg-primary text-on-primary font-label-md text-label-md rounded hover:bg-primary-container transition-colors">
+              Test Extractor
+            </button>
+</div>
+</div>
+</div>
+<!-- Contextual Inspector Drawer: OpenAI Active Preview (4 Cols) -->
+<div class="xl:col-span-4 flex flex-col space-y-space-md">
+<!-- Job Card Preview Drawer -->
+<div class="bg-surface-container-lowest rounded shadow-sm p-space-md flex flex-col space-y-space-md">
+<!-- Inspector Header -->
+<div class="flex items-start justify-between pb-space-xs">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded bg-primary text-on-primary font-code-mono text-headline-sm font-semibold flex items-center justify-center">
+                O
+              </div>
+<div>
+<span class="font-code-mono text-code-mono text-[10px] uppercase text-outline tracking-wider">Job Ingestion ID: #OB-8821</span>
+<h3 class="font-headline-md text-headline-md text-on-surface font-medium leading-tight">OpenAI</h3>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="w-7 h-7 flex items-center justify-center text-outline hover:text-on-surface rounded hover:bg-surface-container">
+<span class="material-symbols-outlined text-[16px]">share</span>
+</button>
+<button class="w-7 h-7 flex items-center justify-center text-outline hover:text-on-surface rounded hover:bg-surface-container">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</div>
+<!-- Position Meta -->
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Staff Distributed Systems Engineer</h2>
+<div class="flex items-center gap-2 mt-1 text-[12px] font-code-mono text-outline">
+<span class="material-symbols-outlined text-[14px]">location_on</span>
+<span>San Francisco, CA (Pioneer Building)</span>
+</div>
+<div class="flex items-center gap-2 mt-1 text-[12px] font-code-mono text-outline">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+<span>Captured: Nov 24, 2024 at 16:42 UTC</span>
+</div>
+</div>
+<!-- Compensation & Match Banner -->
+<div class="p-space-sm rounded bg-surface-container-low flex items-center justify-between">
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Estimated Base Pay</div>
+<div class="font-code-mono text-code-mono text-headline-sm text-on-surface font-semibold">$245,000 — $310,000</div>
+</div>
+<div class="text-right">
+<span class="px-2 py-0.5 rounded-lg bg-surface-container-high text-secondary font-code-mono text-code-mono text-[11px] font-medium">94% Profile Alignment</span>
+</div>
+</div>
+<!-- Extracted Tech Stack / Requirements -->
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-space-xs">Parsed Requirements &amp; Stack</div>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-[11px]">Go</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-[11px]">Raft / Paxos</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-[11px]">Kubernetes</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-[11px]">Python</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-[11px]">Distributed Storage</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-[11px]">C++</span>
+<span class="px-2 py-0.5 rounded bg-surface-container text-on-surface font-code-mono text-[11px]">Low Latency</span>
+</div>
+</div>
+<!-- Extracted Raw Summary Snippet -->
+<div>
+<div class="font-label-sm text-label-sm text-outline uppercase tracking-wider mb-space-xs">Role Abstract</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed bg-surface-container-low p-space-sm rounded">
+              "We are seeking staff-level systems engineers to design and scale the next-generation distributed inference engine and model serving fabric. You will build highly reliable, zero-downtime clusters orchestrating hundreds of thousands of GPUs..."
+            </p>
+</div>
+<!-- Sourced Origin Link & Notes -->
+<div class="space-y-space-xs font-code-mono text-code-mono text-[11px]">
+<div class="flex items-center justify-between text-outline">
+<span>Source Provider:</span>
+<span class="text-on-surface">Greenhouse ATS Integration</span>
+</div>
+<div class="flex items-center justify-between text-outline">
+<span>Target Pipeline Stage:</span>
+<span class="text-secondary font-medium">Screening / Applied</span>
+</div>
+<div class="flex items-center justify-between text-outline">
+<span>Assigned Resume:</span>
+<span class="text-on-surface">Systems_Architect_Resume_v4.pdf</span>
+</div>
+</div>
+<!-- Action Buttons in Drawer -->
+<div class="pt-space-xs flex flex-col gap-space-xs">
+<button class="w-full h-9 bg-primary text-on-primary font-label-md text-label-md rounded flex items-center justify-center gap-2 hover:bg-primary-container transition-colors shadow-sm font-medium" onclick="convertJob(2)">
+<span class="material-symbols-outlined text-[16px]">send</span>
+<span>Convert to Active Application</span>
+</button>
+<div class="grid grid-cols-2 gap-space-xs">
+<a class="h-8 bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm rounded flex items-center justify-center gap-1 transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">edit_note</span>
+<span>Add Note</span>
+</a>
+<a class="h-8 bg-surface-container-low hover:bg-surface-container text-on-surface font-label-sm text-label-sm rounded flex items-center justify-center gap-1 transition-colors" href="#">
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+<span>Open Link</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Quick Integration Status Tile -->
+<div class="bg-surface-container-lowest p-space-md rounded shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+<div>
+<div class="font-label-md text-label-md text-on-surface font-medium">Auto-Parsing Engine Active</div>
+<div class="font-code-mono text-code-mono text-[10px] text-outline">Latency: 284ms • Last check 4m ago</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline text-[18px]">verified</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function selectJobItem(id) {
+    // Micro-interaction for row selection state
+    console.log("Selected job ID:", id);
+  }
+
+  function convertJob(id) {
+    const confirmation = confirm("Convert this saved role into an active tracked application? It will move to the 'Applied' pipeline stage.");
+    if (confirmation) {
+      alert("Role #" + id + " promoted to Applications pipeline with sync enabled.");
+    }
+  }
+
+  // Quick Paste URL modal simulation
+  document.getElementById('quick-paste-btn')?.addEventListener('click', () => {
+    const url = prompt("Paste job link (LinkedIn, Greenhouse, Lever, Ashby, or career page):");
+    if (url) {
+      alert("Extracting metadata for: " + url + " — Job will be queued in Saved Jobs.");
+    }
+  });
+
+  document.getElementById('add-job-btn')?.addEventListener('click', () => {
+    alert("Manual role entry modal: Configure company, compensation bracket, and notes.");
+  });
+</script></main></div></body></html>

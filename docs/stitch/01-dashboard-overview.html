@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"outline":"#76777d","surface-container-lowest":"#ffffff","tertiary-container":"#002113","tertiary-fixed-dim":"#4edea3","on-tertiary-fixed":"#002113","secondary-container":"#316bf3","surface-bright":"#f9f9ff","inverse-primary":"#c0c6db","on-secondary-container":"#fefcff","surface-container-low":"#f0f3ff","on-error-container":"#93000a","on-secondary-fixed":"#00174b","primary-fixed":"#dce2f7","primary-fixed-dim":"#c0c6db","on-primary-container":"#7d8497","on-background":"#151c27","on-secondary-fixed-variant":"#003ea8","on-primary-fixed-variant":"#404758","secondary-fixed-dim":"#b4c5ff","on-surface-variant":"#45464c","surface-container":"#e7eefe","on-tertiary":"#ffffff","on-secondary":"#ffffff","inverse-surface":"#2a313d","error":"#ba1a1a","primary":"#000000","surface-variant":"#dce2f3","error-container":"#ffdad6","on-primary":"#ffffff","tertiary-fixed":"#6ffbbe","inverse-on-surface":"#ebf1ff","tertiary":"#000000","on-tertiary-container":"#009668","on-surface":"#151c27","surface":"#f9f9ff","on-primary-fixed":"#141b2b","primary-container":"#141b2b","surface-tint":"#575e70","outline-variant":"#c6c6cd","secondary-fixed":"#dbe1ff","on-error":"#ffffff","surface-dim":"#d3daea","surface-container-highest":"#dce2f3","background":"#f9f9ff","on-tertiary-fixed-variant":"#005236","secondary":"#0051d5","surface-container-high":"#e2e8f8"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"margin":"1rem","space-xl":"2rem","space-lg":"1.25rem","space-xs":"0.25rem","space-sm":"0.5rem","margin-desktop":"2rem","gutter-desktop":"1.5rem","gutter":"1rem","space-md":"0.75rem"},"fontFamily":{"headline-lg":["Geist"],"label-md":["Geist"],"headline-md":["Geist"],"body-sm":["Geist"],"display-mobile":["Geist"],"body-md":["Geist"],"label-sm":["Geist"],"body-lg":["Geist"],"headline-sm":["Geist"],"code-mono":["JetBrains Mono"],"display":["Geist"]},"fontSize":{"headline-lg":["24px",{"lineHeight":"32px","letterSpacing":"-0.025em","fontWeight":"600"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"headline-md":["20px",{"lineHeight":"28px","letterSpacing":"-0.02em","fontWeight":"500"}],"body-sm":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"display-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-md":["13px",{"lineHeight":"20px","letterSpacing":"-0.005em","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"500"}],"body-lg":["15px",{"lineHeight":"24px","letterSpacing":"-0.01em","fontWeight":"400"}],"headline-sm":["16px",{"lineHeight":"24px","letterSpacing":"-0.015em","fontWeight":"500"}],"code-mono":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"display":["36px",{"lineHeight":"44px","letterSpacing":"-0.03em","fontWeight":"600"}]}}}}</script></head><body class="bg-surface-container-lowest font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-60 bg-surface-container-lowest border-r border-outline-variant/30 z-50 flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-space-lg flex items-center gap-space-sm border-b border-outline-variant/30"><img alt="ApplyTrack Minimalist Monogram" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrDCE7V2Z2k1IcmszchAKoZzeOybbyTtwnsTCrAVwDDI-TOfv5WJg-TPZ8-l5NiYuRgMc4fmYyErGNCmsRjeGEwuHjTQMFaXEd8Ufn8uEuf70m_zfV4E3u6NZd7muAJ0yu3Y3wHBE8DbNUjEheyYm67ahUK-l0d-NvYA4lgWlxBjZDekR-Xzyf1mCqzYA4K8I1FvPoqPtr2zwEYT1z6vXSwB8eHMSFWUGtMXqnQH9-F04g"/><span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">ApplyTrack</span><span class="font-code-mono text-label-sm uppercase bg-surface-container-high text-on-surface px-1.5 py-0.5 rounded tracking-wider">PRO</span></div><nav class="flex flex-col gap-0.5 px-space-sm py-space-md" data-active-classes="bg-surface-container text-on-surface font-medium"><a aria-current="page" class="flex items-center justify-between px-space-sm py-2 rounded transition-colors bg-surface-container text-on-surface font-medium" data-path="overview" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">dashboard</span><span>Overview</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="applications" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">view_kanban</span><span>Applications</span></div><span class="font-code-mono text-label-sm px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">42</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="saved-jobs" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">bookmark</span><span>Saved Jobs</span></div><span class="font-code-mono text-label-sm px-1.5 py-0.2 rounded bg-surface-container-high text-on-surface-variant">8</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="companies" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">apartment</span><span>Companies</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="email-review" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">mark_email_unread</span><span>Email Review</span></div><span class="font-code-mono text-label-sm px-1.5 py-0.2 rounded bg-error-container text-on-error-container font-medium">3</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="integrations" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">sync_alt</span><span>Integrations</span></div></a><a class="flex items-center justify-between px-space-sm py-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" data-path="settings" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></div></a></nav></div><div class="p-space-sm m-space-sm rounded border border-outline-variant/40 bg-surface-container-low/50"><div class="flex items-center justify-between mb-space-xs"><span class="font-label-sm text-label-sm text-on-surface-variant font-medium uppercase tracking-wider">Sync Status</span><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span></div><div class="flex flex-col gap-1.5"><div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant"><span>Gmail</span><span class="font-code-mono text-[10px] text-tertiary-container">Synced</span></div><div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant"><span>Sheets</span><span class="font-code-mono text-[10px] text-tertiary-container">Synced</span></div><div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant"><span>Extension</span><span class="font-code-mono text-[10px] text-tertiary-container">Active</span></div></div></div></aside><div class="pl-60"><header class="fixed top-0 left-60 right-0 h-14 bg-surface-container-lowest/90 backdrop-blur-md border-b border-outline-variant/30 z-40 px-space-lg flex items-center justify-between"><div class="flex items-center gap-space-md flex-1 max-w-md"><div class="flex items-center w-full bg-surface-container-lowest border border-outline-variant/60 rounded px-2.5 py-1 gap-2 text-on-surface-variant focus-within:border-primary"><span class="material-symbols-outlined text-[16px]">search</span><input class="bg-transparent w-full text-body-sm font-body-sm text-on-surface focus:outline-none placeholder:text-outline" placeholder="Search companies, roles, status..." type="text"/><kbd class="font-code-mono text-label-sm bg-surface-container-high px-1.5 py-0.5 rounded text-on-surface-variant border border-outline-variant/40">⌘K</kbd></div></div><div class="flex items-center gap-space-md"><div class="hidden lg:flex items-center gap-1.5 px-2.5 py-1 bg-surface-container-low border border-outline-variant/40 rounded font-label-sm text-label-sm text-on-surface-variant"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span><span>Gmail &amp; Sheets Connected</span></div><button class="flex items-center gap-1.5 bg-primary text-on-primary hover:bg-inverse-surface px-3 py-1.5 rounded font-label-md text-label-md transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">add</span><span>Add Application</span></button><button class="relative p-1.5 text-on-surface-variant hover:text-on-surface rounded transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full ring-2 ring-surface-container-lowest"></span></button><div class="flex items-center pl-2 border-l border-outline-variant/40"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline-variant/40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgmtMtIMx7ngCwvLlF_G14gs2iJI4VK9D02ObyJwrwuLOgjN_taWca5diYbVH0gNBuj_xsXaJRdsfNKEgq_9nNyCV_nmVrnJoyvJ74PoOUPeAyiOyyGIHML2pWZ2bUHrKGWYUyJ4fbCVDK98KyqtaEIfCAf9jSaqj_SJyKZtNleLVrN4_XYGGIowcw803uOTiaD_yu7Ya1-FPN5Ei_IWJYHntBci6Gbp0PS2bXHGLT"/></div></div></header><main class="relative pt-14 bg-surface-container-lowest min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Utility Bar: Swiss Structural Header -->
+<div class="px-space-xl py-space-lg flex flex-col md:flex-row md:items-center md:justify-between gap-space-md bg-surface-container-lowest">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Overview</span>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+<span>Live Tracking Active</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Continuous synchronization across Google Workspace, LinkedIn &amp; custom web jobs.
+      </p>
+</div>
+<!-- Quick Action / Date Selectors -->
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="relative">
+<button class="h-8 px-space-sm bg-surface-container-low hover:bg-surface-container text-on-surface rounded font-label-md text-label-md flex items-center gap-2 transition-colors" id="rangeSelector" type="button">
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">calendar_today</span>
+<span>Last 30 Days</span>
+<span class="material-symbols-outlined text-[15px] text-on-surface-variant">expand_more</span>
+</button>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 h-8 bg-surface-container-low rounded font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[14px] text-tertiary-container">sync</span>
+<span class="font-code-mono text-label-sm">Sync: 2m ago</span>
+</div>
+<button class="h-8 px-space-md bg-primary hover:bg-inverse-surface text-on-primary rounded font-label-md text-label-md flex items-center gap-1.5 transition-colors" type="button">
+<span class="material-symbols-outlined text-[15px]">add</span>
+<span>Log Application</span>
+</button>
+</div>
+</div>
+<!-- Key Metrics Row (6 Minimal Stark Cards) -->
+<div class="px-space-xl pb-space-lg">
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-space-sm">
+<!-- Metric 1 -->
+<div class="bg-surface-container-low/60 hover:bg-surface-container-low transition-colors p-space-md rounded flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Total Applications</span>
+<span class="font-code-mono text-[10px] px-1.5 py-0.5 rounded bg-tertiary-fixed text-on-tertiary-fixed font-medium">+19%</span>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg font-semibold tracking-tight text-on-surface">42</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">+8 logged this week</div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container-low/60 hover:bg-surface-container-low transition-colors p-space-md rounded flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Active Pipeline</span>
+<span class="font-code-mono text-label-sm text-secondary font-medium">6 stages</span>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg font-semibold tracking-tight text-on-surface">28</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">66.7% progressing</div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container-low/60 hover:bg-surface-container-low transition-colors p-space-md rounded flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Interviews</span>
+<span class="font-code-mono text-[10px] px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed font-medium">Next Thu</span>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg font-semibold tracking-tight text-on-surface">5</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 truncate">Stripe Tech Screen (2:00 PM)</div>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-container-low/60 hover:bg-surface-container-low transition-colors p-space-md rounded flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Offers</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg font-semibold tracking-tight text-on-surface">1</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5 truncate">Figma ($185k base, Dec 12)</div>
+</div>
+</div>
+<!-- Metric 5 -->
+<div class="bg-surface-container-low/60 hover:bg-surface-container-low transition-colors p-space-md rounded flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Response Rate</span>
+<span class="font-code-mono text-[10px] text-tertiary-container font-medium">Top 5%</span>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg font-semibold tracking-tight text-on-surface">35.7%</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">+4.2% vs avg benchmark</div>
+</div>
+</div>
+<!-- Metric 6 -->
+<div class="bg-surface-container-low/60 hover:bg-surface-container-low transition-colors p-space-md rounded flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Rejections</span>
+<span class="font-code-mono text-[10px] text-on-surface-variant">Closure</span>
+</div>
+<div class="mt-space-md">
+<div class="font-headline-lg text-headline-lg font-semibold tracking-tight text-on-surface">8</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-0.5">19.0% closure rate</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Primary Asymmetric Grid: Main Column (8-col) + Sidebar Auxiliary (4-col) -->
+<div class="px-space-xl pb-space-xl grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- LEFT MAIN COLUMN (8 cols) -->
+<div class="xl:col-span-8 flex flex-col gap-space-lg">
+<!-- Velocity & Funnel Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between pb-space-md gap-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Application Velocity &amp; Funnel Flow</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Submissions over past 5 weeks correlated against stage conversion rates.</p>
+</div>
+<div class="flex items-center gap-space-sm font-label-sm text-label-sm">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded bg-primary"></span>
+              Weekly Submissions
+            </span>
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded bg-secondary-container"></span>
+              Interview Converted
+            </span>
+</div>
+</div>
+<!-- Metric Graphics Grid: Weekly Bars + Pure Funnel Steps -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mt-space-md pt-space-md">
+<!-- Bar Graph: Weeks 44-48 -->
+<div class="lg:col-span-7 flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Weekly Submission Volume</span>
+<span class="font-code-mono text-label-sm text-on-surface">Avg 8.4/wk</span>
+</div>
+<!-- SVG Monochrome Pure Metric Chart -->
+<div class="w-full h-44 flex items-end justify-between px-2 pt-4 bg-surface-container-low/40 rounded">
+<!-- Week 44 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="font-code-mono text-[10px] text-on-surface-variant group-hover:text-on-surface transition-colors">6</div>
+<div class="w-10 bg-primary/20 rounded-t flex flex-col justify-end overflow-hidden" style="height: 50%;">
+<div class="w-full bg-primary" style="height: 33%;"></div>
+</div>
+<span class="font-code-mono text-label-sm text-on-surface-variant">W44</span>
+</div>
+<!-- Week 45 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="font-code-mono text-[10px] text-on-surface-variant group-hover:text-on-surface transition-colors">9</div>
+<div class="w-10 bg-primary/20 rounded-t flex flex-col justify-end overflow-hidden" style="height: 75%;">
+<div class="w-full bg-secondary-container" style="height: 44%;"></div>
+</div>
+<span class="font-code-mono text-label-sm text-on-surface-variant">W45</span>
+</div>
+<!-- Week 46 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="font-code-mono text-[10px] text-on-surface-variant group-hover:text-on-surface transition-colors">7</div>
+<div class="w-10 bg-primary/20 rounded-t flex flex-col justify-end overflow-hidden" style="height: 58%;">
+<div class="w-full bg-primary" style="height: 28%;"></div>
+</div>
+<span class="font-code-mono text-label-sm text-on-surface-variant">W46</span>
+</div>
+<!-- Week 47 -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="font-code-mono text-[10px] text-on-surface-variant group-hover:text-on-surface transition-colors">12</div>
+<div class="w-10 bg-primary/20 rounded-t flex flex-col justify-end overflow-hidden" style="height: 100%;">
+<div class="w-full bg-secondary-container" style="height: 50%;"></div>
+</div>
+<span class="font-code-mono text-label-sm text-on-surface-variant">W47</span>
+</div>
+<!-- Week 48 (Current) -->
+<div class="flex flex-col items-center gap-2 h-full justify-end group">
+<div class="font-code-mono text-[10px] text-tertiary-container font-medium">8</div>
+<div class="w-10 bg-primary/30 rounded-t flex flex-col justify-end overflow-hidden" style="height: 66%;">
+<div class="w-full bg-primary" style="height: 62%;"></div>
+</div>
+<span class="font-code-mono text-label-sm text-on-surface font-medium">W48</span>
+</div>
+</div>
+</div>
+<!-- Stage Conversion Stepper -->
+<div class="lg:col-span-5 flex flex-col justify-between bg-surface-container-low/40 p-space-md rounded">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider mb-space-sm">Pipeline Conversion Rate</span>
+<div class="flex flex-col gap-2.5">
+<!-- Step 1 -->
+<div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface">Ingested / Applied</span>
+<span class="font-code-mono text-label-sm text-on-surface font-medium">42 <span class="text-on-surface-variant text-[11px] font-normal">(100%)</span></span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full" style="width: 100%;"></div>
+</div>
+</div>
+<!-- Step 2 -->
+<div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface">Technical Assessment</span>
+<span class="font-code-mono text-label-sm text-on-surface font-medium">12 <span class="text-on-surface-variant text-[11px] font-normal">(28.5%)</span></span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden mt-1">
+<div class="h-full bg-primary rounded-full" style="width: 28.5%;"></div>
+</div>
+</div>
+<!-- Step 3 -->
+<div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface">Live Team Interview</span>
+<span class="font-code-mono text-label-sm text-on-surface font-medium">5 <span class="text-on-surface-variant text-[11px] font-normal">(11.9%)</span></span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden mt-1">
+<div class="h-full bg-secondary-container rounded-full" style="width: 11.9%;"></div>
+</div>
+</div>
+<!-- Step 4 -->
+<div>
+<div class="flex items-center justify-between text-body-sm font-body-sm">
+<span class="text-on-surface font-medium">Offer Extension</span>
+<span class="font-code-mono text-label-sm text-tertiary-container font-semibold">1 <span class="text-on-surface-variant text-[11px] font-normal">(2.4%)</span></span>
+</div>
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden mt-1">
+<div class="h-full bg-tertiary-fixed-dim rounded-full" style="width: 8%;"></div>
+</div>
+</div>
+</div>
+<div class="pt-space-sm mt-space-xs flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant">
+<span>Overall funnel efficiency</span>
+<span class="font-code-mono text-on-surface font-medium">1 : 42.0</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Active Applications Table Widget -->
+<div class="bg-surface-container-lowest rounded shadow-sm overflow-hidden">
+<div class="p-space-lg flex items-center justify-between bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight">Recent Active Applications</h2>
+<span class="font-code-mono text-label-sm px-1.5 py-0.5 bg-surface-container-high text-on-surface rounded">4 Active Focus</span>
+</div>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface flex items-center gap-1 transition-colors" href="#">
+<span>View all 42</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
+<th class="py-2.5 px-space-lg font-medium">Company &amp; Role</th>
+<th class="py-2.5 px-space-md font-medium">Stage</th>
+<th class="py-2.5 px-space-md font-medium">Compensation</th>
+<th class="py-2.5 px-space-md font-medium">Updated</th>
+<th class="py-2.5 px-space-lg font-medium text-right">Quick Action</th>
+</tr>
+</thead>
+<tbody class="divide-none font-body-sm text-body-sm text-on-surface">
+<!-- Stripe -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-3 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center font-code-mono text-label-sm font-semibold text-on-surface">
+                      S
+                    </div>
+<div class="min-w-0">
+<div class="font-headline-sm text-body-md font-medium text-on-surface leading-tight">Stripe</div>
+<div class="text-on-surface-variant text-label-sm truncate">Senior Frontend Infrastructure</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-label-sm font-medium bg-secondary-fixed text-on-secondary-fixed">
+                    Technical Screen
+                  </span>
+</td>
+<td class="py-3 px-space-md font-code-mono text-label-sm text-on-surface">
+                  $190k – $220k
+                </td>
+<td class="py-3 px-space-md font-code-mono text-label-sm text-on-surface-variant">
+                  Today 09:12
+                </td>
+<td class="py-3 px-space-lg text-right">
+<button class="h-7 px-2.5 bg-surface-container-low group-hover:bg-surface-container text-on-surface rounded font-label-sm text-label-sm transition-colors" type="button">
+                    Prep Notes
+                  </button>
+</td>
+</tr>
+<!-- Figma -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-3 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center font-code-mono text-label-sm font-semibold text-on-surface">
+                      F
+                    </div>
+<div class="min-w-0">
+<div class="font-headline-sm text-body-md font-medium text-on-surface leading-tight">Figma</div>
+<div class="text-on-surface-variant text-label-sm truncate">Product Designer &amp; Technologist</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-label-sm font-medium bg-tertiary-fixed text-on-tertiary-fixed">
+                    Offer Extended
+                  </span>
+</td>
+<td class="py-3 px-space-md font-code-mono text-label-sm text-tertiary-container font-medium">
+                  $185,000 + Equity
+                </td>
+<td class="py-3 px-space-md font-code-mono text-label-sm text-on-surface-variant">
+                  Yesterday
+                </td>
+<td class="py-3 px-space-lg text-right">
+<button class="h-7 px-2.5 bg-primary text-on-primary hover:bg-inverse-surface rounded font-label-sm text-label-sm transition-colors" type="button">
+                    Review Terms
+                  </button>
+</td>
+</tr>
+<!-- Datadog -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-3 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center font-code-mono text-label-sm font-semibold text-on-surface">
+                      DD
+                    </div>
+<div class="min-w-0">
+<div class="font-headline-sm text-body-md font-medium text-on-surface leading-tight">Datadog</div>
+<div class="text-on-surface-variant text-label-sm truncate">Systems Design Engineer</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-label-sm font-medium bg-surface-container-high text-on-surface-variant">
+                    Assessment Submitted
+                  </span>
+</td>
+<td class="py-3 px-space-md font-code-mono text-label-sm text-on-surface">
+                  $175k – $195k
+                </td>
+<td class="py-3 px-space-md font-code-mono text-label-sm text-on-surface-variant">
+                  Nov 27
+                </td>
+<td class="py-3 px-space-lg text-right">
+<button class="h-7 px-2.5 bg-surface-container-low group-hover:bg-surface-container text-on-surface rounded font-label-sm text-label-sm transition-colors" type="button">
+                    Check Status
+                  </button>
+</td>
+</tr>
+<!-- Linear -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-3 px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded bg-surface-container-high flex items-center justify-center font-code-mono text-label-sm font-semibold text-on-surface">
+                      L
+                    </div>
+<div class="min-w-0">
+<div class="font-headline-sm text-body-md font-medium text-on-surface leading-tight">Linear</div>
+<div class="text-on-surface-variant text-label-sm truncate">Staff Application Architect</div>
+</div>
+</div>
+</td>
+<td class="py-3 px-space-md">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-label-sm font-medium bg-surface-container text-on-surface">
+                    Applied via Extension
+                  </span>
+</td>
+<td class="py-3 px-space-md font-code-mono text-label-sm text-on-surface">
+                  $210,000 Remote
+                </td>
+<td class="py-3 px-space-md font-code-mono text-label-sm text-on-surface-variant">
+                  Nov 26
+                </td>
+<td class="py-3 px-space-lg text-right">
+<button class="h-7 px-2.5 bg-surface-container-low group-hover:bg-surface-container text-on-surface rounded font-label-sm text-label-sm transition-colors" type="button">
+                    View Details
+                  </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- RIGHT SIDEBAR AUXILIARY (4 cols) -->
+<div class="xl:col-span-4 flex flex-col gap-space-lg">
+<!-- Inbound Email Detection Card (Gmail Sync Hook) -->
+<div class="bg-surface-container-lowest p-space-lg rounded shadow-sm">
+<div class="flex items-center justify-between pb-space-sm">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">mark_email_unread</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold">Inbound Email Review</span>
+</div>
+<span class="font-code-mono text-[10px] px-1.5 py-0.5 rounded bg-error-container text-on-error-container font-semibold">1 Action Required</span>
+</div>
+<!-- Detection Payload -->
+<div class="mt-space-sm p-space-md rounded bg-surface-container-low flex flex-col gap-2">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="font-body-md text-body-md font-semibold text-on-surface">Notion</span>
+</div>
+<span class="font-code-mono text-[11px] text-tertiary-container bg-surface-container-lowest px-1.5 py-0.2 rounded font-medium">78% Match</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface">
+            Recruiter email from <span class="font-code-mono text-[11px]">recruiting@notion.so</span>: <br/>
+<span class="text-on-surface-variant italic">"Next steps: Engineering Manager Screen invitation for Tuesday..."</span>
+</p>
+<div class="pt-space-xs flex items-center gap-space-xs">
+<button class="h-7 px-3 bg-primary hover:bg-inverse-surface text-on-primary rounded font-label-sm text-label-sm transition-colors" type="button">
+              Confirm Match
+            </button>
+<button class="h-7 px-3 bg-surface-container-lowest hover:bg-surface-container text-on-surface-variant hover:text-on-surface rounded font-label-sm text-label-sm transition-colors" type="button">
+              Dismiss
+            </button>
+</div>
+</div>
+</div>
+<!-- High Priority Upcoming Follow-ups -->
+<div class="bg-surface-container-lowest p-space-lg rounded shadow-sm">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold">Upcoming Follow-ups</span>
+<span class="font-code-mono text-label-sm text-on-surface-variant">3 Due</span>
+</div>
+<div class="flex flex-col gap-2.5 mt-space-sm">
+<!-- Task 1 -->
+<label class="p-space-sm rounded bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex items-start gap-2.5 cursor-pointer">
+<input class="mt-0.5 accent-primary h-3.5 w-3.5 rounded cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Vercel recruiter follow-up</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Reach out to Sarah M. re: team round outcome</span>
+<span class="font-code-mono text-[10px] text-error mt-0.5">Due Today 5:00 PM</span>
+</div>
+</label>
+<!-- Task 2 -->
+<label class="p-space-sm rounded bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex items-start gap-2.5 cursor-pointer">
+<input class="mt-0.5 accent-primary h-3.5 w-3.5 rounded cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Stripe architecture prep</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Review idempotent payment processing topologies</span>
+<span class="font-code-mono text-[10px] text-on-surface-variant mt-0.5">Due Wed Nov 29</span>
+</div>
+</label>
+<!-- Task 3 -->
+<label class="p-space-sm rounded bg-surface-container-low/50 hover:bg-surface-container-low transition-colors flex items-start gap-2.5 cursor-pointer">
+<input class="mt-0.5 accent-primary h-3.5 w-3.5 rounded cursor-pointer" type="checkbox"/>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm font-medium text-on-surface">Figma equity breakdown model</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Calculate 4-year RSU vesting with 1-year cliff</span>
+<span class="font-code-mono text-[10px] text-on-surface-variant mt-0.5">Due Dec 02</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Activity Feed Timeline -->
+<div class="bg-surface-container-lowest p-space-lg rounded shadow-sm">
+<div class="flex items-center justify-between pb-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface font-semibold">Live System Activity</span>
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span>
+</div>
+<div class="flex flex-col gap-3 mt-space-sm relative">
+<!-- Timeline Item 1 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-on-surface">mail</span>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface leading-tight">
+<span class="font-medium">Gmail sync</span> detected interview invite from Stripe.
+              </p>
+<span class="font-code-mono text-[10px] text-on-surface-variant mt-0.5">14m ago</span>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-on-surface">extension</span>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface leading-tight">
+<span class="font-medium">Chrome Extension</span> auto-logged Anthropic Staff Engineer role.
+              </p>
+<span class="font-code-mono text-[10px] text-on-surface-variant mt-0.5">2h ago</span>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-6 h-6 rounded bg-surface-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[13px] text-on-surface">table_chart</span>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface leading-tight">
+<span class="font-medium">Sheets bidirectional sync</span> exported 42 job records.
+              </p>
+<span class="font-code-mono text-[10px] text-on-surface-variant mt-0.5">5h ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Micro-interactions: simple dropdown toggling & checkbox feedback
+    const rangeBtn = document.getElementById('rangeSelector');
+    if (rangeBtn) {
+      rangeBtn.addEventListener('click', function() {
+        const ranges = ['Last 14 Days', 'Last 30 Days', 'Last 90 Days', 'Year to Date'];
+        const currentText = this.querySelector('span:nth-child(2)').textContent;
+        const nextIndex = (ranges.indexOf(currentText) + 1) % ranges.length;
+        this.querySelector('span:nth-child(2)').textContent = ranges[nextIndex];
+      });
+    }
+  </script>
+</div></main></div></body></html>

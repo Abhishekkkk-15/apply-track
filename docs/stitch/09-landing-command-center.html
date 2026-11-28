@@ -1,0 +1,922 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_standard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "tertiary-fixed": "#6ffbbe",
+          "on-tertiary-container": "#009668",
+          "surface-container-highest": "#dce2f3",
+          "secondary": "#0051d5",
+          "tertiary-container": "#002113",
+          "on-tertiary-fixed-variant": "#005236",
+          "tertiary": "#000000",
+          "surface": "#f9f9ff",
+          "outline-variant": "#c6c6cd",
+          "surface-variant": "#dce2f3",
+          "error-container": "#ffdad6",
+          "on-secondary-container": "#fefcff",
+          "on-secondary-fixed-variant": "#003ea8",
+          "on-primary-fixed-variant": "#404758",
+          "on-tertiary": "#ffffff",
+          "error": "#ba1a1a",
+          "primary-container": "#141b2b",
+          "inverse-surface": "#2a313d",
+          "surface-bright": "#f9f9ff",
+          "surface-container-high": "#e2e8f8",
+          "secondary-container": "#316bf3",
+          "on-primary": "#ffffff",
+          "surface-container-low": "#f0f3ff",
+          "primary": "#000000",
+          "surface-tint": "#575e70",
+          "surface-container-lowest": "#ffffff",
+          "primary-fixed-dim": "#c0c6db",
+          "surface-container": "#e7eefe",
+          "on-primary-container": "#7d8497",
+          "outline": "#76777d",
+          "inverse-on-surface": "#ebf1ff",
+          "inverse-primary": "#c0c6db",
+          "on-error-container": "#93000a",
+          "secondary-fixed": "#dbe1ff",
+          "on-tertiary-fixed": "#002113",
+          "on-background": "#151c27",
+          "on-error": "#ffffff",
+          "surface-dim": "#d3daea",
+          "on-surface-variant": "#45464c",
+          "on-primary-fixed": "#141b2b",
+          "primary-fixed": "#dce2f7",
+          "on-surface": "#151c27",
+          "on-secondary-fixed": "#00174b",
+          "on-secondary": "#ffffff",
+          "tertiary-fixed-dim": "#4edea3",
+          "background": "#f9f9ff",
+          "secondary-fixed-dim": "#b4c5ff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-xl": "2rem",
+          "margin-desktop": "2rem",
+          "space-xs": "0.25rem",
+          "space-md": "0.75rem",
+          "gutter": "1rem",
+          "margin": "1rem",
+          "space-sm": "0.5rem",
+          "space-lg": "1.25rem",
+          "gutter-desktop": "1.5rem"
+        },
+        "fontFamily": {
+          "display": ["Geist"],
+          "body-sm": ["Geist"],
+          "body-md": ["Geist"],
+          "headline-sm": ["Geist"],
+          "label-sm": ["Geist"],
+          "code-mono": ["JetBrains Mono"],
+          "headline-md": ["Geist"],
+          "label-md": ["Geist"],
+          "display-mobile": ["Geist"],
+          "headline-lg": ["Geist"],
+          "body-lg": ["Geist"]
+        },
+        "fontSize": {
+          "display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "600"}],
+          "body-sm": ["12px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "body-md": ["13px", {"lineHeight": "20px", "letterSpacing": "-0.005em", "fontWeight": "400"}],
+          "headline-sm": ["16px", {"lineHeight": "24px", "letterSpacing": "-0.015em", "fontWeight": "500"}],
+          "label-sm": ["11px", {"lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+          "code-mono": ["12px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "500"}],
+          "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+          "display-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+          "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.025em", "fontWeight": "600"}],
+          "body-lg": ["15px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "400"}]
+        }
+      }
+    }
+  }</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><!-- Floating Navigation Wrapper -->
+<header class="fixed top-0 left-0 right-0 w-full z-50 flex justify-center pointer-events-none transition-all duration-500 ease-out px-0 py-0" id="header-wrapper">
+<!-- Nav Shell (Transitions smoothly into floating pill) -->
+<div class="pointer-events-auto w-full max-w-full bg-surface/85 backdrop-blur-md border-b border-surface-container-high/60 px-space-lg lg:px-margin-desktop py-0 h-14 flex items-center justify-between gap-space-md transition-all duration-500 ease-out rounded-none" id="nav-pill" style="box-shadow: none;">
+<!-- Logo & Brand -->
+<div class="flex items-center gap-space-xl">
+<a class="flex items-center gap-space-xs group shrink-0" data-path="product" href="#">
+<div class="w-6 h-6 rounded-lg bg-primary flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shadow-sm">
+<span class="material-symbols-outlined text-tertiary-fixed text-[14px]">ssid_chart</span>
+</div>
+<span class="font-headline-sm text-headline-sm tracking-tight text-on-surface font-semibold">ApplyTrack</span>
+</a>
+<!-- Desktop Navigation Links -->
+<nav class="hidden md:flex items-center gap-space-lg" data-active-classes="text-on-surface font-medium">
+<a aria-current="page" class="transition-colors text-on-surface font-medium text-label-md" data-path="product" href="#">Product</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="integrations" href="#">Integrations</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="changelog" href="#">Changelog</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing</a>
+</nav>
+</div>
+<!-- Actions & Profile -->
+<div class="flex items-center gap-space-sm shrink-0">
+<a class="hidden sm:inline-flex items-center justify-center h-8 px-space-md rounded-lg font-label-md text-label-md text-on-surface hover:bg-surface-container-high/70 hover:text-on-surface transition-colors" data-path="login" href="#">Sign In</a>
+<a class="inline-flex items-center justify-center h-8 px-3.5 sm:px-space-md rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all duration-200 shadow-sm gap-space-xs active:scale-95" data-path="signup" href="#">
+<span class="material-symbols-outlined text-[14px]">extension</span>
+<span class="whitespace-nowrap">Install Extension</span>
+</a>
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-on-primary text-[18px]">person</span>
+</div>
+</div>
+</div>
+</header><main class="w-full pt-14 bg-surface min-h-[calc(100vh-14rem)]"><div class="flex flex-col w-full text-on-surface">
+<!-- Scroll Progress Indicator -->
+<div class="fixed top-0 left-0 h-[2px] bg-secondary-container z-50 w-0 transition-[width] duration-75 pointer-events-none" id="scroll-progress" style="width: 0%;"></div>
+<!-- 1. Hero Section -->
+<section class="relative w-full px-space-lg lg:px-margin-desktop pt-8 pb-16 lg:pt-14 lg:pb-24 overflow-hidden">
+<div class="max-w-6xl mx-auto flex flex-col items-center text-center">
+<!-- Eyebrow Pill -->
+<div class="reveal transition-all duration-700 ease-out inline-flex items-center gap-space-xs px-3 py-1 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md mb-6 shadow-sm opacity-100 translate-y-0">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container animate-pulse"></span>
+<span class="font-medium text-on-surface">ApplyTrack 2.0</span>
+<span class="text-outline-variant">•</span>
+<span class="text-on-surface-variant font-code-mono text-code-mono">Automated Job Application Tracker &amp; Sheets Sync</span>
+</div>
+<!-- Architectural Headline -->
+<h1 class="reveal transition-all duration-700 delay-100 ease-out font-display text-display max-w-4xl tracking-tight text-on-surface leading-tight mb-6 opacity-100 translate-y-0">The fast, keyboard-first tracker for <span class="text-secondary">software engineering</span> job searches.</h1>
+<!-- Subtitle -->
+<p class="reveal transition-all duration-700 delay-200 ease-out font-body-lg text-body-lg text-on-surface-variant max-w-3xl mb-8 opacity-100 translate-y-0">1-click ATS capture from Greenhouse, Lever, and Ashby. Automatic email parse for interview invites and offers, with continuous bidirectional Google Sheets sync.</p>
+<!-- Dual CTAs -->
+<div class="reveal transition-all duration-700 delay-300 ease-out flex flex-wrap items-center justify-center gap-space-md mb-12 opacity-100 translate-y-0">
+<button class="inline-flex items-center gap-space-sm h-10 px-5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all shadow-md active:scale-95">
+<span class="material-symbols-outlined text-[16px]">extension</span>
+<span>Get Chrome Extension — Free</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container-highest/20 font-code-mono text-[10px] text-tertiary-fixed ml-1">⌘K</span>
+</button>
+<button class="inline-flex items-center gap-space-xs h-10 px-5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container-low transition-all shadow-sm active:scale-95" id="hero-demo-btn">
+<span class="material-symbols-outlined text-[16px] text-secondary">play_circle</span>
+<span>Explore Interactive Demo</span>
+</button>
+</div>
+<!-- Trust Badges -->
+<div class="reveal transition-all duration-700 delay-400 ease-out w-full max-w-4xl pt-4 pb-12 flex flex-col items-center opacity-100 translate-y-0">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline mb-4">Syncing pipelines across Tier-1 modern infrastructure</span>
+<div class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-code-mono text-code-mono text-on-surface-variant opacity-80">
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Greenhouse</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Lever</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Ashby</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>Workday</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>LinkedIn</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>Custom Portals</span>
+</div>
+</div>
+<!-- Hero Interactive 3D Perspective Showcase -->
+<div class="reveal transition-all duration-1000 delay-500 ease-out w-full max-w-5xl rounded-xl bg-surface-container-lowest shadow-xl p-4 md:p-6 text-left transform-gpu transition-transform duration-700 opacity-100 translate-y-0" id="hero-showcase-container">
+<!-- Window Chrome / Header -->
+<div class="flex flex-wrap items-center justify-between gap-space-md pb-4 mb-4">
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-error-container"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-surface-container-highest"></span>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary-fixed"></span>
+</div>
+<div class="h-4 w-[1px] bg-surface-container-high hidden sm:block"></div>
+<div class="flex items-center gap-1 font-code-mono text-code-mono text-outline">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+<span>applytrack.local/workspace/v2</span>
+</div>
+</div>
+<!-- Interactive Tab Toggles -->
+<div class="flex items-center p-1 rounded-lg bg-surface-container-low font-label-md text-label-md">
+<button class="tab-btn px-3 py-1 rounded bg-surface-container-lowest text-on-surface shadow-sm font-medium transition-all" id="tab-pipeline">Pipeline Ledger</button>
+<button class="tab-btn px-3 py-1 rounded text-on-surface-variant hover:text-on-surface transition-all" id="tab-parser">Email Parser Queue</button>
+<button class="tab-btn px-3 py-1 rounded text-on-surface-variant hover:text-on-surface transition-all" id="tab-sheets">Sheets Dual-Write</button>
+</div>
+</div>
+<!-- View 1: Applications Pipeline Table -->
+<div class="tab-content block space-y-3" id="view-pipeline">
+<div class="flex items-center justify-between px-3 py-2 bg-surface-container-low rounded-lg font-code-mono text-code-mono text-on-surface-variant">
+<div class="flex items-center gap-4">
+<span class="text-on-surface font-medium">ACTIVE LOOPS: 8</span>
+<span class="hidden md:inline">• 2 OFFERS PENDING</span>
+<span class="hidden md:inline">• 1 TAKE-HOME SUBMITTED</span>
+</div>
+<span class="text-on-tertiary-container flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+<span>ENGINE: CONNECTED (0.18s)</span>
+</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="font-label-sm text-label-sm uppercase text-outline tracking-wider bg-surface-container-low/50">
+<th class="py-2.5 px-3">Company &amp; Role</th>
+<th class="py-2.5 px-3">Stage Telemetry</th>
+<th class="py-2.5 px-3">Comp Range</th>
+<th class="py-2.5 px-3">Recruiter Contact</th>
+<th class="py-2.5 px-3 text-right">Last Sync</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high/40 font-body-sm text-body-sm">
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-primary-container text-tertiary-fixed font-code-mono font-bold flex items-center justify-center text-[11px]">ST</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-medium leading-none">Stripe</div>
+<span class="font-code-mono text-[11px] text-on-surface-variant">Staff Infrastructure Engineer</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-highest text-secondary font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Onsite Loop (4/5)
+                    </span>
+</td>
+<td class="py-3 px-3 font-code-mono text-on-surface font-medium">$340k - $390k + Equity</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-outline">mail</span>
+<span>sarah.c@stripe.com</span>
+</div>
+</td>
+<td class="py-3 px-3 text-right font-code-mono text-outline">12m ago</td>
+</tr>
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-primary-container text-on-tertiary-fixed-variant font-code-mono font-bold flex items-center justify-center text-[11px]">FG</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-medium leading-none">Figma</div>
+<span class="font-code-mono text-[11px] text-on-surface-variant">Principal Systems Architect</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-highest text-on-tertiary-container font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container"></span>
+                      Offer Received
+                    </span>
+</td>
+<td class="py-3 px-3 font-code-mono text-on-surface font-medium">$370k - $420k + RSUs</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-outline">mail</span>
+<span>elena.v@figma.com</span>
+</div>
+</td>
+<td class="py-3 px-3 text-right font-code-mono text-outline">1h ago</td>
+</tr>
+<tr class="hover:bg-surface-container-low/70 transition-colors group">
+<td class="py-3 px-3">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded bg-primary-container text-on-primary-container font-code-mono font-bold flex items-center justify-center text-[11px]">AN</div>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-medium leading-none">Anthropic</div>
+<span class="font-code-mono text-[11px] text-on-surface-variant">Model Alignment Lead</span>
+</div>
+</div>
+</td>
+<td class="py-3 px-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant"></span>
+                      Take-Home Evaluation
+                    </span>
+</td>
+<td class="py-3 px-3 font-code-mono text-on-surface font-medium">$380k - $450k Base</td>
+<td class="py-3 px-3">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[14px] text-outline">mail</span>
+<span>talent@anthropic.com</span>
+</div>
+</td>
+<td class="py-3 px-3 text-right font-code-mono text-outline">3h ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- View 2: Parser Queue (Hidden initially) -->
+<div class="tab-content hidden space-y-3" id="view-parser">
+<div class="p-3 bg-surface-container-low rounded-lg font-code-mono text-code-mono text-on-surface-variant flex items-center justify-between">
+<span>INBOUND EVENT BUFFER // 99.4% CONFIDENCE PARSER</span>
+<span class="text-secondary font-medium">STREAMING ACTIVE</span>
+</div>
+<div class="space-y-2">
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-[20px]">mark_email_read</span>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium">Ashby Notification: "Next Steps for Senior Distributed Systems"</div>
+<div class="font-code-mono text-body-sm text-on-surface-variant">Sender: greenhouse-auto@databricks.com • Regex match: [Interview Invite]</div>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-surface-container-highest text-secondary font-code-mono text-[11px]">PARSED (42ms)</span>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-tertiary-container text-[20px]">calendar_add_on</span>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium">Google Calendar: "Architecture Presentation w/ VP Engineering"</div>
+<div class="font-code-mono text-body-sm text-on-surface-variant">Host: Alex Mercer • Event ID: #meet-992-px-a</div>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-surface-container-highest text-on-tertiary-container font-code-mono text-[11px]">SLOTTED</span>
+</div>
+</div>
+</div>
+<!-- View 3: Sheets Dual-Write Ledger -->
+<div class="tab-content hidden space-y-3" id="view-sheets">
+<div class="p-3 bg-surface-container-low rounded-lg font-code-mono text-code-mono text-on-surface-variant flex items-center justify-between">
+<span>SHEET REPLICA: `2025_Tech_Search_v4.xlsx` (BIDIRECTIONAL)</span>
+<span class="text-on-tertiary-container">DELTA: 0 RECORDS</span>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-lowest shadow-sm font-code-mono text-code-mono text-on-surface space-y-1.5">
+<div class="text-outline text-[11px]">// Atomic transaction write logs</div>
+<div class="text-secondary">[2025-05-18T14:22:01.002Z] APPEND ROW [Figma, "Principal Architect", "Offer", "$420,000", "Elena V."] -&gt; OK (12ms)</div>
+<div class="text-on-surface-variant">[2025-05-18T14:15:33.411Z] MUTATE ROW #14 [Stripe: stage updated from "Screening" to "Onsite"] -&gt; OK (9ms)</div>
+<div class="text-on-tertiary-container">[2025-05-18T14:02:19.829Z] CHECKSUM VERIFIED: SHA-256 match between local client and Google Drive API.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Interactive Scroll Architecture Showcase -->
+<section class="w-full px-space-lg lg:px-margin-desktop py-20 bg-surface-container-lowest">
+<div class="max-w-6xl mx-auto">
+<div class="reveal transition-all duration-700 ease-out mb-16 text-center lg:text-left opacity-100 translate-y-0">
+<span class="font-code-mono text-code-mono text-secondary uppercase tracking-widest block mb-2">01 // Architectural Ingestion</span>
+<h2 class="font-headline-lg text-headline-lg font-semibold tracking-tight text-on-surface">Accurate ATS &amp; Email Capture. Never retype an application.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mt-2">Automatically import role details, compensation bands, and recruiter contacts from job boards and inboxes with no tedious manual copy-pasting.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Step 1 -->
+<div class="reveal transition-all duration-700 ease-out p-6 rounded-xl bg-surface hover:bg-surface-container-low shadow-sm flex flex-col justify-between opacity-100 translate-y-0">
+<div>
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-code-mono text-code-mono mb-5 shadow-sm">
+              01
+            </div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mb-2">Universal ATS Ingestion</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-6">
+              Our Manifest V3 lightweight Chrome companion intercepts the DOM on Greenhouse, Lever, Ashby, and Workday portals. Extracts salary ranges, hiring managers, and requirements in 180ms with 1 keystroke.
+            </p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm font-code-mono text-[11px] text-outline">
+<span class="text-secondary">Capture Rate:</span> 99.8% precision across 420+ modern tech job boards.
+          </div>
+</div>
+<!-- Step 2 -->
+<div class="reveal transition-all duration-700 delay-150 ease-out p-6 rounded-xl bg-surface hover:bg-surface-container-low shadow-sm flex flex-col justify-between opacity-100 translate-y-0">
+<div>
+<div class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center font-code-mono text-code-mono mb-5 shadow-sm">
+              02
+            </div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mb-2">Inbound Email Intelligence</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-6">Automatically parses incoming recruiter messages, interview invitations, and status updates directly into your pipeline with zero manual logging.</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm font-code-mono text-[11px] text-outline"><span class="text-on-tertiary-container">Inbox Sync:</span> Extracts interview dates, video links, and status changes.</div>
+</div>
+<!-- Step 3 -->
+<div class="reveal transition-all duration-700 delay-300 ease-out p-6 rounded-xl bg-surface hover:bg-surface-container-low shadow-sm flex flex-col justify-between opacity-100 translate-y-0">
+<div>
+<div class="w-10 h-10 rounded-lg bg-primary-container text-tertiary-fixed flex items-center justify-center font-code-mono text-code-mono mb-5 shadow-sm">
+              03
+            </div>
+<h3 class="font-headline-sm text-headline-sm font-semibold text-on-surface mb-2">Deterministic Dual-Write</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-6">
+              You own your data completely. Every event committed in ApplyTrack writes bidirectionally to your private Google Sheet in real time. If you ever cancel, your entire career ledger remains untouched.
+            </p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm font-code-mono text-[11px] text-outline">
+<span class="text-primary">Portability:</span> 100% user-owned schema. AES-256 cloud encryption.
+          </div>
+</div>
+</div>
+<!-- Live Interactive Parse Simulation -->
+<div class="reveal transition-all duration-700 delay-200 ease-out mt-12 p-6 rounded-xl bg-surface-container-low shadow-sm opacity-100 translate-y-0">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 mb-4">
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">Live Pipeline Event Dispatcher</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Simulate an incoming recruiter email to observe deterministic state propagation.</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-all active:scale-95" id="sim-interview">Trigger: "Interview Invite"</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-all shadow-sm active:scale-95" id="sim-offer">Trigger: "Written Offer"</button>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-lowest font-code-mono text-code-mono text-on-surface-variant flex flex-col gap-1.5 shadow-inner" id="sim-log-box">
+<div class="text-outline text-[11px]">// Ready for incoming hook events...</div>
+<div class="text-on-surface" id="sim-output">System standing by. Click any trigger above to execute the pipeline test.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Feature Bento Grid -->
+<section class="w-full px-space-lg lg:px-margin-desktop py-20 bg-surface">
+<div class="max-w-6xl mx-auto">
+<div class="reveal transition-all duration-700 ease-out mb-12 text-center opacity-100 translate-y-0">
+<span class="font-code-mono text-code-mono text-secondary uppercase tracking-widest block mb-2">02 // Command Grid</span>
+<h2 class="font-display text-display font-semibold tracking-tight text-on-surface">Built for speed, clarity, and control.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto mt-2">Fast keyboard shortcuts, dense information views, and zero clutter. Keep track of every active company loop in one place.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-space-lg">
+<!-- Bento A: High Density Table -->
+<div class="reveal transition-all duration-700 ease-out md:col-span-8 p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between opacity-100 translate-y-0">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">Module A // Active Pipeline Telemetry</span>
+<span class="font-code-mono text-code-mono text-secondary">HOTKEY: [G then A]</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-2">High-Density Status Ledger</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Display 50+ concurrent loops without visual degradation. Track salary bounds, currency conversions, equity vesting cliffs, and referral origins at a glance.</p>
+<div class="p-4 rounded-lg bg-surface-container-low space-y-3 font-body-sm text-body-sm">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="font-medium">OpenAI — Research Infrastructure Lead</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-secondary font-code-mono text-[11px]">System Design Cleared</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="font-medium">Vercel — Edge Runtime Staff Engineer</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-tertiary-container font-code-mono text-[11px]">Negotiating Counter</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container-lowest shadow-sm">
+<span class="font-medium">Linear — Core Sync Architect</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface font-code-mono text-[11px]">Code Review Scheduled</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bento B: Telemetry & Security -->
+<div class="reveal transition-all duration-700 delay-100 ease-out md:col-span-4 p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between opacity-100 translate-y-0">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">Module B // Security</span>
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px]">verified_user</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-2">Zero-Knowledge Token Vault</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">OAuth tokens and parsed resume resumes are encrypted with client-derived AES-256 GCM keys. We never monetize applicant telemetry or sell candidate records to headhunters.</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low font-code-mono text-code-mono text-outline">
+<span class="text-on-surface font-medium">Zero Telemetry Leakage</span><br>
+            SOC2 Type II Certified Architecture
+          </div>
+</div>
+<!-- Bento C: Interview Event Horizon -->
+<div class="reveal transition-all duration-700 delay-200 ease-out md:col-span-5 p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between opacity-100 translate-y-0">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">Module C // Timeline Sync</span>
+<span class="material-symbols-outlined text-secondary text-[18px]">schedule</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-2">Upcoming Interviews &amp; Schedule</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Calendar invites automatically map to the specific company loop card. View preparation notes, past questions, and interviewer LinkedIn links right before joining.</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between font-label-md text-label-md">
+<span class="flex items-center gap-1.5 font-medium"><span class="w-2 h-2 rounded-full bg-secondary"></span>Next: Figma Debrief</span>
+<span class="font-code-mono text-secondary">TODAY, 16:00 PST</span>
+</div>
+</div>
+<!-- Bento D: Velocity Metrics -->
+<div class="reveal transition-all duration-700 delay-300 ease-out md:col-span-7 p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between opacity-100 translate-y-0">
+<div>
+<div class="flex items-center justify-between mb-4">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline font-medium">Module D // Analytics Engine</span>
+<span class="font-code-mono text-code-mono text-on-tertiary-container">VELOCITY: 3.4X BENCHMARK</span>
+</div>
+<h3 class="font-headline-md text-headline-md font-semibold text-on-surface mb-2">Response Rate &amp; Conversion Analytics</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Clear metrics showing your application-to-screen conversion, average response turnaround times, and offer stage progression.</p>
+</div>
+<div class="grid grid-cols-3 gap-2 text-center">
+<div class="p-3 rounded-lg bg-surface-container-low">
+<div class="font-headline-lg text-headline-lg font-semibold text-on-surface">68%</div>
+<div class="font-label-sm text-label-sm text-outline">Screen -&gt; Onsite</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low">
+<div class="font-headline-lg text-headline-lg font-semibold text-secondary">4.2d</div>
+<div class="font-label-sm text-label-sm text-outline">Avg Response Time</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low">
+<div class="font-headline-lg text-headline-lg font-semibold text-on-tertiary-container">2.8x</div>
+<div class="font-label-sm text-label-sm text-outline">Comp Acceleration</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Interactive Comparison / ROI Section -->
+<section class="w-full px-space-lg lg:px-margin-desktop py-20 bg-surface-container-lowest">
+<div class="max-w-6xl mx-auto">
+<div class="reveal transition-all duration-700 ease-out text-center mb-12 opacity-100 translate-y-0">
+<span class="font-code-mono text-code-mono text-secondary uppercase tracking-widest block mb-2">03 // Empirical Advantage</span>
+<h2 class="font-display text-display font-semibold tracking-tight text-on-surface">Why top engineers replace manual tracking.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto mt-2">Compare your current operational overhead against deterministic telemetry.</p>
+</div>
+<!-- Interactive Tab Toggle for Matrix -->
+<div class="reveal transition-all duration-700 delay-100 ease-out flex justify-center mb-8 opacity-100 translate-y-0">
+<div class="inline-flex p-1 rounded-lg bg-surface-container-low font-label-md text-label-md">
+<button class="cmp-btn px-4 py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-all" id="cmp-spreadsheets">Manual Sheets Alone</button>
+<button class="cmp-btn px-4 py-1.5 rounded bg-surface-container-lowest text-on-surface shadow-sm font-medium transition-all" id="cmp-applytrack">ApplyTrack + Dual-Write</button>
+<button class="cmp-btn px-4 py-1.5 rounded text-on-surface-variant hover:text-on-surface transition-all" id="cmp-generic">Generic Consumer Trackers</button>
+</div>
+</div>
+<!-- Dynamic Matrix Display Box -->
+<div class="reveal transition-all duration-700 delay-200 ease-out p-6 rounded-xl bg-surface shadow-sm max-w-4xl mx-auto opacity-100 translate-y-0" id="cmp-matrix-box">
+<div class="space-y-4" id="cmp-content">
+<!-- Dynamically populated or toggled via JS -->
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-semibold text-on-surface">Automated Manifest V3 Webhook &amp; Email Ingestion</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Zero manual copy-pasting required. Every time an ATS submission succeeds or an email arrives, records update within sub-seconds.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-semibold text-on-surface">Permanent Bidirectional Backup</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Every cell change syncs to your personal Google Drive spreadsheet immediately. Full offline capability and infinite ownership.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+<div>
+<div class="font-headline-sm text-headline-sm font-semibold text-on-surface">Zero Data Commercialization</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">No candidate profiling. No third-party ad pixels. Designed under strict privacy-first constraints.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Metrics Counter Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mt-12">
+<div class="reveal transition-all duration-700 ease-out p-6 rounded-xl bg-surface text-center shadow-sm opacity-100 translate-y-0">
+<div class="font-display text-display font-semibold text-on-surface mb-1">14 hrs</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Saved in admin logging per 10-interview loop</div>
+</div>
+<div class="reveal transition-all duration-700 delay-100 ease-out p-6 rounded-xl bg-surface text-center shadow-sm opacity-100 translate-y-0">
+<div class="font-display text-display font-semibold text-secondary mb-1">0</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Missed recruiter scheduling opportunities</div>
+</div>
+<div class="reveal transition-all duration-700 delay-200 ease-out p-6 rounded-xl bg-surface text-center shadow-sm opacity-100 translate-y-0">
+<div class="font-display text-display font-semibold text-on-tertiary-container mb-1">100%</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Client-side data portability to CSV/Sheets</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. Senior Tech Lead Testimonials -->
+<section class="w-full px-space-lg lg:px-margin-desktop py-20 bg-surface">
+<div class="max-w-6xl mx-auto">
+<div class="reveal transition-all duration-700 ease-out mb-12 text-center opacity-100 translate-y-0">
+<span class="font-code-mono text-code-mono text-secondary uppercase tracking-widest block mb-2">04 // Peer Verification</span>
+<h2 class="font-display text-display font-semibold tracking-tight text-on-surface">Tested across senior loops.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mx-auto mt-2">What Staff Engineers and Tech Leads say about the speed and density of ApplyTrack.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+<!-- Testimonial 1 -->
+<div class="reveal transition-all duration-700 ease-out p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between opacity-100 translate-y-0">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed mb-6">
+            "ApplyTrack feels like a developer tool rather than a generic recruiter database. The Chrome capture is so instantaneous it feels like native browser telemetry. It saved me at least two dozen hours during my L6 hunt."
+          </p>
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-code-mono text-[11px] font-semibold">
+              MK
+            </div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">Marcus Keller</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Staff Infrastructure Engineer, ex-Stripe</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 2 -->
+<div class="reveal transition-all duration-700 delay-100 ease-out p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between opacity-100 translate-y-0">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed mb-6">
+            "The bidirectional sync to Google Sheets is the killer feature. I can execute custom SQL transformations and salary projections in my own spreadsheet while ApplyTrack handles the tedious ingestion in the background."
+          </p>
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-code-mono text-[11px] font-semibold">
+              SL
+            </div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">Sophia Lin</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Principal Systems Architect, Berlin</div>
+</div>
+</div>
+</div>
+<!-- Testimonial 3 -->
+<div class="reveal transition-all duration-700 delay-200 ease-out p-6 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col justify-between opacity-100 translate-y-0">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed mb-6">
+            "Most trackers are cluttered with useless advice articles or social feeds. ApplyTrack is brutally functional. 1-click capture, zero lag, precise calendar mapping. Exactly what a senior IC needs."
+          </p>
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary text-tertiary-fixed flex items-center justify-center font-code-mono text-[11px] font-semibold">
+              DR
+            </div>
+<div>
+<div class="font-headline-sm text-headline-sm font-medium text-on-surface">David Rivera</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Lead Design Engineer, San Francisco</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. High-Impact Final CTA -->
+<section class="w-full px-space-lg lg:px-margin-desktop py-24 bg-surface-container-low">
+<div class="max-w-4xl mx-auto p-8 md:p-12 rounded-2xl bg-surface-container-lowest shadow-lg text-center">
+<div class="reveal transition-all duration-700 ease-out inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high font-code-mono text-[11px] text-on-surface mb-6 opacity-100 translate-y-0">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span>
+<span>VERSION 2.4 STABLE RELEASE AVAILABLE</span>
+</div>
+<h2 class="reveal transition-all duration-700 delay-100 ease-out font-display text-display font-semibold tracking-tight text-on-surface mb-4 opacity-100 translate-y-0">
+        Take deterministic command of your career pipeline today.
+      </h2>
+<p class="reveal transition-all duration-700 delay-200 ease-out font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mb-8 opacity-100 translate-y-0">
+        Free forever for individual engineers. No credit card required. Install in under 30 seconds and capture your first role today.
+      </p>
+<form class="reveal transition-all duration-700 delay-300 ease-out flex flex-col sm:flex-row items-center justify-center gap-space-sm max-w-md mx-auto mb-6 opacity-100 translate-y-0" id="cta-form">
+<input class="w-full sm:w-auto flex-1 h-10 px-3.5 rounded-lg bg-surface text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary shadow-sm" id="cta-email" placeholder="Enter work or personal email..." required="" type="email">
+<button class="w-full sm:w-auto h-10 px-5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container hover:text-on-primary-container transition-all active:scale-95 shrink-0 shadow-sm" type="submit">
+          Get Instant Access
+        </button>
+</form>
+<div class="hidden font-code-mono text-code-mono text-on-tertiary-container mb-4" id="cta-success-msg">
+        ✓ Invite dispatched. Check your inbox for Manifest V3 setup payload.
+      </div>
+<div class="reveal transition-all duration-700 delay-400 ease-out flex flex-wrap items-center justify-center gap-6 font-code-mono text-code-mono text-outline opacity-100 translate-y-0">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">bolt</span>Manifest V3 Native</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">shield</span>Client-Side Encrypted</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">cloud_off</span>Offline Capable</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Interactive Client-side Script -->
+<script>
+  (function() {
+    // 1. Scroll Progress Bar & Floating Pill Header Controller
+    const headerWrapper = document.getElementById('header-wrapper');
+    const navPill = document.getElementById('nav-pill');
+    const progressBar = document.getElementById('scroll-progress');
+
+    function updateNavigationScroll() {
+      const winScroll = window.scrollY || document.documentElement.scrollTop || 0;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+      if (progressBar) progressBar.style.width = scrolled + '%';
+
+      if (!headerWrapper || !navPill) return;
+
+      if (winScroll > 20) {
+        // Floating pill mode
+        headerWrapper.classList.remove('px-0', 'py-0');
+        headerWrapper.classList.add('px-4', 'sm:px-6', 'pt-3', 'sm:pt-4');
+
+        navPill.classList.remove('max-w-full', 'rounded-none', 'border-b', 'border-surface-container-high/60', 'px-space-lg', 'lg:px-margin-desktop', 'h-14', 'bg-surface/85');
+        navPill.classList.add(
+          'max-w-4xl',
+          'rounded-full',
+          'border',
+          'border-black/[0.08]',
+          'px-4',
+          'sm:px-6',
+          'h-12',
+          'bg-white/80',
+          'backdrop-blur-xl'
+        );
+        navPill.style.boxShadow = '0 16px 36px -8px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.6) inset';
+      } else {
+        // Full-width flat top mode
+        headerWrapper.classList.add('px-0', 'py-0');
+        headerWrapper.classList.remove('px-4', 'sm:px-6', 'pt-3', 'sm:pt-4');
+
+        navPill.classList.add('max-w-full', 'rounded-none', 'border-b', 'border-surface-container-high/60', 'px-space-lg', 'lg:px-margin-desktop', 'h-14', 'bg-surface/85');
+        navPill.classList.remove(
+          'max-w-4xl',
+          'rounded-full',
+          'border',
+          'border-black/[0.08]',
+          'px-4',
+          'sm:px-6',
+          'h-12',
+          'bg-white/80',
+          'backdrop-blur-xl'
+        );
+        navPill.style.boxShadow = 'none';
+      }
+    }
+
+    window.addEventListener('scroll', updateNavigationScroll, { passive: true });
+    updateNavigationScroll();
+
+    // 2. IntersectionObserver for Reveal Motion
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('opacity-0', 'translate-y-6', 'translate-y-8', 'translate-y-12');
+            entry.target.classList.add('opacity-100', 'translate-y-0');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+      reveals.forEach(el => observer.observe(el));
+    } else {
+      reveals.forEach(el => {
+        el.classList.remove('opacity-0', 'translate-y-6', 'translate-y-8', 'translate-y-12');
+        el.classList.add('opacity-100', 'translate-y-0');
+      });
+    }
+
+    // 3. Tab Switcher in Hero Showcase
+    const tabPipeline = document.getElementById('tab-pipeline');
+    const tabParser = document.getElementById('tab-parser');
+    const tabSheets = document.getElementById('tab-sheets');
+    const viewPipeline = document.getElementById('view-pipeline');
+    const viewParser = document.getElementById('view-parser');
+    const viewSheets = document.getElementById('view-sheets');
+    const allTabBtns = [tabPipeline, tabParser, tabSheets];
+    const allViews = [viewPipeline, viewParser, viewSheets];
+
+    function activateTab(activeBtn, targetView) {
+      allTabBtns.forEach(btn => {
+        btn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-medium');
+        btn.classList.add('text-on-surface-variant');
+      });
+      activeBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-medium');
+      activeBtn.classList.remove('text-on-surface-variant');
+
+      allViews.forEach(v => v.classList.add('hidden'));
+      targetView.classList.remove('hidden');
+    }
+
+    if (tabPipeline && tabParser && tabSheets) {
+      tabPipeline.addEventListener('click', () => activateTab(tabPipeline, viewPipeline));
+      tabParser.addEventListener('click', () => activateTab(tabParser, viewParser));
+      tabSheets.addEventListener('click', () => activateTab(tabSheets, viewSheets));
+    }
+
+    // 4. Hero Demo Button scroll trigger
+    const heroDemoBtn = document.getElementById('hero-demo-btn');
+    if (heroDemoBtn) {
+      heroDemoBtn.addEventListener('click', () => {
+        const showcase = document.getElementById('hero-showcase-container');
+        if (showcase) {
+          showcase.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          // Flash tab switcher
+          tabParser.click();
+          setTimeout(() => tabPipeline.click(), 1200);
+        }
+      });
+    }
+
+    // 5. Simulation Event Dispatcher
+    const simInterview = document.getElementById('sim-interview');
+    const simOffer = document.getElementById('sim-offer');
+    const simOutput = document.getElementById('sim-output');
+
+    if (simInterview && simOffer && simOutput) {
+      simInterview.addEventListener('click', () => {
+        simOutput.innerHTML = `
+          <span class="text-secondary font-medium">[INBOUND HOOK DETECTED]</span> 
+          Greenhouse webhook fired from <em>recruiting@stripe.com</em>.<br/>
+          Matched pattern: "Next round: Virtual Onsite Loop confirmed".<br/>
+          <span class="text-on-tertiary-container font-medium">✓ Row #1 (Stripe) updated: Stage -> "Onsite Loop" | Calendar payload linked. (Elapsed: 44ms)</span>
+        `;
+      });
+
+      simOffer.addEventListener('click', () => {
+        simOutput.innerHTML = `
+          <span class="text-on-tertiary-container font-medium">[OFFER LETTER IDENTIFIED]</span> 
+          Parsed PDF package from <em>talent@figma.com</em>.<br/>
+          Compensation extracted: $370,000 Base + RSUs.<br/>
+          <span class="text-on-tertiary-container font-medium">✓ Dual-Write committed to Google Sheet \`2025_Tech_Search_v4\`. (Elapsed: 89ms)</span>
+        `;
+      });
+    }
+
+    // 6. Interactive Comparison Tab Switcher
+    const cmpSpreadsheets = document.getElementById('cmp-spreadsheets');
+    const cmpApplytrack = document.getElementById('cmp-applytrack');
+    const cmpGeneric = document.getElementById('cmp-generic');
+    const cmpContent = document.getElementById('cmp-content');
+    const allCmpBtns = [cmpSpreadsheets, cmpApplytrack, cmpGeneric];
+
+    function setCmpActive(activeBtn) {
+      allCmpBtns.forEach(btn => {
+        btn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-medium');
+        btn.classList.add('text-on-surface-variant');
+      });
+      activeBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-medium');
+      activeBtn.classList.remove('text-on-surface-variant');
+    }
+
+    if (cmpSpreadsheets && cmpApplytrack && cmpGeneric && cmpContent) {
+      cmpSpreadsheets.addEventListener('click', () => {
+        setCmpActive(cmpSpreadsheets);
+        cmpContent.innerHTML = `
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">close</span>
+            </div>
+            <div>
+              <div class="font-headline-sm text-headline-sm font-semibold text-on-surface">100% Manual Data Entry</div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Every compensation bound, role URL, and recruiter email must be manually copied and pasted. Leads to quick tracking fatigue and outdated boards.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">close</span>
+            </div>
+            <div>
+              <div class="font-headline-sm text-headline-sm font-semibold text-on-surface">No Email / Calendar Synchronization</div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Recruiter replies get buried in inbox clutter. No automated alerting for pending take-home challenge deadlines.</p>
+            </div>
+          </div>
+        `;
+      });
+
+      cmpApplytrack.addEventListener('click', () => {
+        setCmpActive(cmpApplytrack);
+        cmpContent.innerHTML = `
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">check_circle</span>
+            </div>
+            <div>
+              <div class="font-headline-sm text-headline-sm font-semibold text-on-surface">Automated Manifest V3 Webhook & Email Ingestion</div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Zero manual copy-pasting required. Every time an ATS submission succeeds or an email arrives, records update within sub-seconds.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">check_circle</span>
+            </div>
+            <div>
+              <div class="font-headline-sm text-headline-sm font-semibold text-on-surface">Permanent Bidirectional Backup</div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Every cell change syncs to your personal Google Drive spreadsheet immediately. Full offline capability and infinite ownership.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">check_circle</span>
+            </div>
+            <div>
+              <div class="font-headline-sm text-headline-sm font-semibold text-on-surface">Zero Data Commercialization</div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">No candidate profiling. No third-party ad pixels. Designed under strict privacy-first constraints.</p>
+            </div>
+          </div>
+        `;
+      });
+
+      cmpGeneric.addEventListener('click', () => {
+        setCmpActive(cmpGeneric);
+        cmpContent.innerHTML = `
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">warning</span>
+            </div>
+            <div>
+              <div class="font-headline-sm text-headline-sm font-semibold text-on-surface">Walled Garden Proprietary Storage</div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Exporting your data is deliberately throttled or locked behind expensive monthly tiers. You lose all historical records if you stop paying.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="w-8 h-8 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[16px]">warning</span>
+            </div>
+            <div>
+              <div class="font-headline-sm text-headline-sm font-semibold text-on-surface">Cluttered with Ads & Upsells</div>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Inundated with sponsored course recommendations, generic resume critique services, and low-signal recruiter pitches.</p>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // 7. CTA Form Submission Mock
+    const ctaForm = document.getElementById('cta-form');
+    const ctaSuccess = document.getElementById('cta-success-msg');
+    const ctaEmail = document.getElementById('cta-email');
+
+    if (ctaForm && ctaSuccess && ctaEmail) {
+      ctaForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        ctaForm.classList.add('hidden');
+        ctaSuccess.classList.remove('hidden');
+      });
+    }
+  })();
+</script></main><footer class="w-full bg-surface-container-lowest shadow-[0_-1px_8px_rgba(0,0,0,0.02)]"><div class="w-full px-space-lg lg:px-margin-desktop py-space-xl"><div class="grid grid-cols-2 md:grid-cols-5 gap-space-lg pb-space-xl"><div class="col-span-2 space-y-space-sm"><div class="flex items-center gap-space-xs"><div class="w-5 h-5 rounded bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-tertiary-fixed text-[12px]">ssid_chart</span></div><span class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">ApplyTrack</span></div><p class="font-body-sm text-body-sm text-on-surface-variant max-w-sm">High-density telemetry and continuous pipeline tracking for modern career velocity. Architectural applicant tracking engineered for precision.</p><div class="pt-space-xs"><div class="inline-flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container-low text-on-surface font-code-mono text-code-mono"><span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container animate-pulse"></span><span>All systems operational</span></div></div></div><div class="space-y-space-sm"><h4 class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-medium">Platform</h4><ul class="space-y-space-xs font-body-sm text-body-sm"><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="product" href="#">Product Overview</a></li><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Telemetry Engine</a></li><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="integrations" href="#">Browser Extension</a></li><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="pricing" href="#">Pricing Tiers</a></li></ul></div><div class="space-y-space-sm"><h4 class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-medium">Resources</h4><ul class="space-y-space-xs font-body-sm text-body-sm"><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="changelog" href="#">Changelog</a></li><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="product" href="#">Documentation</a></li><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="integrations" href="#">API Architecture</a></li><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="product" href="#">System Status</a></li></ul></div><div class="space-y-space-sm"><h4 class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-medium">Company</h4><ul class="space-y-space-xs font-body-sm text-body-sm"><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="product" href="#">Security &amp; Privacy</a></li><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="product" href="#">Terms of Service</a></li><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="product" href="#">Privacy Policy</a></li><li data-active-classes="text-on-surface font-medium"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="product" href="#">Contact Dispatch</a></li></ul></div></div><div class="pt-space-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md font-body-sm text-body-sm text-on-surface-variant"><div class="flex flex-wrap items-center gap-space-md"><span class="font-code-mono text-code-mono text-outline">ARCH-NODE: EUR-CENTRAL-01 // LATENCY &lt; 14MS</span><span class="hidden sm:inline text-outline-variant">•</span><span>© 2025 ApplyTrack Systems Inc. All rights reserved.</span></div><div class="flex items-center gap-space-md"><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">terminal</span></a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">rss_feed</span></a><a class="text-on-surface-variant hover:text-on-surface transition-colors" href="#"><span class="material-symbols-outlined text-[18px]">share</span></a></div></div></div></footer>
+
+</body></html>

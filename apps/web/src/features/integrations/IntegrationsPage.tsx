@@ -1,13 +1,21 @@
 import { useState } from "react";
-import { Chrome, FileSpreadsheet, Mail } from "lucide-react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Chrome,
+  FileSpreadsheet,
+  Mail,
+  RefreshCw,
+  Settings2,
+} from "lucide-react";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { StaggerGrid, StaggerItem } from "@/components/shared/MotionPrimitives";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { formatDate } from "@/lib/utils";
+import { useReviewEmails } from "../email-review/api";
 import {
   useConnectGmail,
   useConnectSheets,
@@ -21,6 +29,7 @@ import { SheetsConfigModal } from "./SheetsConfigModal";
 
 export function IntegrationsPage() {
   const { data: integrations, isLoading } = useIntegrations();
+  const { data: reviewEmails } = useReviewEmails();
   const connectSheets = useConnectSheets();
   const syncSheets = useSyncSheets();
   const disconnectSheets = useDisconnectSheets();
@@ -32,167 +41,327 @@ export function IntegrationsPage() {
 
   const sheets = integrations?.find((i) => i.provider === "google_sheets");
   const gmail = integrations?.find((i) => i.provider === "gmail");
+  const connectedCount = [sheets, gmail].filter((i) => i?.status === "connected").length;
+  const pendingReviewCount = reviewEmails?.length ?? 0;
 
   return (
-    <PageContainer title="Integrations">
+    <PageContainer>
+      <div className="mb-1 text-[11px] uppercase tracking-wider text-muted-foreground">
+        System / Integrations &amp; Sync Hub
+      </div>
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            Integrations &amp; Sync Hub
+          </h1>
+          <p className="mt-1 max-w-2xl text-xs text-muted-foreground">
+            Configure external data streams, outbound spreadsheet mirror tables, and browser capture
+            workflows. Every connector executes within user-scoped OAuth permissions.
+          </p>
+        </div>
+        <div className="rounded border border-border/70 bg-card px-3 py-1.5 font-mono text-xs text-foreground">
+          {connectedCount} / 2 cloud connectors connected
+        </div>
+      </div>
+
       {syncNotice && (
-        <div className="mb-4 rounded-lg border border-primary/25 bg-primary/10 px-4 py-2.5 text-sm text-foreground">
+        <div className="mb-4 rounded border border-stitch-blue/30 bg-surface-low px-4 py-2.5 text-xs text-foreground">
           {syncNotice}
         </div>
       )}
+
       {isLoading ? (
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="flex flex-col gap-5">
           {Array.from({ length: 3 }).map((_, idx) => (
-            <Card key={idx}>
-              <CardHeader>
-                <Skeleton className="h-5 w-32" />
-              </CardHeader>
-              <CardContent className="flex flex-col gap-3">
-                <Skeleton className="h-4 w-full" />
-                <Skeleton className="h-8 w-28" />
+            <Card key={idx} className="border-border/70 shadow-none">
+              <CardContent className="p-6">
+                <Skeleton className="h-24 w-full" />
               </CardContent>
             </Card>
           ))}
         </div>
       ) : (
-        <StaggerGrid className="grid gap-6 md:grid-cols-3">
-          <StaggerItem>
-            <Card className="h-full transition-all hover:border-emerald-500/40 hover:shadow-md">
-              <CardHeader className="flex flex-row items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-400">
-                    <FileSpreadsheet className="size-4" />
+        <div className="flex flex-col gap-5">
+          <Card className="overflow-hidden border-t-2 border-border/70 border-t-stitch-blue shadow-none">
+            <CardContent className="flex flex-col gap-4 p-5 sm:p-6">
+              <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded border border-border/70 bg-surface-low text-stitch-blue">
+                    <FileSpreadsheet className="size-5" />
                   </div>
-                  <CardTitle>Google Sheets</CardTitle>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="text-base font-semibold text-foreground">Google Sheets Sync</h2>
+                      <Badge
+                        className={
+                          sheets?.status === "connected"
+                            ? "rounded bg-stitch-emerald-bg text-[11px] text-stitch-emerald"
+                            : "rounded bg-surface-low text-[11px] text-muted-foreground"
+                        }
+                      >
+                        {sheets?.status ?? "disconnected"}
+                      </Badge>
+                      <span className="rounded bg-surface-subtle px-2 py-0.5 text-[11px] text-muted-foreground">
+                        One-way Outbound (ApplyTrack → Sheets)
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Replicate application stages, notes, and timestamps into your private Google
+                      Spreadsheet via transactional outbox.
+                    </p>
+                  </div>
                 </div>
-                <Badge
-                  className={
-                    sheets?.status === "connected"
-                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                      : "bg-muted text-muted-foreground"
-                  }
-                >
-                  {sheets?.status ?? "disconnected"}
-                </Badge>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
-                <p>One-way sync from ApplyTrack to a Google Spreadsheet.</p>
-                <p className="text-xs">Last synced: {formatDate(sheets?.last_synced_at)}</p>
-                {sheets?.last_error && (
-                  <p className="text-xs text-destructive">{sheets.last_error}</p>
-                )}
-                {sheets?.status === "connected" ? (
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <Button size="sm" variant="outline" onClick={() => setSheetsModalOpen(true)}>
-                      Configure
-                    </Button>
-                    <Button
-                      size="sm"
-                      onClick={() =>
-                        syncSheets.mutate(undefined, {
-                          onSuccess: (res) => setSyncNotice(res.message),
-                          onError: (err) =>
-                            setSyncNotice(err instanceof Error ? err.message : "Sync failed"),
-                        })
-                      }
-                      disabled={syncSheets.isPending}
+
+                <div className="flex shrink-0 gap-6 rounded bg-surface-subtle px-4 py-2.5 text-xs">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                      Last Synced
+                    </span>
+                    <span className="font-mono font-medium text-foreground">
+                      {formatDate(sheets?.last_synced_at)}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                      Status
+                    </span>
+                    <span
+                      className={`font-mono font-medium ${
+                        sheets?.last_error ? "text-stitch-red" : "text-stitch-emerald"
+                      }`}
                     >
-                      {syncSheets.isPending && <Spinner data-icon="inline-start" />}
-                      Sync Now
-                    </Button>
+                      {sheets?.last_error ? "Error" : "Healthy"}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {sheets?.last_error && (
+                <div className="rounded border border-destructive/30 bg-stitch-red-bg/40 px-3 py-2 text-xs text-stitch-red">
+                  {sheets.last_error}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+                {sheets?.status === "connected" ? (
+                  <>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button
+                        size="sm"
+                        className="h-8 gap-1.5 text-xs"
+                        onClick={() =>
+                          syncSheets.mutate(undefined, {
+                            onSuccess: (res) => setSyncNotice(res.message),
+                            onError: (err) =>
+                              setSyncNotice(err instanceof Error ? err.message : "Sync failed"),
+                          })
+                        }
+                        disabled={syncSheets.isPending}
+                      >
+                        {syncSheets.isPending ? (
+                          <Spinner className="size-3.5" />
+                        ) : (
+                          <RefreshCw className="size-3.5" />
+                        )}
+                        Sync Now
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="h-8 gap-1.5 text-xs"
+                        onClick={() => setSheetsModalOpen(true)}
+                      >
+                        <Settings2 className="size-3.5" />
+                        Configure Sheet
+                      </Button>
+                    </div>
                     <Button
                       size="sm"
-                      variant="destructive"
+                      variant="ghost"
+                      className="h-8 text-xs text-destructive hover:bg-stitch-red-bg/40 hover:text-destructive"
                       onClick={() => disconnectSheets.mutate()}
                       disabled={disconnectSheets.isPending}
                     >
-                      Disconnect
+                      Disconnect Integration
                     </Button>
-                  </div>
-                ) : (
-                  <Button size="sm" onClick={() => connectSheets.mutate()} disabled={connectSheets.isPending}>
-                    Connect Google Sheets
-                  </Button>
-                )}
-              </CardContent>
-            </Card>
-          </StaggerItem>
-
-          <StaggerItem>
-            <Card className="h-full transition-all hover:border-rose-500/40 hover:shadow-md">
-              <CardHeader className="flex flex-row items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-8 items-center justify-center rounded-lg bg-rose-500/12 text-rose-600 dark:text-rose-400">
-                    <Mail className="size-4" />
-                  </div>
-                  <CardTitle>Gmail</CardTitle>
-                </div>
-                <Badge
-                  className={
-                    gmail?.status === "connected"
-                      ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                      : "bg-muted text-muted-foreground"
-                  }
-                >
-                  {gmail?.status ?? "disconnected"}
-                </Badge>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-3 text-sm text-muted-foreground">
-                <p>Detect interview, assessment, offer, and rejection emails.</p>
-                <p className="text-xs">Last synced: {formatDate(gmail?.last_synced_at)}</p>
-                {gmail?.last_error && (
-                  <p className="text-xs text-destructive">{gmail.last_error}</p>
-                )}
-                {gmail?.status === "connected" ? (
-                  <div className="flex flex-wrap gap-2 pt-1">
-                    <Button
-                      size="sm"
-                      onClick={() => syncGmail.mutate()}
-                      disabled={syncGmail.isPending}
-                    >
-                      {syncGmail.isPending && <Spinner data-icon="inline-start" />}
-                      Sync Now
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="destructive"
-                      onClick={() => disconnectGmail.mutate()}
-                      disabled={disconnectGmail.isPending}
-                    >
-                      Disconnect
-                    </Button>
-                  </div>
+                  </>
                 ) : (
                   <Button
                     size="sm"
+                    className="h-8 text-xs"
+                    onClick={() => connectSheets.mutate()}
+                    disabled={connectSheets.isPending}
+                  >
+                    Connect Google Sheets
+                  </Button>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card className="overflow-hidden border-border/70 shadow-none">
+            <CardContent className="flex flex-col gap-4 p-5 sm:p-6">
+              <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded border border-border/70 bg-surface-low text-foreground">
+                    <Mail className="size-5" />
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="text-base font-semibold text-foreground">Gmail Parser API</h2>
+                      <Badge
+                        className={
+                          gmail?.status === "connected"
+                            ? "rounded bg-stitch-emerald-bg text-[11px] text-stitch-emerald"
+                            : "rounded bg-surface-low text-[11px] text-muted-foreground"
+                        }
+                      >
+                        {gmail?.status ?? "disconnected"}
+                      </Badge>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Polls inbound Gmail updates to detect recruiter replies, assessments,
+                      interviews, offers, and rejections automatically.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex shrink-0 gap-6 rounded bg-surface-subtle px-4 py-2.5 text-xs">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                      Last Polled
+                    </span>
+                    <span className="font-mono font-medium text-foreground">
+                      {formatDate(gmail?.last_synced_at)}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                      Pending Review
+                    </span>
+                    <Link
+                      to="/email-review"
+                      className="font-mono font-medium text-stitch-red hover:underline"
+                    >
+                      {pendingReviewCount} items
+                    </Link>
+                  </div>
+                </div>
+              </div>
+
+              <div className="rounded bg-surface-subtle p-3.5 text-xs text-muted-foreground">
+                <span className="mb-1.5 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Automated Detection Rules &amp; Safeguard
+                </span>
+                <ul className="flex flex-col gap-1">
+                  <li>• Auto-detects confirmation emails, assessments, interviews, and offers</li>
+                  <li>
+                    • Routes ambiguous matches to{" "}
+                    <Link to="/email-review" className="font-mono text-stitch-blue hover:underline">
+                      /email-review
+                    </Link>{" "}
+                    instead of guessing
+                  </li>
+                </ul>
+              </div>
+
+              {gmail?.last_error && (
+                <div className="rounded border border-destructive/30 bg-stitch-red-bg/40 px-3 py-2 text-xs text-stitch-red">
+                  {gmail.last_error}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+                {gmail?.status === "connected" ? (
+                  <>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button
+                        size="sm"
+                        className="h-8 gap-1.5 text-xs"
+                        onClick={() => syncGmail.mutate()}
+                        disabled={syncGmail.isPending}
+                      >
+                        {syncGmail.isPending ? (
+                          <Spinner className="size-3.5" />
+                        ) : (
+                          <RefreshCw className="size-3.5" />
+                        )}
+                        Sync Now (Force Poll)
+                      </Button>
+                      <Link to="/email-review">
+                        <Button size="sm" variant="outline" className="h-8 gap-1.5 text-xs">
+                          {pendingReviewCount} Review Items
+                          <ArrowRight className="size-3.5" />
+                        </Button>
+                      </Link>
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="h-8 text-xs text-destructive hover:bg-stitch-red-bg/40 hover:text-destructive"
+                      onClick={() => disconnectGmail.mutate()}
+                      disabled={disconnectGmail.isPending}
+                    >
+                      Disconnect Gmail
+                    </Button>
+                  </>
+                ) : (
+                  <Button
+                    size="sm"
+                    className="h-8 text-xs"
                     onClick={() => connectGmail.mutate()}
                     disabled={connectGmail.isPending}
                   >
                     Connect Gmail
                   </Button>
                 )}
-              </CardContent>
-            </Card>
-          </StaggerItem>
+              </div>
+            </CardContent>
+          </Card>
 
-          <StaggerItem>
-            <Card className="h-full transition-all hover:border-primary/40 hover:shadow-md">
-              <CardHeader className="flex flex-row items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex size-8 items-center justify-center rounded-lg bg-primary/12 text-primary">
-                    <Chrome className="size-4" />
-                  </div>
-                  <CardTitle>Chrome Extension</CardTitle>
+          <Card className="overflow-hidden border-t-2 border-border/70 border-t-stitch-emerald-dot shadow-none">
+            <CardContent className="flex flex-col gap-4 p-5 sm:p-6">
+              <div className="flex items-start gap-3.5">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded border border-border/70 bg-surface-low text-foreground">
+                  <Chrome className="size-5" />
                 </div>
-                <Badge variant="secondary">Manifest V3</Badge>
-              </CardHeader>
-              <CardContent className="flex flex-col gap-2 text-sm text-muted-foreground">
-                <p>Capture job listings directly from any career page or ATS.</p>
-                <p className="text-xs">Load `apps/extension/dist` in Chrome.</p>
-              </CardContent>
-            </Card>
-          </StaggerItem>
-        </StaggerGrid>
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-base font-semibold text-foreground">Browser Extension</h2>
+                    <Badge className="rounded bg-stitch-emerald-bg text-[11px] text-stitch-emerald">
+                      Manifest V3
+                    </Badge>
+                  </div>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    Capture job postings directly from LinkedIn, Greenhouse, Lever, Workday, and
+                    custom career pages into your ApplyTrack workspace.
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded bg-surface-subtle p-4 text-xs text-muted-foreground">
+                <span className="mb-2 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  Local Extension Setup Sequence
+                </span>
+                <ol className="flex flex-col gap-1.5">
+                  <li>
+                    <span className="mr-2 font-mono font-semibold text-foreground">01</span>
+                    Open <code className="rounded bg-surface-high px-1 py-0.5 font-mono text-[11px]">chrome://extensions</code> and enable Developer Mode.
+                  </li>
+                  <li>
+                    <span className="mr-2 font-mono font-semibold text-foreground">02</span>
+                    Load unpacked from <code className="rounded bg-surface-high px-1 py-0.5 font-mono text-[11px]">apps/extension/dist</code>.
+                  </li>
+                  <li>
+                    <span className="mr-2 font-mono font-semibold text-foreground">03</span>
+                    Click the ApplyTrack extension icon on any job page to save or log it.
+                  </li>
+                </ol>
+              </div>
+            </CardContent>
+          </Card>
+
+        </div>
       )}
 
       <SheetsConfigModal open={sheetsModalOpen} onClose={() => setSheetsModalOpen(false)} />

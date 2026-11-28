@@ -6,25 +6,29 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { JobFormModal } from "@/features/jobs/JobFormModal";
 import { Header } from "./Header";
 import { BrandMark, Sidebar, SidebarNav } from "./Sidebar";
 
 interface PageContainerProps {
-  title: string;
+  title?: string;
   actions?: ReactNode;
   children: ReactNode;
 }
 
-export function PageContainer({ title, actions, children }: PageContainerProps) {
+export function PageContainer({ actions, children }: PageContainerProps) {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [quickAddOpen, setQuickAddOpen] = useState(false);
 
   return (
-    <div className="relative flex min-h-screen overflow-x-hidden bg-background text-foreground">
-      <div className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-64 bg-[radial-gradient(ellipse_at_top,_var(--color-primary)_0%,_transparent_65%)] opacity-[0.06] dark:opacity-[0.12]" />
+    <div className="relative flex min-h-screen overflow-x-clip bg-background text-foreground">
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
-        <Header title={title} onOpenMobileNav={() => setMobileNavOpen(true)} />
-        <main className="mx-auto w-full min-w-0 max-w-7xl flex-1 p-4 sm:p-6">
+        <Header
+          onOpenMobileNav={() => setMobileNavOpen(true)}
+          onAddApplication={() => setQuickAddOpen(true)}
+        />
+        <main className="mx-auto w-full min-w-0 max-w-[1440px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
           <FadeIn>
             {actions && (
               <div className="mb-5 flex flex-wrap items-center justify-end gap-2">{actions}</div>
@@ -44,6 +48,8 @@ export function PageContainer({ title, actions, children }: PageContainerProps) 
           <SidebarNav onNavigate={() => setMobileNavOpen(false)} />
         </DialogContent>
       </Dialog>
+
+      <JobFormModal open={quickAddOpen} onClose={() => setQuickAddOpen(false)} />
     </div>
   );
 }

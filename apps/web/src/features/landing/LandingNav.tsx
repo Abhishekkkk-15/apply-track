@@ -1,18 +1,27 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, List, Stack, X } from "@phosphor-icons/react";
+import { Activity, ArrowRight, Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
-  { href: "#benefits", label: "Benefits" },
-  { href: "#how-it-works", label: "How it works" },
-  { href: "#faq", label: "Questions" },
+  { href: "#architecture", label: "Architecture" },
+  { href: "#features", label: "Command Grid" },
+  { href: "#comparison", label: "Comparison" },
+  { href: "#reviews", label: "Reviews" },
 ];
 
 export function LandingNav({ isAuthenticated }: { isAuthenticated: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -25,36 +34,60 @@ export function LandingNav({ isAuthenticated }: { isAuthenticated: boolean }) {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-4 z-40 flex justify-center px-4">
+      <header
+        className={cn(
+          "sticky top-0 z-40 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+          scrolled ? "px-4 pt-3" : "px-0 pt-0",
+        )}
+      >
         <nav
           aria-label="Primary navigation"
-          className="flex w-full max-w-4xl items-center justify-between rounded-2xl border border-border bg-background/80 px-4 py-2 backdrop-blur-md"
+          className={cn(
+            "mx-auto flex items-center justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            scrolled
+              ? "h-12 max-w-4xl rounded-full border border-border/70 bg-card/75 px-4 shadow-[0_8px_30px_rgba(21,28,39,0.08)] ring-1 ring-white/50 backdrop-blur-xl dark:bg-card/70 dark:ring-white/10"
+              : "h-14 max-w-6xl border-b border-border/60 bg-background/90 px-4 backdrop-blur-md sm:px-6",
+          )}
         >
-          <Link to="/" className="flex items-center gap-2 text-sm font-semibold text-foreground">
-            <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              <Stack weight="bold" className="size-4" />
-            </span>
-            <span>ApplyTrack</span>
-          </Link>
+          <div className="flex items-center gap-8">
+            <Link to="/" className="flex items-center gap-2 text-sm font-semibold text-foreground">
+              <span className="flex size-7 items-center justify-center rounded bg-primary text-primary-foreground">
+                <Activity className="size-4" />
+              </span>
+              <span className="tracking-tight">ApplyTrack</span>
+            </Link>
 
-          <div className="hidden items-center gap-6 md:flex">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="text-sm font-medium text-muted-foreground transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-foreground"
-              >
-                {item.label}
-              </a>
-            ))}
+            <div className="hidden items-center gap-6 md:flex">
+              {NAV_LINKS.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-xs font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
           </div>
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
+            <Link
+              to={isAuthenticated ? "/dashboard" : "/login"}
+              className="hidden px-2.5 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground sm:inline-block"
+            >
+              {isAuthenticated ? "Dashboard" : "Sign In"}
+            </Link>
             <Link to={isAuthenticated ? "/dashboard" : "/login"} className="hidden sm:block">
-              <Button size="sm" className="px-3 py-2 font-semibold">
-                {isAuthenticated ? "Open dashboard" : "Start tracking free"}
-                <ArrowRight weight="bold" data-icon="inline-end" />
+              <Button
+                size="sm"
+                className={cn(
+                  "h-8 gap-1.5 px-3 text-xs font-medium transition-all",
+                  scrolled ? "rounded-full" : "rounded",
+                )}
+              >
+                <span>{isAuthenticated ? "Open Workspace" : "Start Tracking"}</span>
+                <ArrowRight className="size-3.5" />
               </Button>
             </Link>
             <Button
@@ -66,48 +99,36 @@ export function LandingNav({ isAuthenticated }: { isAuthenticated: boolean }) {
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
             >
-              <span className="relative flex size-4 items-center justify-center">
-                <List
-                  weight="bold"
-                  className={cn(
-                    "absolute size-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    menuOpen ? "scale-75 rotate-90 opacity-0" : "scale-100 rotate-0 opacity-100",
-                  )}
-                />
-                <X
-                  weight="bold"
-                  className={cn(
-                    "absolute size-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
-                    menuOpen ? "scale-100 rotate-0 opacity-100" : "scale-75 -rotate-90 opacity-0",
-                  )}
-                />
-              </span>
+              {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
             </Button>
           </div>
         </nav>
       </header>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-30 flex flex-col bg-background/95 px-6 pt-24 pb-8 backdrop-blur-xl md:hidden">
-          <div className="flex flex-col gap-6">
-            {NAV_LINKS.map((item, idx) => (
+        <div
+          className={cn(
+            "fixed inset-0 top-14 z-30 flex flex-col justify-between bg-background/95 p-6 backdrop-blur-lg md:hidden",
+          )}
+        >
+          <div className="flex flex-col gap-5">
+            {NAV_LINKS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMenuOpen(false)}
-                style={{ transitionDelay: `${Math.min(idx * 60, 400)}ms` }}
-                className="translate-y-0 text-2xl font-semibold text-foreground opacity-100 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                className="text-xl font-semibold tracking-tight text-foreground"
               >
                 {item.label}
               </a>
             ))}
-            <Link to={isAuthenticated ? "/dashboard" : "/login"} onClick={() => setMenuOpen(false)}>
-              <Button className="mt-4 w-full py-2 font-semibold">
-                {isAuthenticated ? "Open dashboard" : "Start tracking free"}
-                <ArrowRight weight="bold" data-icon="inline-end" />
-              </Button>
-            </Link>
           </div>
+          <Link to={isAuthenticated ? "/dashboard" : "/login"} onClick={() => setMenuOpen(false)}>
+            <Button className="h-10 w-full gap-2 text-sm">
+              {isAuthenticated ? "Open Workspace" : "Continue with Google"}
+              <ArrowRight className="size-4" />
+            </Button>
+          </Link>
         </div>
       )}
     </>
