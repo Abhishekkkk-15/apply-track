@@ -12,7 +12,7 @@ from app.core.encryption import decrypt_token, encrypt_token
 from app.core.models_base import utcnow
 from app.core.security import create_oauth_state_token, decode_token
 from app.modules.applications.schemas import ApplicationUpdate
-from app.modules.applications.service import update_application
+from app.modules.applications.service import get_application_detail, update_application
 from app.modules.events.schemas import ApplicationEventCreate
 from app.modules.events.service import build_application_event
 from app.modules.integrations.gmail.classifier import classify_email
@@ -210,6 +210,8 @@ async def sync_gmail_for_user(
                 "snippet": parsed.snippet,
                 "urls": parsed.urls,
                 "match_reason": match.reason,
+                "recruiter_name": parsed.recruiter_name,
+                "recruiter_email": parsed.recruiter_email,
                 "suggested_status": (
                     str(classification.target_status) if classification.target_status else None
                 ),
@@ -220,12 +222,19 @@ async def sync_gmail_for_user(
         await db.flush()
 
         if is_high_conf and match.application_id is not None:
-            if classification.target_status is not None:
+            current_app = await get_application_detail(db, user_id, match.application_id)
+            recruiter_updates: dict[str, str] = {}
+            if parsed.recruiter_name and not current_app.recruiter_name:
+                recruiter_updates["recruiter_name"] = parsed.recruiter_name
+            if parsed.recruiter_email and not current_app.recruiter_email:
+                recruiter_updates["recruiter_email"] = parsed.recruiter_email
+
+            if classification.target_status is not None or recruiter_updates:
                 await update_application(
                     db,
                     user_id,
                     match.application_id,
-                    ApplicationUpdate(status=classification.target_status),
+                    ApplicationUpdate(status=classification.target_status, **recruiter_updates),
                     event_source=JobSource.EMAIL,
                 )
             else:

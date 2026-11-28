@@ -165,11 +165,14 @@ async def test_gmail_sync_high_confidence_and_ambiguous_review_and_isolation(
     sync_again = await client.post("/api/v1/integrations/gmail/sync", headers=headers_a)
     assert sync_again.json()["stats"]["duplicates"] == 2
 
-    # app1 auto-updated to interview; app2 untouched
+    # app1 auto-updated to interview + recruiter extracted; app2 untouched
     app1_detail = (await client.get(f"/api/v1/applications/{app1}", headers=headers_a)).json()
     app2_detail = (await client.get(f"/api/v1/applications/{app2}", headers=headers_a)).json()
     assert app1_detail["status"] == "interview"
+    assert app1_detail["recruiter_name"] == "Talent"
+    assert app1_detail["recruiter_email"] == "jobs@acme.com"
     assert app2_detail["status"] == "applied"
+    assert app2_detail["recruiter_email"] is None
 
     # Review queue shows msg-2 for User A, empty for User B
     review_a = (await client.get("/api/v1/emails/review", headers=headers_a)).json()
