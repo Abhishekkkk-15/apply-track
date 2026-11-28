@@ -1,5 +1,7 @@
 import { useState } from "react";
+import { Mail } from "lucide-react";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { StaggerGrid, StaggerItem } from "@/components/shared/MotionPrimitives";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -48,22 +50,28 @@ export function EmailReviewPage() {
           </CardContent>
         </Card>
       ) : (
-        <div className="flex flex-col gap-4">
+        <StaggerGrid className="flex flex-col gap-4">
           {emails.map((email) => {
             const chosenApp = selectedApps[email.id] ?? "";
             return (
-              <Card key={email.id}>
-                <CardHeader className="flex flex-row items-start justify-between gap-4">
-                  <div>
-                    <CardTitle>{email.subject ?? "(No subject)"}</CardTitle>
-                    <p className="text-xs text-muted-foreground">
-                      From: {email.sender ?? "Unknown"} · {formatDate(email.received_at)}
-                    </p>
-                  </div>
-                  {email.detected_type && (
-                    <Badge variant="secondary">{email.detected_type.replace("_", " ")}</Badge>
-                  )}
-                </CardHeader>
+              <StaggerItem key={email.id}>
+                <Card className="transition-all hover:border-primary/40 hover:shadow-sm">
+                  <CardHeader className="flex flex-row items-start justify-between gap-4">
+                    <div className="flex items-start gap-3">
+                      <div className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary">
+                        <Mail className="size-4" />
+                      </div>
+                      <div>
+                        <CardTitle>{email.subject ?? "(No subject)"}</CardTitle>
+                        <p className="text-xs text-muted-foreground">
+                          From: {email.sender ?? "Unknown"} · {formatDate(email.received_at)}
+                        </p>
+                      </div>
+                    </div>
+                    {email.detected_type && (
+                      <Badge variant="secondary">{email.detected_type.replace("_", " ")}</Badge>
+                    )}
+                  </CardHeader>
                 <CardContent className="flex flex-col gap-3">
                   {email.extracted_data?.snippet && (
                     <p className="text-sm text-muted-foreground">{email.extracted_data.snippet}</p>
@@ -113,10 +121,11 @@ export function EmailReviewPage() {
                     </Button>
                   </div>
                 </CardContent>
-              </Card>
+                </Card>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerGrid>
       )}
     </PageContainer>
   );
