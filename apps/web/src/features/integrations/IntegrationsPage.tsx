@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Chrome,
+  Download,
   FileSpreadsheet,
   Mail,
   RefreshCw,
@@ -341,22 +342,31 @@ export function IntegrationsPage() {
 
               <div className="rounded bg-surface-subtle p-4 text-xs text-muted-foreground">
                 <span className="mb-2 block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                  Local Extension Setup Sequence
+                  Unpacked Extension Install Sequence
                 </span>
                 <ol className="flex flex-col gap-1.5">
                   <li>
                     <span className="mr-2 font-mono font-semibold text-foreground">01</span>
-                    Open <code className="rounded bg-surface-high px-1 py-0.5 font-mono text-[11px]">chrome://extensions</code> and enable Developer Mode.
+                    Download and unzip <code className="rounded bg-surface-high px-1 py-0.5 font-mono text-[11px]">applytrack-extension.zip</code>.
                   </li>
                   <li>
                     <span className="mr-2 font-mono font-semibold text-foreground">02</span>
-                    Load unpacked from <code className="rounded bg-surface-high px-1 py-0.5 font-mono text-[11px]">apps/extension/dist</code>.
+                    Open <code className="rounded bg-surface-high px-1 py-0.5 font-mono text-[11px]">chrome://extensions</code>, enable Developer Mode, and click <strong>Load unpacked</strong>.
                   </li>
                   <li>
                     <span className="mr-2 font-mono font-semibold text-foreground">03</span>
-                    Click the ApplyTrack extension icon on any job page to save or log it.
+                    In the extension popup, click <strong>Server</strong> to set your ApplyTrack URL if using a hosted deployment.
                   </li>
                 </ol>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-4">
+                <a href="/downloads/applytrack-extension.zip" download="applytrack-extension.zip">
+                  <Button size="sm" className="h-8 gap-1.5 text-xs">
+                    <Download className="size-3.5" />
+                    Download Extension (.zip)
+                  </Button>
+                </a>
               </div>
             </CardContent>
           </Card>

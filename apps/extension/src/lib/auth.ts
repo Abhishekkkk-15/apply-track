@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 const STORAGE_KEY = "applytrack_settings";
 
 export interface ExtensionConfig {
@@ -6,9 +8,13 @@ export interface ExtensionConfig {
   accessToken: string | null;
 }
 
+const DEFAULT_SERVER_URL = (
+  import.meta.env.VITE_APP_URL ?? "http://localhost:8000"
+).replace(/\/+$/, "");
+
 const DEFAULT_CONFIG: ExtensionConfig = {
-  apiBaseUrl: "http://localhost:8000/api/v1",
-  dashboardUrl: "http://localhost:5173",
+  apiBaseUrl: import.meta.env.VITE_API_BASE_URL ?? `${DEFAULT_SERVER_URL}/api/v1`,
+  dashboardUrl: import.meta.env.VITE_DASHBOARD_URL ?? "http://localhost:5173",
   accessToken: null,
 };
 
