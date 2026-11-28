@@ -131,82 +131,92 @@ export function ApplicationsPage() {
       {view === "kanban" ? (
         <ApplicationsKanban items={data?.items ?? []} />
       ) : (
-        <Card className="overflow-hidden">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Company Name</TableHead>
-                <TableHead>Role / Position</TableHead>
-                <TableHead>Location / Work Mode</TableHead>
-                <TableHead>Application Date</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Job Posting URL</TableHead>
-                <TableHead>Salary Range / Compensation</TableHead>
-                <TableHead>Recruiter / Contact Person &amp; Email</TableHead>
-                <TableHead>Referral / Source</TableHead>
-                <TableHead>Follow-up Date</TableHead>
-                <TableHead>Notes / Next Steps</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {isLoading ? (
+        <Card className="w-full overflow-hidden">
+          <div className="w-full overflow-x-auto">
+            <Table className="min-w-max">
+              <TableHeader>
                 <TableRow>
-                  <TableCell colSpan={11} className="py-8 text-center text-muted-foreground">
-                    Loading applications...
-                  </TableCell>
+                  <TableHead className="whitespace-nowrap">Company Name</TableHead>
+                  <TableHead className="whitespace-nowrap">Role / Position</TableHead>
+                  <TableHead className="whitespace-nowrap">Location / Work Mode</TableHead>
+                  <TableHead className="whitespace-nowrap">Application Date</TableHead>
+                  <TableHead className="whitespace-nowrap">Status</TableHead>
+                  <TableHead className="whitespace-nowrap">Job Posting URL</TableHead>
+                  <TableHead className="whitespace-nowrap">Salary Range</TableHead>
+                  <TableHead className="whitespace-nowrap">Recruiter / Contact</TableHead>
+                  <TableHead className="whitespace-nowrap">Referral / Source</TableHead>
+                  <TableHead className="whitespace-nowrap">Follow-up Date</TableHead>
+                  <TableHead className="whitespace-nowrap">Notes / Next Steps</TableHead>
                 </TableRow>
-              ) : !data?.items.length ? (
-                <TableRow>
-                  <TableCell colSpan={11} className="py-8 text-center text-muted-foreground">
-                    No applications found.
-                  </TableCell>
-                </TableRow>
-              ) : (
-                data.items.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell className="font-medium">{item.company?.name ?? "—"}</TableCell>
-                    <TableCell>
-                      <Link to={`/applications/${item.id}`} className="font-medium hover:underline">
-                        {item.job.title}
-                      </Link>
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {formatLocationWorkMode(item.job)}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">{formatDate(item.applied_at)}</TableCell>
-                    <TableCell>
-                      <StatusBadge status={item.status} />
-                    </TableCell>
-                    <TableCell>
-                      {item.job.job_url ? (
-                        <a
-                          href={item.job.job_url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-primary hover:underline"
-                        >
-                          Link <ExternalLink className="size-3" />
-                        </a>
-                      ) : (
-                        <span className="text-muted-foreground">—</span>
-                      )}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">{formatSalary(item.job)}</TableCell>
-                    <TableCell className="text-muted-foreground">{formatRecruiter(item)}</TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {item.source.replace("_", " ")}
-                    </TableCell>
-                    <TableCell className="text-muted-foreground">
-                      {formatDate(item.follow_up_at)}
-                    </TableCell>
-                    <TableCell className="max-w-xs truncate text-muted-foreground">
-                      {item.notes || "—"}
+              </TableHeader>
+              <TableBody>
+                {isLoading ? (
+                  <TableRow>
+                    <TableCell colSpan={11} className="py-8 text-center text-muted-foreground">
+                      Loading applications...
                     </TableCell>
                   </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
+                ) : !data?.items.length ? (
+                  <TableRow>
+                    <TableCell colSpan={11} className="py-8 text-center text-muted-foreground">
+                      No applications found.
+                    </TableCell>
+                  </TableRow>
+                ) : (
+                  data.items.map((item) => (
+                    <TableRow key={item.id}>
+                      <TableCell className="whitespace-nowrap font-medium">
+                        {item.company?.name ?? "—"}
+                      </TableCell>
+                      <TableCell className="max-w-52 truncate">
+                        <Link to={`/applications/${item.id}`} className="font-medium hover:underline">
+                          {item.job.title}
+                        </Link>
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-muted-foreground">
+                        {formatLocationWorkMode(item.job)}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-muted-foreground">
+                        {formatDate(item.applied_at)}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap">
+                        <StatusBadge status={item.status} />
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap">
+                        {item.job.job_url ? (
+                          <a
+                            href={item.job.job_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-primary hover:underline"
+                          >
+                            Link <ExternalLink className="size-3" />
+                          </a>
+                        ) : (
+                          <span className="text-muted-foreground">—</span>
+                        )}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-muted-foreground">
+                        {formatSalary(item.job)}
+                      </TableCell>
+                      <TableCell className="max-w-48 truncate text-muted-foreground">
+                        {formatRecruiter(item)}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-muted-foreground">
+                        {item.source.replace("_", " ")}
+                      </TableCell>
+                      <TableCell className="whitespace-nowrap text-muted-foreground">
+                        {formatDate(item.follow_up_at)}
+                      </TableCell>
+                      <TableCell className="max-w-56 truncate text-muted-foreground">
+                        {item.notes || "—"}
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
+              </TableBody>
+            </Table>
+          </div>
         </Card>
       )}
 
