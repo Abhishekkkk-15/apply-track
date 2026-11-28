@@ -1,4 +1,5 @@
 from datetime import datetime
+from decimal import Decimal
 from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict
@@ -12,6 +13,8 @@ class ApplicationCreate(BaseModel):
     applied_at: datetime | None = None
     source: JobSource = JobSource.MANUAL
     external_reference: str | None = None
+    recruiter_name: str | None = None
+    recruiter_email: str | None = None
     notes: str | None = None
     follow_up_at: datetime | None = None
 
@@ -20,6 +23,8 @@ class ApplicationUpdate(BaseModel):
     status: ApplicationStatus | None = None
     applied_at: datetime | None = None
     external_reference: str | None = None
+    recruiter_name: str | None = None
+    recruiter_email: str | None = None
     notes: str | None = None
     follow_up_at: datetime | None = None
 
@@ -31,6 +36,10 @@ class JobSummary(BaseModel):
     title: str
     job_url: str | None = None
     location: str | None = None
+    workplace_type: str | None = None
+    salary_min: Decimal | None = None
+    salary_max: Decimal | None = None
+    salary_currency: str | None = None
 
 
 class CompanySummary(BaseModel):
@@ -49,6 +58,9 @@ class ApplicationListItem(BaseModel):
     source: str
     applied_at: datetime | None
     follow_up_at: datetime | None
+    recruiter_name: str | None = None
+    recruiter_email: str | None = None
+    notes: str | None = None
     last_activity_at: datetime
     created_at: datetime
     updated_at: datetime
@@ -56,5 +68,4 @@ class ApplicationListItem(BaseModel):
 
 class ApplicationDetailResponse(ApplicationListItem):
     external_reference: str | None
-    notes: str | None
     job_description: str | None = None

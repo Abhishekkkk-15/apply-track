@@ -30,6 +30,8 @@ export function ApplicationDetailPage() {
   const createReminder = useCreateReminder(applicationId);
 
   const [notesDraft, setNotesDraft] = useState<string | null>(null);
+  const [recruiterNameDraft, setRecruiterNameDraft] = useState<string | null>(null);
+  const [recruiterEmailDraft, setRecruiterEmailDraft] = useState<string | null>(null);
   const [remTitle, setRemTitle] = useState("");
   const [remDate, setRemDate] = useState("");
 
@@ -49,11 +51,16 @@ export function ApplicationDetailPage() {
     );
   }
 
-  async function handleSaveNotes(e: FormEvent) {
+  async function handleSaveDetails(e: FormEvent) {
     e.preventDefault();
-    if (notesDraft === null) return;
-    await updateApp.mutateAsync({ notes: notesDraft });
+    await updateApp.mutateAsync({
+      notes: notesDraft ?? app?.notes ?? undefined,
+      recruiter_name: recruiterNameDraft ?? app?.recruiter_name ?? null,
+      recruiter_email: recruiterEmailDraft ?? app?.recruiter_email ?? null,
+    });
     setNotesDraft(null);
+    setRecruiterNameDraft(null);
+    setRecruiterEmailDraft(null);
   }
 
   async function handleAddReminder(e: FormEvent) {
@@ -127,16 +134,37 @@ export function ApplicationDetailPage() {
                 </div>
               )}
 
-              <form onSubmit={handleSaveNotes} className="flex flex-col gap-2">
-                <label className="block text-xs font-medium">Notes</label>
+              <form onSubmit={handleSaveDetails} className="flex flex-col gap-3">
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="mb-1 block text-xs font-medium">Recruiter / Contact Name</label>
+                    <Input
+                      placeholder="Jane Doe"
+                      value={recruiterNameDraft ?? app.recruiter_name ?? ""}
+                      onChange={(e) => setRecruiterNameDraft(e.target.value)}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-medium">Recruiter Email</label>
+                    <Input
+                      type="email"
+                      placeholder="jane@company.com"
+                      value={recruiterEmailDraft ?? app.recruiter_email ?? ""}
+                      onChange={(e) => setRecruiterEmailDraft(e.target.value)}
+                    />
+                  </div>
+                </div>
+                <label className="block text-xs font-medium">Notes / Next Steps</label>
                 <Textarea
                   rows={3}
                   value={notesDraft ?? app.notes ?? ""}
                   onChange={(e) => setNotesDraft(e.target.value)}
                 />
-                {notesDraft !== null && (
+                {(notesDraft !== null ||
+                  recruiterNameDraft !== null ||
+                  recruiterEmailDraft !== null) && (
                   <Button type="submit" size="sm" className="self-start" disabled={updateApp.isPending}>
-                    Save Notes
+                    Save Details
                   </Button>
                 )}
               </form>

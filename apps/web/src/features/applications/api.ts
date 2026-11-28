@@ -3,12 +3,24 @@ import { apiRequest } from "../../lib/api";
 
 export interface ApplicationListItem {
   id: string;
-  job: { id: string; title: string; job_url: string | null; location: string | null };
+  job: {
+    id: string;
+    title: string;
+    job_url: string | null;
+    location: string | null;
+    workplace_type: string | null;
+    salary_min: string | null;
+    salary_max: string | null;
+    salary_currency: string | null;
+  };
   company: { id: string; name: string; website: string | null } | null;
   status: string;
   source: string;
   applied_at: string | null;
   follow_up_at: string | null;
+  recruiter_name: string | null;
+  recruiter_email: string | null;
+  notes: string | null;
   last_activity_at: string;
 }
 
@@ -152,7 +164,12 @@ export function useCreateApplication() {
 export function useUpdateApplication(applicationId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: (payload: { status?: string; notes?: string }) =>
+    mutationFn: (payload: {
+      status?: string;
+      notes?: string;
+      recruiter_name?: string | null;
+      recruiter_email?: string | null;
+    }) =>
       apiRequest<ApplicationDetail>(`/applications/${applicationId}`, {
         method: "PATCH",
         body: JSON.stringify(payload),

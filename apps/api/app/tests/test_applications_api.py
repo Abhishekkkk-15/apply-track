@@ -80,11 +80,18 @@ async def test_application_lifecycle_events_outbox_and_isolation(
     # Status update appends event and writes outbox
     patch_resp = await client.patch(
         f"/api/v1/applications/{app_id}",
-        json={"status": "interview", "notes": "Technical screen scheduled"},
+        json={
+            "status": "interview",
+            "recruiter_name": "Jane Doe",
+            "recruiter_email": "jane@techcorp.com",
+            "notes": "Technical screen scheduled",
+        },
         headers=headers_a,
     )
     assert patch_resp.status_code == status.HTTP_200_OK
     assert patch_resp.json()["status"] == "interview"
+    assert patch_resp.json()["recruiter_name"] == "Jane Doe"
+    assert patch_resp.json()["recruiter_email"] == "jane@techcorp.com"
 
     events_resp = await client.get(f"/api/v1/applications/{app_id}/events", headers=headers_a)
     assert events_resp.status_code == status.HTTP_200_OK

@@ -235,11 +235,11 @@ async def sync_application_row(
     worksheet = state.worksheet_name
 
     existing_rows = await sheets_client.read_values(
-        access_token, state.spreadsheet_id, f"{worksheet}!A:K"
+        access_token, state.spreadsheet_id, f"{worksheet}!A:L"
     )
     if not existing_rows:
         await sheets_client.append_row(
-            access_token, state.spreadsheet_id, f"{worksheet}!A:K", SHEET_HEADERS
+            access_token, state.spreadsheet_id, f"{worksheet}!A:L", SHEET_HEADERS
         )
         existing_rows = [SHEET_HEADERS]
 
@@ -249,12 +249,12 @@ async def sync_application_row(
         await sheets_client.update_row(
             access_token,
             state.spreadsheet_id,
-            f"{worksheet}!A{match_idx}:K{match_idx}",
+            f"{worksheet}!A{match_idx}:L{match_idx}",
             row_values,
         )
     else:
         await sheets_client.append_row(
-            access_token, state.spreadsheet_id, f"{worksheet}!A:K", row_values
+            access_token, state.spreadsheet_id, f"{worksheet}!A:L", row_values
         )
 
     now = utcnow()

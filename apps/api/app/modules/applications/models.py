@@ -28,6 +28,8 @@ class Application(Base, UUIDPrimaryKeyMixin, TimestampMixin):
     applied_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     source: Mapped[str] = mapped_column(String(30), nullable=False)
     external_reference: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    recruiter_name: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    recruiter_email: Mapped[str | None] = mapped_column(String(255), nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     follow_up_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     last_activity_at: Mapped[datetime] = mapped_column(

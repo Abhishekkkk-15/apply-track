@@ -83,6 +83,8 @@ def _to_detail_response(
         source=app.source,
         applied_at=app.applied_at,
         follow_up_at=app.follow_up_at,
+        recruiter_name=app.recruiter_name,
+        recruiter_email=app.recruiter_email,
         last_activity_at=app.last_activity_at,
         created_at=app.created_at,
         updated_at=app.updated_at,
@@ -124,6 +126,8 @@ async def create_application(
         applied_at=applied_at,
         source=str(data.source),
         external_reference=data.external_reference,
+        recruiter_name=data.recruiter_name,
+        recruiter_email=data.recruiter_email,
         notes=data.notes,
         follow_up_at=data.follow_up_at,
         last_activity_at=now,
@@ -222,6 +226,9 @@ async def list_applications(
             source=app.source,
             applied_at=app.applied_at,
             follow_up_at=app.follow_up_at,
+            recruiter_name=app.recruiter_name,
+            recruiter_email=app.recruiter_email,
+            notes=app.notes,
             last_activity_at=app.last_activity_at,
             created_at=app.created_at,
             updated_at=app.updated_at,
@@ -285,7 +292,14 @@ async def update_application(
                 )
             )
 
-    for field in ("applied_at", "external_reference", "notes", "follow_up_at"):
+    for field in (
+        "applied_at",
+        "external_reference",
+        "recruiter_name",
+        "recruiter_email",
+        "notes",
+        "follow_up_at",
+    ):
         if field in updates:
             setattr(app, field, updates[field])
 

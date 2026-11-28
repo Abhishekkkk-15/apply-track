@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { Plus } from "lucide-react";
+import { ExternalLink, Plus } from "lucide-react";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -23,9 +23,28 @@ import {
 } from "@/components/ui/table";
 import { formatDate } from "@/lib/utils";
 import { JobFormModal } from "../jobs/JobFormModal";
-import { useApplications } from "./api";
+import { useApplications, type ApplicationListItem } from "./api";
 import { ApplicationsKanban } from "./ApplicationsKanban";
 import { APPLICATION_STATUSES, StatusBadge } from "./StatusBadge";
+
+function formatLocationWorkMode(job: ApplicationListItem["job"]): string {
+  const parts = [job.location, job.workplace_type].filter(Boolean);
+  return parts.length ? parts.join(" / ") : "—";
+}
+
+function formatSalary(job: ApplicationListItem["job"]): string {
+  if (!job.salary_min && !job.salary_max) return "—";
+  const cur = job.salary_currency ? `${job.salary_currency} ` : "";
+  if (job.salary_min && job.salary_max) return `${cur}${job.salary_min} - ${job.salary_max}`;
+  return `${cur}${job.salary_min ?? job.salary_max}`;
+}
+
+function formatRecruiter(item: ApplicationListItem): string {
+  if (item.recruiter_name && item.recruiter_email) {
+    return `${item.recruiter_name} (${item.recruiter_email})`;
+  }
+  return item.recruiter_name || item.recruiter_email || "—";
+}
 
 export function ApplicationsPage() {
   const [search, setSearch] = useState("");
@@ -116,24 +135,29 @@ export function ApplicationsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Company</TableHead>
-                <TableHead>Role</TableHead>
+                <TableHead>Company Name</TableHead>
+                <TableHead>Role / Position</TableHead>
+                <TableHead>Location / Work Mode</TableHead>
+                <TableHead>Application Date</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead>Applied Date</TableHead>
-                <TableHead>Source</TableHead>
-                <TableHead>Last Activity</TableHead>
+                <TableHead>Job Posting URL</TableHead>
+                <TableHead>Salary Range / Compensation</TableHead>
+                <TableHead>Recruiter / Contact Person &amp; Email</TableHead>
+                <TableHead>Referral / Source</TableHead>
+                <TableHead>Follow-up Date</TableHead>
+                <TableHead>Notes / Next Steps</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {isLoading ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
+                  <TableCell colSpan={11} className="py-8 text-center text-muted-foreground">
                     Loading applications...
                   </TableCell>
                 </TableRow>
               ) : !data?.items.length ? (
                 <TableRow>
-                  <TableCell colSpan={6} className="py-8 text-center text-muted-foreground">
+                  <TableCell colSpan={11} className="py-8 text-center text-muted-foreground">
                     No applications found.
                   </TableCell>
                 </TableRow>
@@ -146,15 +170,37 @@ export function ApplicationsPage() {
                         {item.job.title}
                       </Link>
                     </TableCell>
+                    <TableCell className="text-muted-foreground">
+                      {formatLocationWorkMode(item.job)}
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">{formatDate(item.applied_at)}</TableCell>
                     <TableCell>
                       <StatusBadge status={item.status} />
                     </TableCell>
-                    <TableCell className="text-muted-foreground">{formatDate(item.applied_at)}</TableCell>
+                    <TableCell>
+                      {item.job.job_url ? (
+                        <a
+                          href={item.job.job_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 text-primary hover:underline"
+                        >
+                          Link <ExternalLink className="size-3" />
+                        </a>
+                      ) : (
+                        <span className="text-muted-foreground">—</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="text-muted-foreground">{formatSalary(item.job)}</TableCell>
+                    <TableCell className="text-muted-foreground">{formatRecruiter(item)}</TableCell>
                     <TableCell className="text-muted-foreground">
                       {item.source.replace("_", " ")}
                     </TableCell>
                     <TableCell className="text-muted-foreground">
-                      {formatDate(item.last_activity_at)}
+                      {formatDate(item.follow_up_at)}
+                    </TableCell>
+                    <TableCell className="max-w-xs truncate text-muted-foreground">
+                      {item.notes || "—"}
                     </TableCell>
                   </TableRow>
                 ))
