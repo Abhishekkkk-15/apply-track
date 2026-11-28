@@ -114,7 +114,7 @@ def _resolve_static_dir(configured_dir: str) -> Path | None:
     candidate = (
         Path(configured_dir)
         if configured_dir
-        else Path(__file__).resolve().parents[2] / "static"
+        else Path(__file__).resolve().parents[1] / "static"
     )
     resolved = candidate.resolve()
     if (resolved / "index.html").is_file():

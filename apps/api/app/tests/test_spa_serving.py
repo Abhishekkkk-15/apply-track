@@ -2,7 +2,20 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from app.main import _mount_spa_frontend, create_app
+import app.main as main_module
+from app.main import _mount_spa_frontend, _resolve_static_dir, create_app
+
+
+def test_default_static_dir_points_to_apps_api_static(tmp_path: Path, monkeypatch) -> None:
+    fake_api_dir = tmp_path / "apps" / "api"
+    fake_app_dir = fake_api_dir / "app"
+    fake_static_dir = fake_api_dir / "static"
+    fake_app_dir.mkdir(parents=True)
+    fake_static_dir.mkdir(parents=True)
+    (fake_static_dir / "index.html").write_text("<html></html>", encoding="utf-8")
+
+    monkeypatch.setattr(main_module, "__file__", str(fake_app_dir / "main.py"))
+    assert _resolve_static_dir("") == fake_static_dir.resolve()
 
 
 def test_spa_serves_index_assets_and_blocks_traversal(tmp_path: Path) -> None:
