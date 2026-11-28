@@ -3,6 +3,7 @@ from typing import Any
 from arq import cron
 from arq.connections import RedisSettings
 
+from app.core import models_registry  # noqa: F401
 from app.core.config import get_settings
 from app.core.database import async_session_factory
 from app.workers.email_tasks import renew_gmail_watch, sync_gmail
