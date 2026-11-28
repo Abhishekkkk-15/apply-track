@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     api_prefix: str = "/api/v1"
     frontend_url: str = "http://localhost:5173"
     backend_url: str = "http://localhost:8000"
+    static_dir: str = ""
 
     database_url: str = "postgresql+asyncpg://postgres:postgres@localhost:5432/applytrack"
     redis_url: str = "redis://localhost:6379/0"

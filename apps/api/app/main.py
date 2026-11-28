@@ -1,8 +1,11 @@
 import asyncio
 from collections.abc import Awaitable, Callable
+from pathlib import Path
 
-from fastapi import APIRouter, Depends, FastAPI
+from fastapi import APIRouter, Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from redis.asyncio import from_url as redis_from_url
 from sqlalchemy import text
 
@@ -101,7 +104,47 @@ def create_app() -> FastAPI:
     api_router.include_router(gmail_router)
     api_router.include_router(email_review_router)
     app.include_router(api_router)
+
+    _mount_spa_frontend(app, settings.static_dir, settings.api_prefix)
     return app
+
+
+def _resolve_static_dir(configured_dir: str) -> Path | None:
+    """Resolve the built frontend directory when present on disk."""
+    candidate = (
+        Path(configured_dir)
+        if configured_dir
+        else Path(__file__).resolve().parents[2] / "static"
+    )
+    resolved = candidate.resolve()
+    if (resolved / "index.html").is_file():
+        return resolved
+    return None
+
+
+def _mount_spa_frontend(app: FastAPI, configured_dir: str, api_prefix: str) -> None:
+    """Serve the built Vite SPA and assets from FastAPI in single-container deployments."""
+    static_path = _resolve_static_dir(configured_dir)
+    if static_path is None:
+        return
+
+    assets_dir = static_path / "assets"
+    if assets_dir.is_dir():
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="assets")
+
+    api_prefix_clean = api_prefix.lstrip("/")
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def serve_spa(full_path: str) -> FileResponse:
+        if full_path == api_prefix_clean or full_path.startswith(f"{api_prefix_clean}/"):
+            raise HTTPException(status_code=404, detail="Not Found")
+
+        if full_path:
+            target = (static_path / full_path).resolve()
+            if target.is_relative_to(static_path) and target.is_file():
+                return FileResponse(target)
+
+        return FileResponse(static_path / "index.html")
 
 
 app = create_app()
