@@ -7,15 +7,6 @@ interface JobReviewFormProps {
   onSubmit: (job: ExtractedJob, action: "save" | "applied") => void;
 }
 
-const inputStyle = {
-  width: "100%",
-  boxSizing: "border-box" as const,
-  padding: "6px 8px",
-  borderRadius: "6px",
-  border: "1px solid #cbd5e1",
-  fontSize: "12px",
-};
-
 export function JobReviewForm({ initialJob, submitting, onSubmit }: JobReviewFormProps) {
   const [job, setJob] = useState<ExtractedJob>(initialJob);
 
@@ -24,80 +15,68 @@ export function JobReviewForm({ initialJob, submitting, onSubmit }: JobReviewFor
   }
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+    <div className="at-field-group">
       <div>
-        <label style={{ fontSize: "11px", fontWeight: 600 }}>Role Title *</label>
+        <label className="at-section-label">Role Title *</label>
         <input
-          style={inputStyle}
+          className="at-input"
           value={job.title ?? ""}
           onChange={(e) => updateField("title", e.target.value || null)}
         />
       </div>
+
       <div>
-        <label style={{ fontSize: "11px", fontWeight: 600 }}>Company</label>
+        <label className="at-section-label">Company</label>
         <input
-          style={inputStyle}
+          className="at-input"
           value={job.companyName ?? ""}
           onChange={(e) => updateField("companyName", e.target.value || null)}
         />
       </div>
+
       <div>
-        <label style={{ fontSize: "11px", fontWeight: 600 }}>Location</label>
+        <label className="at-section-label">Location</label>
         <input
-          style={inputStyle}
+          className="at-input"
           value={job.location ?? ""}
           onChange={(e) => updateField("location", e.target.value || null)}
         />
       </div>
+
       <div>
-        <label style={{ fontSize: "11px", fontWeight: 600 }}>Description</label>
+        <label className="at-section-label">Description</label>
         <textarea
           rows={3}
-          style={inputStyle}
+          className="at-textarea"
           value={job.description ?? ""}
           onChange={(e) => updateField("description", e.target.value || null)}
         />
       </div>
-      <div style={{ fontSize: "11px", color: "#64748b" }}>
-        Confidence: {Math.round(job.confidence * 100)}%
-        {job.sourcePlatform ? ` · ${job.sourcePlatform}` : ""}
+
+      <div className="at-meta-strip">
+        <span className="at-badge">
+          <span className="at-dot" />
+          {Math.round(job.confidence * 100)}% Match
+        </span>
+        <span>{job.sourcePlatform ?? "web page"}</span>
       </div>
-      <div style={{ display: "flex", gap: "8px", marginTop: "4px" }}>
+
+      <div className="at-actions">
         <button
           type="button"
+          className="at-btn at-btn-secondary"
           disabled={submitting || !job.title}
           onClick={() => onSubmit(job, "save")}
-          style={{
-            flex: 1,
-            padding: "8px",
-            borderRadius: "6px",
-            border: "1px solid #0f172a",
-            background: "#fff",
-            color: "#0f172a",
-            fontWeight: 600,
-            fontSize: "12px",
-            cursor: "pointer",
-          }}
         >
-          Save Job
+          {submitting ? "Saving..." : "Save Job"}
         </button>
         <button
           type="button"
+          className="at-btn at-btn-primary"
           disabled={submitting || !job.title}
           onClick={() => onSubmit(job, "applied")}
-          style={{
-            flex: 1,
-            padding: "8px",
-            borderRadius: "6px",
-            border: "none",
-            background: "#0f172a",
-            color: "#fff",
-            fontWeight: 600,
-            fontSize: "12px",
-            cursor: "pointer",
-          }}
         >
-          Mark as Applied
+          {submitting ? "Saving..." : "Mark Applied"}
         </button>
       </div>
     </div>

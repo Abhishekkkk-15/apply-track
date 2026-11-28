@@ -62,21 +62,22 @@ export function App() {
   }
 
   return (
-    <div style={{ padding: "14px", color: "#0f172a" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "10px" }}>
-        <strong style={{ fontSize: "14px" }}>ApplyTrack</strong>
-        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+    <div className="at-shell">
+      <header className="at-header">
+        <div className="at-brand">
+          <div className="at-logo" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+          </div>
+          <span className="at-brand-name">ApplyTrack</span>
+        </div>
+
+        <div className="at-header-actions">
           <button
             type="button"
+            className="at-pill-btn"
             onClick={() => setSettingsOpen((prev) => !prev)}
-            style={{
-              fontSize: "11px",
-              color: "#475569",
-              background: "transparent",
-              border: "none",
-              padding: 0,
-              cursor: "pointer",
-            }}
           >
             {settingsOpen ? "Close" : "Server"}
           </button>
@@ -84,75 +85,56 @@ export function App() {
             href={dashboardUrl}
             target="_blank"
             rel="noreferrer"
-            style={{ fontSize: "11px", color: "#2563eb", textDecoration: "none" }}
+            className="at-pill-btn"
           >
-            Open Dashboard
+            Dashboard ↗
           </a>
         </div>
-      </div>
+      </header>
 
-      {settingsOpen && (
-        <form
-          onSubmit={handleSaveServer}
-          style={{
-            padding: "8px",
-            marginBottom: "10px",
-            background: "#f8fafc",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-            display: "flex",
-            flexDirection: "column",
-            gap: "6px",
-          }}
-        >
-          <label style={{ fontSize: "11px", fontWeight: 600 }}>ApplyTrack Server URL</label>
-          <input
-            type="url"
-            value={serverInput}
-            onChange={(e) => setServerInput(e.target.value)}
-            placeholder="https://your-app.onrender.com"
-            required
-            style={{
-              fontSize: "12px",
-              padding: "5px 7px",
-              border: "1px solid #cbd5e1",
-              borderRadius: "4px",
-            }}
-          />
-          <button
-            type="submit"
-            style={{
-              fontSize: "11px",
-              fontWeight: 600,
-              padding: "5px 8px",
-              background: "#0f172a",
-              color: "#ffffff",
-              border: "none",
-              borderRadius: "4px",
-              cursor: "pointer",
-            }}
-          >
-            Save Server URL
-          </button>
-        </form>
-      )}
+      <main className="at-main">
+        {settingsOpen && (
+          <form onSubmit={handleSaveServer} className="at-card at-field-group">
+            <div>
+              <label className="at-section-label">ApplyTrack Server URL</label>
+              <input
+                type="url"
+                className="at-input"
+                value={serverInput}
+                onChange={(e) => setServerInput(e.target.value)}
+                placeholder="https://your-app.onrender.com"
+                required
+              />
+            </div>
+            <button type="submit" className="at-btn at-btn-primary">
+              Save Server URL
+            </button>
+          </form>
+        )}
 
-      {errorMsg && (
-        <div style={{ padding: "8px", background: "#fef2f2", color: "#b91c1c", borderRadius: "6px", fontSize: "12px", marginBottom: "8px" }}>
-          {errorMsg}
-        </div>
-      )}
-      {statusMsg && (
-        <div style={{ padding: "8px", background: "#ecfdf5", color: "#047857", borderRadius: "6px", fontSize: "12px", marginBottom: "8px" }}>
-          {statusMsg}
-        </div>
-      )}
+        {errorMsg && (
+          <div className="at-alert at-alert-error">
+            <span>{errorMsg}</span>
+          </div>
+        )}
+        {statusMsg && (
+          <div className="at-alert at-alert-success">
+            <span>{statusMsg}</span>
+          </div>
+        )}
 
-      {job ? (
-        <JobReviewForm initialJob={job} submitting={submitting} onSubmit={handleSubmit} />
-      ) : (
-        !errorMsg && <p style={{ fontSize: "12px", color: "#64748b" }}>Scanning page...</p>
-      )}
+        {job ? (
+          <div className="at-card">
+            <JobReviewForm initialJob={job} submitting={submitting} onSubmit={handleSubmit} />
+          </div>
+        ) : (
+          !errorMsg && (
+            <div className="at-card at-empty">
+              Scanning page for job details...
+            </div>
+          )
+        )}
+      </main>
     </div>
   );
 }
