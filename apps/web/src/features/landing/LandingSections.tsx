@@ -95,7 +95,7 @@ export function HeroSection({ isAuthenticated }: { isAuthenticated: boolean }) {
         </p>
 
         <div className="mt-8 flex flex-col items-center gap-3">
-          <Link to={isAuthenticated ? "/" : "/login"}>
+          <Link to={isAuthenticated ? "/dashboard" : "/login"}>
             <Button
               size="lg"
               className="h-11 rounded-xl px-4 py-2 text-base font-semibold transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
@@ -399,7 +399,7 @@ export function FinalCtaSection({ isAuthenticated }: { isAuthenticated: boolean 
             Sign in with Google and start organizing every application in under a minute.
           </p>
           <div className="mt-6 flex flex-col items-center gap-3">
-            <Link to={isAuthenticated ? "/" : "/login"}>
+            <Link to={isAuthenticated ? "/dashboard" : "/login"}>
               <Button size="lg" className="h-11 rounded-xl px-4 py-2 text-base font-semibold">
                 {isAuthenticated ? "Open your dashboard" : "Start tracking free with Google"}
                 <ArrowRight weight="bold" data-icon="inline-end" />

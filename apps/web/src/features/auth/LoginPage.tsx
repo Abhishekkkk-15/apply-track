@@ -16,7 +16,7 @@ export function LoginPage() {
   const { data: user, isLoading } = useCurrentUser();
 
   if (!isLoading && user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   return (

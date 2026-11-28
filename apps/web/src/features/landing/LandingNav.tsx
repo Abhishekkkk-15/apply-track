@@ -51,7 +51,7 @@ export function LandingNav({ isAuthenticated }: { isAuthenticated: boolean }) {
 
           <div className="flex items-center gap-2">
             <ThemeToggle />
-            <Link to={isAuthenticated ? "/" : "/login"} className="hidden sm:block">
+            <Link to={isAuthenticated ? "/dashboard" : "/login"} className="hidden sm:block">
               <Button size="sm" className="px-3 py-2 font-semibold">
                 {isAuthenticated ? "Open dashboard" : "Start tracking free"}
                 <ArrowRight weight="bold" data-icon="inline-end" />
@@ -101,7 +101,7 @@ export function LandingNav({ isAuthenticated }: { isAuthenticated: boolean }) {
                 {item.label}
               </a>
             ))}
-            <Link to={isAuthenticated ? "/" : "/login"} onClick={() => setMenuOpen(false)}>
+            <Link to={isAuthenticated ? "/dashboard" : "/login"} onClick={() => setMenuOpen(false)}>
               <Button className="mt-4 w-full py-2 font-semibold">
                 {isAuthenticated ? "Open dashboard" : "Start tracking free"}
                 <ArrowRight weight="bold" data-icon="inline-end" />

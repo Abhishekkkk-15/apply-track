@@ -66,7 +66,9 @@ async def google_callback(
     _, access_token, refresh_token = await authenticate_google_user(
         db=db, oauth_client=oauth_client, code=code, state=state
     )
-    redirect = RedirectResponse(url=settings.frontend_url, status_code=status.HTTP_302_FOUND)
+    redirect = RedirectResponse(
+        url=f"{settings.frontend_url}/dashboard", status_code=status.HTTP_302_FOUND
+    )
     _set_auth_cookies(redirect, access_token, refresh_token)
     return redirect
 

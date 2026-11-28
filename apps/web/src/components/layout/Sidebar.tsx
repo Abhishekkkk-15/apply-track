@@ -13,7 +13,7 @@ import { useCurrentUser } from "@/lib/auth";
 import { cn } from "@/lib/utils";
 
 export const NAV_ITEMS = [
-  { to: "/", label: "Overview", icon: LayoutDashboard, end: true },
+  { to: "/dashboard", label: "Overview", icon: LayoutDashboard, end: true },
   { to: "/applications", label: "Applications", icon: Briefcase },
   { to: "/jobs", label: "Saved Jobs", icon: Bookmark },
   { to: "/companies", label: "Companies", icon: Building2 },
