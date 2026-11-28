@@ -1,4 +1,5 @@
 {
   "name": "applytrack",
-  "private": true
+  "private": true,
+  "packageManager": "pnpm@11.12.0"
 }
