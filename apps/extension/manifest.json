@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "ApplyTrack Job Capture",
+  "version": "0.1.0",
+  "description": "Capture job listings from any website into ApplyTrack.",
+  "permissions": ["activeTab", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Save to ApplyTrack"
+  },
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
