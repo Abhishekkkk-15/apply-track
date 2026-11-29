@@ -10,9 +10,10 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   }
 
   if (message?.type === "AUTOFILL_FORM") {
-    const { profile, llmConfig } = (message.payload || {}) as {
+    const { profile, llmConfig, resumeFile } = (message.payload || {}) as {
       profile: UserProfile;
       llmConfig: LLMConfig;
+      resumeFile?: any;
     };
 
     const job = extractJobFromDocument(document, window.location.href);
@@ -20,6 +21,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
     executePageAutofill({
       profile,
       llmConfig,
+      resumeFile,
       jobContext: {
         title: job.title,
         companyName: job.companyName,

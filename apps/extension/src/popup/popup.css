@@ -591,3 +591,7 @@ body {
 .at-btn-remove:hover {
   text-decoration: underline;
 }
+
+.at-status-grid-3 {
+  grid-template-columns: 1fr 1fr 1fr;
+}

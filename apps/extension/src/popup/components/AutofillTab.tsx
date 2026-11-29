@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { loadLLMConfig, loadUserProfile } from "../../lib/storage";
+import { loadLLMConfig, loadStoredResumeFile, loadUserProfile, type StoredResumeFile } from "../../lib/storage";
 import type { AutofillSummary, LLMConfig, UserProfile } from "../../types/ai";
 
 interface AutofillTabProps {
@@ -9,6 +9,7 @@ interface AutofillTabProps {
 export function AutofillTab({ onGoToSettings }: AutofillTabProps) {
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [llm, setLlm] = useState<LLMConfig | null>(null);
+  const [resumeFile, setResumeFile] = useState<StoredResumeFile | null>(null);
   const [running, setRunning] = useState(false);
   const [summary, setSummary] = useState<AutofillSummary | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -16,6 +17,7 @@ export function AutofillTab({ onGoToSettings }: AutofillTabProps) {
   useEffect(() => {
     loadUserProfile().then(setProfile);
     loadLLMConfig().then(setLlm);
+    loadStoredResumeFile().then(setResumeFile);
   }, []);
 
   const hasBasicProfile = Boolean(profile?.fullName && profile?.email);
@@ -41,6 +43,7 @@ export function AutofillTab({ onGoToSettings }: AutofillTabProps) {
           payload: {
             profile: profile || {},
             llmConfig: llm || {},
+            resumeFile,
           },
         },
         (resp) => {
@@ -62,7 +65,7 @@ export function AutofillTab({ onGoToSettings }: AutofillTabProps) {
     <div className="at-tab-content">
       {/* Status Bar */}
       <div className="at-card at-field-group">
-        <div className="at-status-grid">
+        <div className="at-status-grid at-status-grid-3">
           <div className="at-status-item">
             <span className="at-status-label">Profile</span>
             {hasBasicProfile ? (
@@ -72,11 +75,19 @@ export function AutofillTab({ onGoToSettings }: AutofillTabProps) {
             )}
           </div>
           <div className="at-status-item">
+            <span className="at-status-label">Resume PDF</span>
+            {resumeFile ? (
+              <span className="at-tag at-tag-success" title={resumeFile.fileName}>Attached</span>
+            ) : (
+              <span className="at-tag at-tag-muted">None uploaded</span>
+            )}
+          </div>
+          <div className="at-status-item">
             <span className="at-status-label">AI Model</span>
             {hasAIConfig ? (
               <span className="at-tag at-tag-success">{llm?.selectedModel}</span>
             ) : (
-              <span className="at-tag at-tag-muted">None configured</span>
+              <span className="at-tag at-tag-muted">None</span>
             )}
           </div>
         </div>

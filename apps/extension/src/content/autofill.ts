@@ -224,12 +224,70 @@ export function setElementValue(element: HTMLInputElement | HTMLTextAreaElement,
   element.dispatchEvent(new Event("blur", { bubbles: true }));
 }
 
+export function isResumeFileInput(element: HTMLInputElement): boolean {
+  if (element.type !== "file") return false;
+  const name = (element.getAttribute("name") || "").toLowerCase();
+  const id = (element.getAttribute("id") || "").toLowerCase();
+  const aria = (element.getAttribute("aria-label") || "").toLowerCase();
+  const label = getAssociatedLabelText(element).toLowerCase();
+  const combined = `${name} ${id} ${aria} ${label}`;
+  return /resume|cv|curriculum|vitae/i.test(combined);
+}
+
+export function base64ToFile(base64: string, filename: string, mimeType: string): File {
+  const binaryStr = atob(base64);
+  const len = binaryStr.length;
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = binaryStr.charCodeAt(i);
+  }
+  return new File([bytes], filename, { type: mimeType });
+}
+
+export function attachFileToInput(input: HTMLInputElement, file: File): boolean {
+  try {
+    if (typeof DataTransfer !== "undefined") {
+      const dt = new DataTransfer();
+      dt.items.add(file);
+      input.files = dt.files;
+    } else {
+      Object.defineProperty(input, "files", {
+        value: [file],
+        configurable: true,
+        writable: true,
+      });
+    }
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  } catch {
+    try {
+      Object.defineProperty(input, "files", {
+        value: [file],
+        configurable: true,
+        writable: true,
+      });
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+}
+
 export function highlightElement(element: HTMLElement): void {
   element.style.setProperty("outline", "2px solid #10b981", "important");
   element.style.setProperty("outline-offset", "1px", "important");
   element.style.setProperty("background-color", "rgba(16, 185, 129, 0.06)", "important");
   element.style.setProperty("transition", "all 0.25s ease", "important");
   element.classList.add("applytrack-autofilled");
+}
+
+export interface AutofillResumeFile {
+  fileName: string;
+  fileType: string;
+  base64Data: string;
 }
 
 export interface AutofillJobContext {
@@ -241,9 +299,11 @@ export interface AutofillJobContext {
 export async function executePageAutofill(options: {
   profile: UserProfile;
   llmConfig: LLMConfig;
+  resumeFile?: AutofillResumeFile | null;
   jobContext?: AutofillJobContext;
   onFieldFilled?: (result: AutofillFieldResult) => void;
 }): Promise<AutofillSummary> {
+  const fileInputs = Array.from(document.querySelectorAll<HTMLInputElement>('input[type="file"]'));
   const elements = Array.from(
     document.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")
   );
@@ -255,6 +315,38 @@ export async function executePageAutofill(options: {
     skipped: 0,
     details: [],
   };
+
+  // 1. Attach resume file if application has a resume/CV upload field
+  if (options.resumeFile?.base64Data) {
+    for (const fileInput of fileInputs) {
+      if (isResumeFileInput(fileInput)) {
+        try {
+          const fileObj = base64ToFile(
+            options.resumeFile.base64Data,
+            options.resumeFile.fileName,
+            options.resumeFile.fileType || "application/pdf"
+          );
+          const attached = attachFileToInput(fileInput, fileObj);
+          if (attached) {
+            highlightElement(fileInput);
+            summary.deterministicFilled++;
+            const res: AutofillFieldResult = {
+              selector: fileInput.id ? `#${fileInput.id}` : fileInput.name || "input[type='file']",
+              fieldName: fileInput.name || fileInput.id || "resume_upload",
+              fieldLabel: getAssociatedLabelText(fileInput) || "Resume Upload",
+              value: options.resumeFile.fileName,
+              isAI: false,
+              success: true,
+            };
+            summary.details.push(res);
+            options.onFieldFilled?.(res);
+          }
+        } catch {
+          // Ignore if browser restricts DataTransfer injection
+        }
+      }
+    }
+  }
 
   for (const element of elements) {
     // Skip if disabled or readonly
