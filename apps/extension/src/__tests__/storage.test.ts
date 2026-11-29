@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import {
   DEFAULT_LLM_CONFIG,
-  DEFAULT_USER_PROFILE,
   loadLLMConfig,
   saveLLMConfig,
   loadUserProfile,
@@ -13,7 +12,7 @@ describe("Extension Storage Manager", () => {
 
   beforeEach(() => {
     mockStorage = {};
-    (global as any).chrome = {
+    (globalThis as any).chrome = {
       storage: {
         local: {
           get: vi.fn((keys: string | string[], cb?: (res: any) => void) => {
