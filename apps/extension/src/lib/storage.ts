@@ -3,7 +3,16 @@ import type { LLMConfig, UserProfile } from "../types/ai";
 export const STORAGE_KEYS = {
   LLM_CONFIG: "applytrack_llm_config",
   USER_PROFILE: "applytrack_user_profile",
+  RESUME_FILE: "applytrack_resume_file",
 } as const;
+
+export interface StoredResumeFile {
+  fileName: string;
+  fileType: string;
+  fileSize: number;
+  base64Data: string;
+  uploadedAt: string;
+}
 
 export const DEFAULT_LLM_CONFIG: LLMConfig = {
   endpoint: "https://api.openai.com/v1",
@@ -74,5 +83,23 @@ export async function saveUserProfile(profile: Partial<UserProfile>): Promise<Us
     chrome.storage.local.set({ [STORAGE_KEYS.USER_PROFILE]: updated }, () => {
       resolve(updated);
     });
+  });
+}
+
+export async function loadStoredResumeFile(): Promise<StoredResumeFile | null> {
+  return new Promise((resolve) => {
+    chrome.storage.local.get([STORAGE_KEYS.RESUME_FILE], (result) => {
+      resolve(result?.[STORAGE_KEYS.RESUME_FILE] || null);
+    });
+  });
+}
+
+export async function saveStoredResumeFile(file: StoredResumeFile | null): Promise<void> {
+  return new Promise((resolve) => {
+    if (!file) {
+      chrome.storage.local.remove([STORAGE_KEYS.RESUME_FILE], () => resolve());
+    } else {
+      chrome.storage.local.set({ [STORAGE_KEYS.RESUME_FILE]: file }, () => resolve());
+    }
   });
 }

@@ -1,9 +1,14 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type FormEvent } from "react";
+import { parsePdfToText } from "../../lib/pdf-parser";
+import { extractProfileFromResumeText } from "../../lib/resume-extractor";
 import {
   loadLLMConfig,
-  saveLLMConfig,
+  loadStoredResumeFile,
   loadUserProfile,
+  saveLLMConfig,
+  saveStoredResumeFile,
   saveUserProfile,
+  type StoredResumeFile,
 } from "../../lib/storage";
 import type { LLMConfig, UserProfile } from "../../types/ai";
 
@@ -29,15 +34,122 @@ export function ProfileSettingsTab() {
     customNotes: "",
   });
 
+  const [storedFile, setStoredFile] = useState<StoredResumeFile | null>(null);
   const [fetchingModels, setFetchingModels] = useState(false);
+  const [parsingPdf, setParsingPdf] = useState(false);
+  const [dragOver, setDragOver] = useState(false);
   const [llmSavedMsg, setLlmSavedMsg] = useState<string | null>(null);
   const [profileSavedMsg, setProfileSavedMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
   useEffect(() => {
     loadLLMConfig().then(setLlm);
     loadUserProfile().then(setProfile);
+    loadStoredResumeFile().then(setStoredFile);
   }, []);
+
+  async function handleResumeFileUpload(file: File) {
+    if (!file.name.toLowerCase().endsWith(".pdf")) {
+      setErrorMsg("Please upload a PDF file (.pdf)");
+      return;
+    }
+    setParsingPdf(true);
+    setErrorMsg(null);
+    setProfileSavedMsg(null);
+
+    try {
+      const arrayBuffer = await file.arrayBuffer();
+
+      // Convert array buffer to base64 for persistent extension storage
+      const bytes = new Uint8Array(arrayBuffer);
+      let binary = "";
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binary += String.fromCharCode(bytes[i]);
+      }
+      const base64Data = btoa(binary);
+
+      // Parse text from PDF
+      const extractedText = await parsePdfToText(arrayBuffer);
+      if (!extractedText.trim()) {
+        throw new Error(
+          "Could not extract readable text from this PDF (it may be a scanned image or protected)."
+        );
+      }
+
+      // Extract structured profile fields
+      const parsed = extractProfileFromResumeText(extractedText);
+
+      const merged: UserProfile = {
+        fullName: parsed.fullName || profile.fullName,
+        email: parsed.email || profile.email,
+        phone: parsed.phone || profile.phone,
+        location: parsed.location || profile.location,
+        linkedinUrl: parsed.linkedinUrl || profile.linkedinUrl,
+        githubUrl: parsed.githubUrl || profile.githubUrl,
+        portfolioUrl: parsed.portfolioUrl || profile.portfolioUrl,
+        currentTitle: parsed.currentTitle || profile.currentTitle,
+        yearsOfExperience: parsed.yearsOfExperience || profile.yearsOfExperience,
+        resumeText: parsed.resumeText,
+        customNotes: profile.customNotes,
+      };
+
+      const fileMeta: StoredResumeFile = {
+        fileName: file.name,
+        fileType: file.type || "application/pdf",
+        fileSize: file.size,
+        base64Data,
+        uploadedAt: new Date().toISOString(),
+      };
+
+      await saveUserProfile(merged);
+      await saveStoredResumeFile(fileMeta);
+
+      setProfile(merged);
+      setStoredFile(fileMeta);
+
+      const count = [
+        merged.fullName,
+        merged.email,
+        merged.phone,
+        merged.location,
+        merged.currentTitle,
+        merged.yearsOfExperience,
+        merged.linkedinUrl,
+        merged.githubUrl,
+        merged.portfolioUrl,
+      ].filter(Boolean).length;
+
+      setProfileSavedMsg(`Resume parsed! Auto-populated ${count} fields from "${file.name}"`);
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : "Failed to parse PDF resume.");
+    } finally {
+      setParsingPdf(false);
+    }
+  }
+
+  function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (file) {
+      handleResumeFileUpload(file);
+    }
+  }
+
+  function handleDrop(e: DragEvent<HTMLDivElement>) {
+    e.preventDefault();
+    setDragOver(false);
+    const file = e.dataTransfer.files?.[0];
+    if (file) {
+      handleResumeFileUpload(file);
+    }
+  }
+
+  async function handleRemoveFile() {
+    await saveStoredResumeFile(null);
+    setStoredFile(null);
+    setProfileSavedMsg("Uploaded resume removed.");
+  }
 
   async function handleFetchModels() {
     setFetchingModels(true);
@@ -94,7 +206,67 @@ export function ProfileSettingsTab() {
       {llmSavedMsg && <div className="at-alert at-alert-success">{llmSavedMsg}</div>}
       {profileSavedMsg && <div className="at-alert at-alert-success">{profileSavedMsg}</div>}
 
-      {/* Section 1: LLM Configuration */}
+      {/* Section 1: Resume PDF Auto-Parser */}
+      <div className="at-card at-field-group">
+        <div className="at-card-header">
+          <span className="at-card-title">Instant Resume PDF Parser</span>
+          <span className="at-pill-tag">Auto-Fill</span>
+        </div>
+
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".pdf"
+          style={{ display: "none" }}
+          onChange={handleFileChange}
+        />
+
+        <div
+          className={`at-dropzone ${dragOver ? "at-dropzone-active" : ""}`}
+          onClick={() => fileInputRef.current?.click()}
+          onDragOver={(e) => {
+            e.preventDefault();
+            setDragOver(true);
+          }}
+          onDragLeave={() => setDragOver(false)}
+          onDrop={handleDrop}
+        >
+          <div className="at-dropzone-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="12" y1="18" x2="12" y2="12" />
+              <line x1="9" y1="15" x2="12" y2="12" />
+              <line x1="15" y1="15" x2="12" y2="12" />
+            </svg>
+          </div>
+          <span className="at-dropzone-text">
+            {parsingPdf ? "Parsing Resume PDF..." : "Drop Resume PDF here or click to browse"}
+          </span>
+          <span className="at-hint">
+            Auto-extracts Contact Details, Experience, Education & Links instantly
+          </span>
+        </div>
+
+        {storedFile && (
+          <div className="at-resume-pill">
+            <div className="at-resume-info">
+              <span className="at-resume-name">📄 {storedFile.fileName}</span>
+              <span className="at-resume-size">({(storedFile.fileSize / 1024).toFixed(0)} KB)</span>
+            </div>
+            <button
+              type="button"
+              className="at-btn-remove"
+              onClick={handleRemoveFile}
+              title="Remove resume"
+            >
+              Remove
+            </button>
+          </div>
+        )}
+      </div>
+
+      {/* Section 2: LLM Configuration */}
       <form onSubmit={handleSaveLLM} className="at-card at-field-group">
         <div className="at-card-header">
           <span className="at-card-title">OpenAI-Compatible AI Endpoint</span>
@@ -166,7 +338,7 @@ export function ProfileSettingsTab() {
         </button>
       </form>
 
-      {/* Section 2: User Profile & Resume */}
+      {/* Section 3: Candidate Profile & Resume */}
       <form onSubmit={handleSaveProfile} className="at-card at-field-group">
         <div className="at-card-header">
           <span className="at-card-title">Candidate Profile & Resume</span>
@@ -283,7 +455,7 @@ export function ProfileSettingsTab() {
             rows={5}
             value={profile.resumeText}
             onChange={(e) => setProfile({ ...profile, resumeText: e.target.value })}
-            placeholder="Paste your resume summary, work experience highlights, top achievements, and technical skills..."
+            placeholder="Upload your resume PDF above or paste your summary here..."
           />
           <div className="at-hint">The AI uses this to craft authentic, tailored answers.</div>
         </div>
