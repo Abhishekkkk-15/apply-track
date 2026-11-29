@@ -595,3 +595,126 @@ body {
 .at-status-grid-3 {
   grid-template-columns: 1fr 1fr 1fr;
 }
+
+/* ATS Match & Gap Analysis Styles */
+.at-context-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--surface-low);
+  border-radius: 4px;
+}
+
+.at-context-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.at-context-sub {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.at-score-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.at-score-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid;
+  flex-shrink: 0;
+}
+
+.at-score-number {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.at-score-caption {
+  font-size: 8px;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.at-score-high {
+  border-color: #10b981;
+  background: #ecfdf5;
+  color: #065f46;
+}
+
+.at-score-med {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+.at-score-low {
+  border-color: #ef4444;
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.at-score-summary {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.at-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.at-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.at-chip-green {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.at-chip-red {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.at-tips-list {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.at-tips-list li {
+  margin-bottom: 4px;
+}
+
+.at-copy-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}

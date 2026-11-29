@@ -4,8 +4,10 @@ import type { ExtractedJob } from "../types/job";
 import { JobReviewForm } from "./components/JobReviewForm";
 import { AutofillTab } from "./components/AutofillTab";
 import { ProfileSettingsTab } from "./components/ProfileSettingsTab";
+import { AtsMatchTab } from "./components/AtsMatchTab";
+import { OutreachTab } from "./components/OutreachTab";
 
-type TabId = "capture" | "autofill" | "settings";
+type TabId = "capture" | "autofill" | "ats" | "outreach" | "settings";
 
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>("capture");
@@ -104,14 +106,28 @@ export function App() {
           className={`at-tab-btn ${activeTab === "capture" ? "at-tab-active" : ""}`}
           onClick={() => setActiveTab("capture")}
         >
-          Capture Job
+          Capture
         </button>
         <button
           type="button"
           className={`at-tab-btn ${activeTab === "autofill" ? "at-tab-active" : ""}`}
           onClick={() => setActiveTab("autofill")}
         >
-          AI Auto-Fill
+          Auto-Fill
+        </button>
+        <button
+          type="button"
+          className={`at-tab-btn ${activeTab === "ats" ? "at-tab-active" : ""}`}
+          onClick={() => setActiveTab("ats")}
+        >
+          ATS Match
+        </button>
+        <button
+          type="button"
+          className={`at-tab-btn ${activeTab === "outreach" ? "at-tab-active" : ""}`}
+          onClick={() => setActiveTab("outreach")}
+        >
+          Outreach
         </button>
         <button
           type="button"
@@ -167,6 +183,14 @@ export function App() {
 
         {activeTab === "autofill" && (
           <AutofillTab onGoToSettings={() => setActiveTab("settings")} />
+        )}
+
+        {activeTab === "ats" && (
+          <AtsMatchTab currentJob={job} onGoToSettings={() => setActiveTab("settings")} />
+        )}
+
+        {activeTab === "outreach" && (
+          <OutreachTab currentJob={job} />
         )}
 
         {activeTab === "settings" && <ProfileSettingsTab />}
