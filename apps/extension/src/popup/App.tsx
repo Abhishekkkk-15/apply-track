@@ -2,14 +2,19 @@ import { useEffect, useState, type FormEvent } from "react";
 import { getExtensionConfig, saveExtensionConfig } from "../lib/auth";
 import type { ExtractedJob } from "../types/job";
 import { JobReviewForm } from "./components/JobReviewForm";
+import { AutofillTab } from "./components/AutofillTab";
+import { ProfileSettingsTab } from "./components/ProfileSettingsTab";
+
+type TabId = "capture" | "autofill" | "settings";
 
 export function App() {
+  const [activeTab, setActiveTab] = useState<TabId>("capture");
   const [job, setJob] = useState<ExtractedJob | null>(null);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [dashboardUrl, setDashboardUrl] = useState("http://localhost:5173");
-  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [serverSettingsOpen, setServerSettingsOpen] = useState(false);
   const [serverInput, setServerInput] = useState("");
 
   useEffect(() => {
@@ -22,7 +27,6 @@ export function App() {
       if (!tabId) return;
       chrome.tabs.sendMessage(tabId, { type: "EXTRACT_JOB" }, (resp) => {
         if (chrome.runtime.lastError || !resp?.ok) {
-          setErrorMsg("Unable to extract from this page. Open a job listing tab.");
           return;
         }
         setJob(resp.job as ExtractedJob);
@@ -39,7 +43,7 @@ export function App() {
       dashboardUrl: cleaned,
     });
     setDashboardUrl(updated.dashboardUrl);
-    setSettingsOpen(false);
+    setServerSettingsOpen(false);
     setStatusMsg("Server URL saved.");
   }
 
@@ -77,9 +81,10 @@ export function App() {
           <button
             type="button"
             className="at-pill-btn"
-            onClick={() => setSettingsOpen((prev) => !prev)}
+            onClick={() => setServerSettingsOpen((prev) => !prev)}
+            title="Backend server URL"
           >
-            {settingsOpen ? "Close" : "Server"}
+            {serverSettingsOpen ? "Close" : "API"}
           </button>
           <a
             href={dashboardUrl}
@@ -92,17 +97,42 @@ export function App() {
         </div>
       </header>
 
+      {/* Primary Tab Navigation */}
+      <nav className="at-nav-tabs">
+        <button
+          type="button"
+          className={`at-tab-btn ${activeTab === "capture" ? "at-tab-active" : ""}`}
+          onClick={() => setActiveTab("capture")}
+        >
+          Capture Job
+        </button>
+        <button
+          type="button"
+          className={`at-tab-btn ${activeTab === "autofill" ? "at-tab-active" : ""}`}
+          onClick={() => setActiveTab("autofill")}
+        >
+          AI Auto-Fill
+        </button>
+        <button
+          type="button"
+          className={`at-tab-btn ${activeTab === "settings" ? "at-tab-active" : ""}`}
+          onClick={() => setActiveTab("settings")}
+        >
+          Profile & AI
+        </button>
+      </nav>
+
       <main className="at-main">
-        {settingsOpen && (
+        {serverSettingsOpen && (
           <form onSubmit={handleSaveServer} className="at-card at-field-group">
             <div>
-              <label className="at-section-label">ApplyTrack Server URL</label>
+              <label className="at-section-label">ApplyTrack Backend Server URL</label>
               <input
                 type="url"
                 className="at-input"
                 value={serverInput}
                 onChange={(e) => setServerInput(e.target.value)}
-                placeholder="https://your-app.onrender.com"
+                placeholder="http://localhost:8000"
                 required
               />
             </div>
@@ -123,17 +153,23 @@ export function App() {
           </div>
         )}
 
-        {job ? (
-          <div className="at-card">
-            <JobReviewForm initialJob={job} submitting={submitting} onSubmit={handleSubmit} />
-          </div>
-        ) : (
-          !errorMsg && (
+        {activeTab === "capture" && (
+          job ? (
+            <div className="at-card">
+              <JobReviewForm initialJob={job} submitting={submitting} onSubmit={handleSubmit} />
+            </div>
+          ) : (
             <div className="at-card at-empty">
-              Scanning page for job details...
+              No active job posting detected on this tab. Open a job listing page (LinkedIn, Greenhouse, Lever, Indeed, etc.) to capture.
             </div>
           )
         )}
+
+        {activeTab === "autofill" && (
+          <AutofillTab onGoToSettings={() => setActiveTab("settings")} />
+        )}
+
+        {activeTab === "settings" && <ProfileSettingsTab />}
       </main>
     </div>
   );
