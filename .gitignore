@@ -28,3 +28,7 @@ Thumbs.db
 
 # Superpowers scratch
 .superpowers/
+
+# Generated Extension Downloads
+apps/web/public/downloads/*.zip
+apps/api/static/downloads/*.zip
