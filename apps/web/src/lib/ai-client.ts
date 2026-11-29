@@ -1,0 +1,187 @@
+export interface WebLLMConfig {
+  endpoint: string;
+  apiKey: string;
+  selectedModel: string;
+}
+
+export interface InterviewPrepResult {
+  roleQuestions: Array<{ question: string; context: string }>;
+  behavioralQuestions: Array<{ question: string; tip: string }>;
+  talkingPoints: string[];
+  reverseQuestions: string[];
+}
+
+const STORAGE_KEY = "applytrack_web_llm";
+
+export const DEFAULT_WEB_LLM_CONFIG: WebLLMConfig = {
+  endpoint: "https://api.openai.com/v1",
+  apiKey: "",
+  selectedModel: "gpt-4o-mini",
+};
+
+export function getWebLLMConfig(): WebLLMConfig {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { ...DEFAULT_WEB_LLM_CONFIG };
+    const parsed = JSON.parse(raw);
+    return {
+      endpoint: parsed.endpoint || DEFAULT_WEB_LLM_CONFIG.endpoint,
+      apiKey: parsed.apiKey || "",
+      selectedModel: parsed.selectedModel || DEFAULT_WEB_LLM_CONFIG.selectedModel,
+    };
+  } catch {
+    return { ...DEFAULT_WEB_LLM_CONFIG };
+  }
+}
+
+export function saveWebLLMConfig(config: Partial<WebLLMConfig>): WebLLMConfig {
+  const current = getWebLLMConfig();
+  const updated = { ...current, ...config };
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  } catch {
+    // Ignore storage quota errors
+  }
+  return updated;
+}
+
+export function generateFallbackInterviewPrep(
+  roleTitle: string,
+  companyName: string
+): InterviewPrepResult {
+  return {
+    roleQuestions: [
+      {
+        question: `How would you architect a scalable service to support ${companyName}'s core product requirements?`,
+        context: "Focus on database choices, API boundaries, and failure isolation.",
+      },
+      {
+        question: `What are the most common latency or scaling bottlenecks in ${roleTitle} work, and how do you monitor them?`,
+        context: "Cite metrics like p95/p99 latency, database connection pooling, and caching.",
+      },
+      {
+        question: `Describe a recent technical decision you made where you had to balance engineering perfection with shipping speed.`,
+        context: "Demonstrate pragmatism, trade-off analysis, and iterative delivery.",
+      },
+      {
+        question: `How do you approach testing, CI/CD, and zero-downtime deployments?`,
+        context: "Highlight automated test pyramids, blue/green or canary rollouts, and rollback strategies.",
+      },
+      {
+        question: `Tell me about a complex bug in production that was difficult to diagnose. How did you resolve it?`,
+        context: "Explain systematic debugging, root cause analysis, and post-incident prevention.",
+      },
+    ],
+    behavioralQuestions: [
+      {
+        question: `Why ${companyName}, and what excites you about this stage of the company?`,
+        tip: "Reference recent company milestones, technical challenges, or mission alignment.",
+      },
+      {
+        question: `Tell me about a time you disagreed with an architectural decision or timeline. How did you handle it?`,
+        tip: "Show collaborative disagreement, data-backed reasoning, and commitment once decided.",
+      },
+      {
+        question: `Describe a scenario where requirements changed midway through a sprint. How did you adapt?`,
+        tip: "Emphasize communication with stakeholders and prioritization.",
+      },
+    ],
+    talkingPoints: [
+      `Deep experience aligning technical implementations with business outcomes.`,
+      `Track record of diagnosing root causes rather than patching symptoms.`,
+      `Comfort working autonomously with modern asynchronous and modular systems.`,
+    ],
+    reverseQuestions: [
+      `What does success look like for this ${roleTitle} role in the first 90 days?`,
+      `How does the engineering team balance roadmap feature velocity with paying down technical debt?`,
+      `What is the most challenging technical hurdle ${companyName} is aiming to solve this upcoming quarter?`,
+    ],
+  };
+}
+
+export async function fetchInterviewPrep(options: {
+  config: WebLLMConfig;
+  roleTitle: string;
+  companyName: string;
+  jobDescription?: string | null;
+  candidateNotes?: string | null;
+}): Promise<InterviewPrepResult> {
+  const fallback = generateFallbackInterviewPrep(options.roleTitle, options.companyName);
+
+  if (!options.config.endpoint || !options.config.selectedModel) {
+    return fallback;
+  }
+
+  const endpoint = options.config.endpoint.trim().replace(/\/+$/, "");
+  const url = endpoint.endsWith("/chat/completions") ? endpoint : `${endpoint}/chat/completions`;
+
+  const systemPrompt = `You are a Principal Engineering Interviewer and Hiring Committee Member. Generate a high-yield interview preparation dossier for a candidate.
+Return a valid JSON object strictly matching this schema:
+{
+  "roleQuestions": [
+    { "question": "<Specific technical or architectural question tailored to the job requirements>", "context": "<Key angle to address and what interviewers look for>" }
+  ],
+  "behavioralQuestions": [
+    { "question": "<Culture/behavioral question matching the company and role>", "tip": "<Specific strategy or STAR angle to highlight>" }
+  ],
+  "talkingPoints": [
+    "<High-impact architectural or leadership experience point>"
+  ],
+  "reverseQuestions": [
+    "<Insightful question the candidate should ask the interviewer at the end of the call>"
+  ]
+}
+Include exactly 5 roleQuestions, 3 behavioralQuestions, 3 talkingPoints, and 3 reverseQuestions.
+No markdown code fences or conversational text outside the JSON.`;
+
+  const userPrompt = `Target Role: ${options.roleTitle}
+Company: ${options.companyName}
+Job Description:
+${options.jobDescription ? options.jobDescription.slice(0, 3000) : "Not available"}
+
+Candidate Background Notes:
+${options.candidateNotes || "Experienced engineer focusing on robust systems"}
+
+Generate tailored, challenging, and insightful interview prep:`;
+
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  };
+  if (options.config.apiKey.trim()) {
+    headers.Authorization = `Bearer ${options.config.apiKey.trim()}`;
+  }
+
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        model: options.config.selectedModel,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+        temperature: 0.4,
+      }),
+    });
+
+    if (!res.ok) return fallback;
+
+    const data = (await res.json()) as any;
+    const content = data?.choices?.[0]?.message?.content;
+    if (!content) return fallback;
+
+    const cleaned = content.replace(/^```(?:json)?\n?/, "").replace(/\n?```$/, "").trim();
+    const parsed = JSON.parse(cleaned);
+
+    return {
+      roleQuestions: Array.isArray(parsed.roleQuestions) && parsed.roleQuestions.length > 0 ? parsed.roleQuestions : fallback.roleQuestions,
+      behavioralQuestions: Array.isArray(parsed.behavioralQuestions) && parsed.behavioralQuestions.length > 0 ? parsed.behavioralQuestions : fallback.behavioralQuestions,
+      talkingPoints: Array.isArray(parsed.talkingPoints) && parsed.talkingPoints.length > 0 ? parsed.talkingPoints : fallback.talkingPoints,
+      reverseQuestions: Array.isArray(parsed.reverseQuestions) && parsed.reverseQuestions.length > 0 ? parsed.reverseQuestions : fallback.reverseQuestions,
+    };
+  } catch {
+    return fallback;
+  }
+}

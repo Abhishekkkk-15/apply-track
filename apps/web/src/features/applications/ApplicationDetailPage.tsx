@@ -26,6 +26,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { formatDate } from "@/lib/utils";
+import { InterviewPrepCard } from "./InterviewPrepCard";
 import {
   useApplicationDetail,
   useApplicationEvents,
@@ -102,6 +103,13 @@ export function ApplicationDetailPage() {
     setNotesDraft(null);
     setRecruiterNameDraft(null);
     setRecruiterEmailDraft(null);
+  }
+
+  function handleAppendNotes(prepText: string) {
+    const existing = notesDraft ?? app?.notes ?? "";
+    const updated = existing ? `${existing}\n\n${prepText}` : prepText;
+    setNotesDraft(updated);
+    updateApp.mutate({ notes: updated });
   }
 
   async function handleAddReminder(e: FormEvent) {
@@ -326,6 +334,14 @@ export function ApplicationDetailPage() {
               )}
             </Card>
           )}
+
+          <InterviewPrepCard
+            roleTitle={app.job.title}
+            companyName={companyName}
+            jobDescription={app.job_description}
+            candidateNotes={notesDraft ?? app.notes}
+            onAppendNotes={handleAppendNotes}
+          />
 
           <Card className="border-border/70 shadow-none">
             <CardHeader className="flex flex-row items-center justify-between border-b border-border/60 pb-3">
