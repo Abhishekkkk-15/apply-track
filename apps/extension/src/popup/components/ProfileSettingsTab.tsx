@@ -43,6 +43,21 @@ export function ProfileSettingsTab() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const isPopupMode =
+    typeof window !== "undefined" &&
+    window.innerWidth <= 450 &&
+    !new URLSearchParams(window.location.search).get("full");
+
+  function handleDropzoneClick() {
+    if (parsingPdf) return;
+    if (isPopupMode && typeof chrome !== "undefined" && chrome.tabs?.create && chrome.runtime?.getURL) {
+      chrome.tabs.create({
+        url: chrome.runtime.getURL("popup.html?tab=settings&full=1"),
+      });
+      return;
+    }
+    fileInputRef.current?.click();
+  }
 
   useEffect(() => {
     loadLLMConfig().then(setLlm);
@@ -223,7 +238,7 @@ export function ProfileSettingsTab() {
 
         <div
           className={`at-dropzone ${dragOver ? "at-dropzone-active" : ""} ${parsingPdf ? "at-dropzone-disabled" : ""}`}
-          onClick={() => !parsingPdf && fileInputRef.current?.click()}
+          onClick={handleDropzoneClick}
           onDragOver={(e) => {
             e.preventDefault();
             if (!parsingPdf) setDragOver(true);
@@ -251,10 +266,16 @@ export function ProfileSettingsTab() {
             )}
           </div>
           <span className="at-dropzone-text">
-            {parsingPdf ? "Parsing Resume PDF..." : "Drop Resume PDF here or click to browse"}
+            {parsingPdf
+              ? "Parsing Resume PDF..."
+              : isPopupMode
+                ? "Click to open Full Tab & Upload PDF"
+                : "Drop Resume PDF here or click to browse"}
           </span>
           <span className="at-hint">
-            Auto-extracts Contact Details, Experience, Education & Links instantly
+            {isPopupMode
+              ? "Opens in a browser tab so Chrome doesn't close the file picker (or drag & drop PDF here)"
+              : "Auto-extracts Contact Details, Experience, Education & Links instantly"}
           </span>
         </div>
 

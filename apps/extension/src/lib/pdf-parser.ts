@@ -4,7 +4,11 @@ import pdfjsWorker from "pdfjs-dist/build/pdf.worker.mjs?url";
 // Set worker source URL for Vite/MV3 extension bundle
 try {
   if (pdfjsLib?.GlobalWorkerOptions) {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = pdfjsWorker;
+    const resolvedSrc =
+      typeof chrome !== "undefined" && chrome.runtime?.getURL
+        ? chrome.runtime.getURL(pdfjsWorker.replace(/^\//, ""))
+        : pdfjsWorker;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = resolvedSrc;
   }
 } catch {
   // Ignore in environments where GlobalWorkerOptions is unavailable
@@ -14,6 +18,7 @@ export async function parsePdfToText(fileBuffer: ArrayBuffer): Promise<string> {
   const loadingTask = pdfjsLib.getDocument({
     data: new Uint8Array(fileBuffer),
     useSystemFonts: true,
+    isEvalSupported: false,
   });
 
   const pdfDoc = await loadingTask.promise;

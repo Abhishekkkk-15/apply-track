@@ -9,8 +9,15 @@ import { OutreachTab } from "./components/OutreachTab";
 
 type TabId = "capture" | "autofill" | "ats" | "outreach" | "settings";
 
+const VALID_TABS: TabId[] = ["capture", "autofill", "ats", "outreach", "settings"];
+
+function getInitialTab(): TabId {
+  const param = new URLSearchParams(window.location.search).get("tab");
+  return param && VALID_TABS.includes(param as TabId) ? (param as TabId) : "capture";
+}
+
 export function App() {
-  const [activeTab, setActiveTab] = useState<TabId>("capture");
+  const [activeTab, setActiveTab] = useState<TabId>(getInitialTab);
   const [job, setJob] = useState<ExtractedJob | null>(null);
   const [scanning, setScanning] = useState(true);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
