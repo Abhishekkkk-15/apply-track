@@ -49,6 +49,11 @@ export async function captureJobToApi(payload: CaptureRequestPayload): Promise<C
   });
 
   if (!response.ok) {
+    if (response.status === 401) {
+      throw new Error(
+        "Not authenticated. Open Dashboard → Integrations → Generate Extension Token and paste it in API settings.",
+      );
+    }
     let message = `Capture failed (${response.status})`;
     try {
       const body = await response.json();

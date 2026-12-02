@@ -2,9 +2,12 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
+  Check,
   Chrome,
+  Copy,
   Download,
   FileSpreadsheet,
+  KeyRound,
   Mail,
   RefreshCw,
   Settings2,
@@ -13,6 +16,7 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { formatDate } from "@/lib/utils";
@@ -23,6 +27,7 @@ import {
   useDisconnectGmail,
   useDisconnectSheets,
   useIntegrations,
+  useIssueExtensionToken,
   useSyncGmail,
   useSyncSheets,
 } from "./api";
@@ -37,7 +42,10 @@ export function IntegrationsPage() {
   const connectGmail = useConnectGmail();
   const syncGmail = useSyncGmail();
   const disconnectGmail = useDisconnectGmail();
+  const issueExtensionToken = useIssueExtensionToken();
   const [sheetsModalOpen, setSheetsModalOpen] = useState(false);
+  const [extensionToken, setExtensionToken] = useState<string | null>(null);
+  const [tokenCopied, setTokenCopied] = useState(false);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
 
   const sheets = integrations?.find((i) => i.provider === "google_sheets");
@@ -355,10 +363,45 @@ export function IntegrationsPage() {
                   </li>
                   <li>
                     <span className="mr-2 font-mono font-semibold text-foreground">03</span>
-                    In the extension popup, click <strong>Server</strong> to set your ApplyTrack URL if using a hosted deployment.
+                    In the extension popup, click <strong>API</strong> to set your ApplyTrack URL and paste your Extension Token.
                   </li>
                 </ol>
               </div>
+
+              {extensionToken && (
+                <div className="rounded border border-border/70 bg-surface-subtle p-3 text-xs">
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <span className="font-semibold text-foreground">
+                      Extension Token (valid 30 days)
+                    </span>
+                    <span className="text-[11px] text-muted-foreground">
+                      Paste in Extension → API settings
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Input
+                      readOnly
+                      type="password"
+                      value={extensionToken}
+                      className="h-8 font-mono text-xs"
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-8 shrink-0 gap-1.5 text-xs"
+                      onClick={() => {
+                        navigator.clipboard.writeText(extensionToken);
+                        setTokenCopied(true);
+                        setTimeout(() => setTokenCopied(false), 2000);
+                      }}
+                    >
+                      {tokenCopied ? <Check className="size-3.5 text-stitch-emerald" /> : <Copy className="size-3.5" />}
+                      {tokenCopied ? "Copied" : "Copy"}
+                    </Button>
+                  </div>
+                </div>
+              )}
 
               <div className="flex flex-wrap items-center gap-2 border-t border-border/60 pt-4">
                 <a href="/downloads/applytrack-extension.zip" download="applytrack-extension.zip">
@@ -367,6 +410,25 @@ export function IntegrationsPage() {
                     Download Extension (.zip)
                   </Button>
                 </a>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-8 gap-1.5 text-xs"
+                  disabled={issueExtensionToken.isPending}
+                  onClick={() =>
+                    issueExtensionToken.mutate(undefined, {
+                      onSuccess: (data) => setExtensionToken(data.access_token),
+                    })
+                  }
+                >
+                  {issueExtensionToken.isPending ? (
+                    <Spinner className="size-3.5" />
+                  ) : (
+                    <KeyRound className="size-3.5" />
+                  )}
+                  Generate Extension Token
+                </Button>
               </div>
             </CardContent>
           </Card>

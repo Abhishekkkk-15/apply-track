@@ -17,6 +17,12 @@ class TokenRefreshResponse(BaseModel):
     token_type: str = "bearer"
 
 
+class ExtensionTokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    expires_in_days: int
+
+
 class GoogleUserInfo(BaseModel):
     sub: str
     email: str

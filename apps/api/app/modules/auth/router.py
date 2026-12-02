@@ -9,7 +9,12 @@ from app.core.dependencies import (
     REFRESH_COOKIE_NAME,
     get_current_user,
 )
-from app.modules.auth.schemas import TokenRefreshResponse, UserMeResponse
+from app.core.security import EXTENSION_TOKEN_EXPIRE_DAYS, create_extension_token
+from app.modules.auth.schemas import (
+    ExtensionTokenResponse,
+    TokenRefreshResponse,
+    UserMeResponse,
+)
 from app.modules.auth.service import (
     GoogleOAuthClient,
     HttpxGoogleOAuthClient,
@@ -93,3 +98,15 @@ async def logout(response: Response) -> None:
 @router.get("/me", response_model=UserMeResponse)
 async def get_me(current_user: User = Depends(get_current_user)) -> User:
     return current_user
+
+
+@router.post("/extension-token", response_model=ExtensionTokenResponse)
+async def issue_extension_token(
+    current_user: User = Depends(get_current_user),
+) -> ExtensionTokenResponse:
+    """Issue a 30-day Bearer token scoped to the authenticated user for the Chrome extension."""
+    token = create_extension_token(current_user.id)
+    return ExtensionTokenResponse(
+        access_token=token,
+        expires_in_days=EXTENSION_TOKEN_EXPIRE_DAYS,
+    )

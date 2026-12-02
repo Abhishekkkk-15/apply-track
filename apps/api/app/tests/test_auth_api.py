@@ -122,3 +122,46 @@ async def test_two_users_isolated_by_bearer_token(client: AsyncClient) -> None:
     assert me_a.json()["email"] == "alice@example.com"
     assert me_b.json()["email"] == "bob@example.com"
     assert me_a.json()["id"] != me_b.json()["id"]
+
+
+async def test_extension_token_issue_and_bearer_auth(client: AsyncClient) -> None:
+    unauth = await client.post("/api/v1/auth/extension-token")
+    assert unauth.status_code == status.HTTP_401_UNAUTHORIZED
+
+    state = create_oauth_state_token("nonce-ext")
+    await client.get(
+        "/api/v1/auth/google/callback",
+        params={"code": "extuser", "state": state},
+        follow_redirects=False,
+    )
+    tok_resp = await client.post("/api/v1/auth/extension-token")
+    assert tok_resp.status_code == status.HTTP_200_OK
+    ext_token = tok_resp.json()["access_token"]
+    assert tok_resp.json()["expires_in_days"] == 30
+
+    client.cookies.clear()
+    me_bearer = await client.get(
+        "/api/v1/auth/me", headers={"Authorization": f"Bearer {ext_token}"}
+    )
+    assert me_bearer.status_code == status.HTTP_200_OK
+    assert me_bearer.json()["email"] == "extuser@example.com"
+
+    # Extension token must not be accepted via cookie
+    me_cookie = await client.get(
+        "/api/v1/auth/me", cookies={"applytrack_access": ext_token}
+    )
+    assert me_cookie.status_code == status.HTTP_401_UNAUTHORIZED
+
+
+async def test_chrome_extension_cors_preflight(client: AsyncClient) -> None:
+    origin = "chrome-extension://abcdefghijklmnop"
+    resp = await client.options(
+        "/api/v1/jobs/capture",
+        headers={
+            "Origin": origin,
+            "Access-Control-Request-Method": "POST",
+            "Access-Control-Request-Headers": "authorization,content-type",
+        },
+    )
+    assert resp.status_code == status.HTTP_200_OK
+    assert resp.headers.get("access-control-allow-origin") == origin

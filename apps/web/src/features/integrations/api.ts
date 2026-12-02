@@ -99,3 +99,13 @@ export function useDisconnectGmail() {
     },
   });
 }
+
+export function useIssueExtensionToken() {
+  return useMutation({
+    mutationFn: () =>
+      apiRequest<{ access_token: string; token_type: string; expires_in_days: number }>(
+        "/auth/extension-token",
+        { method: "POST" },
+      ),
+  });
+}

@@ -16,11 +16,11 @@ REFRESH_COOKIE_NAME = "applytrack_refresh"
 def _extract_access_token(
     authorization: str | None = Header(default=None),
     access_cookie: str | None = Cookie(default=None, alias=ACCESS_COOKIE_NAME),
-) -> str:
+) -> tuple[str, bool]:
     if authorization and authorization.lower().startswith("bearer "):
-        return authorization[7:].strip()
+        return authorization[7:].strip(), True
     if access_cookie:
-        return access_cookie
+        return access_cookie, False
     raise AppError(
         code="UNAUTHENTICATED",
         message="Authentication required",
@@ -29,11 +29,13 @@ def _extract_access_token(
 
 
 async def get_current_user(
-    token: str = Depends(_extract_access_token),
+    extracted: tuple[str, bool] = Depends(_extract_access_token),
     db: AsyncSession = Depends(get_db),
 ) -> User:
     """Resolve and validate the authenticated user from JWT."""
-    payload = decode_token(token, expected_type="access")
+    token, is_bearer = extracted
+    expected = ("access", "extension") if is_bearer else "access"
+    payload = decode_token(token, expected_type=expected)
     try:
         user_id = UUID(payload.sub)
     except ValueError as exc:

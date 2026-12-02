@@ -18,11 +18,15 @@ export function App() {
   const [dashboardUrl, setDashboardUrl] = useState("http://localhost:5173");
   const [serverSettingsOpen, setServerSettingsOpen] = useState(false);
   const [serverInput, setServerInput] = useState("");
+  const [tokenInput, setTokenInput] = useState("");
+  const [hasToken, setHasToken] = useState(false);
 
   useEffect(() => {
     getExtensionConfig().then((cfg) => {
       setDashboardUrl(cfg.dashboardUrl);
       setServerInput(cfg.apiBaseUrl.replace(/\/api\/v1\/?$/, ""));
+      setTokenInput(cfg.accessToken ?? "");
+      setHasToken(Boolean(cfg.accessToken));
     });
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const tabId = tabs[0]?.id;
@@ -40,13 +44,16 @@ export function App() {
     e.preventDefault();
     const cleaned = serverInput.trim().replace(/\/+$/, "");
     if (!cleaned) return;
+    const cleanedToken = tokenInput.trim() || null;
     const updated = await saveExtensionConfig({
       apiBaseUrl: `${cleaned}/api/v1`,
       dashboardUrl: cleaned,
+      accessToken: cleanedToken,
     });
     setDashboardUrl(updated.dashboardUrl);
+    setHasToken(Boolean(updated.accessToken));
     setServerSettingsOpen(false);
-    setStatusMsg("Server URL saved.");
+    setStatusMsg(updated.accessToken ? "Server URL & extension token saved." : "Server URL saved.");
   }
 
   function handleSubmit(updated: ExtractedJob, action: "save" | "applied") {
@@ -84,8 +91,9 @@ export function App() {
             type="button"
             className="at-pill-btn"
             onClick={() => setServerSettingsOpen((prev) => !prev)}
-            title="Backend server URL"
+            title="Backend server URL & Extension Token"
           >
+            {hasToken && <span className="at-dot" />}
             {serverSettingsOpen ? "Close" : "API"}
           </button>
           <a
@@ -152,8 +160,18 @@ export function App() {
                 required
               />
             </div>
+            <div>
+              <label className="at-section-label">Extension Token (from Integrations)</label>
+              <input
+                type="password"
+                className="at-input"
+                value={tokenInput}
+                onChange={(e) => setTokenInput(e.target.value)}
+                placeholder="Paste token from Dashboard → Integrations"
+              />
+            </div>
             <button type="submit" className="at-btn at-btn-primary">
-              Save Server URL
+              Save API Settings
             </button>
           </form>
         )}
