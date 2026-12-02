@@ -126,6 +126,7 @@ export function AutofillTab({ onGoToSettings }: AutofillTabProps) {
           disabled={running || !hasBasicProfile}
           onClick={handleTriggerAutofill}
         >
+          {running && <span className="at-spinner" aria-hidden="true" />}
           {running ? "Scanning & Auto-filling Form..." : "⚡ Auto-fill Form"}
         </button>
       </div>

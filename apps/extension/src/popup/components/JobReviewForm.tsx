@@ -68,6 +68,7 @@ export function JobReviewForm({ initialJob, submitting, onSubmit }: JobReviewFor
           disabled={submitting || !job.title}
           onClick={() => onSubmit(job, "save")}
         >
+          {submitting && <span className="at-spinner" aria-hidden="true" />}
           {submitting ? "Saving..." : "Save Job"}
         </button>
         <button
@@ -76,6 +77,7 @@ export function JobReviewForm({ initialJob, submitting, onSubmit }: JobReviewFor
           disabled={submitting || !job.title}
           onClick={() => onSubmit(job, "applied")}
         >
+          {submitting && <span className="at-spinner" aria-hidden="true" />}
           {submitting ? "Saving..." : "Mark Applied"}
         </button>
       </div>

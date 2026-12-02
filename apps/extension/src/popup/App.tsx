@@ -12,6 +12,7 @@ type TabId = "capture" | "autofill" | "ats" | "outreach" | "settings";
 export function App() {
   const [activeTab, setActiveTab] = useState<TabId>("capture");
   const [job, setJob] = useState<ExtractedJob | null>(null);
+  const [scanning, setScanning] = useState(true);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -30,8 +31,12 @@ export function App() {
     });
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const tabId = tabs[0]?.id;
-      if (!tabId) return;
+      if (!tabId) {
+        setScanning(false);
+        return;
+      }
       chrome.tabs.sendMessage(tabId, { type: "EXTRACT_JOB" }, (resp) => {
+        setScanning(false);
         if (chrome.runtime.lastError || !resp?.ok) {
           return;
         }
@@ -188,7 +193,14 @@ export function App() {
         )}
 
         {activeTab === "capture" && (
-          job ? (
+          scanning ? (
+            <div className="at-card at-empty">
+              <span className="at-loading-inline">
+                <span className="at-spinner" aria-hidden="true" />
+                Scanning page for job details...
+              </span>
+            </div>
+          ) : job ? (
             <div className="at-card">
               <JobReviewForm initialJob={job} submitting={submitting} onSubmit={handleSubmit} />
             </div>

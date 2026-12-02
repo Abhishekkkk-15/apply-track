@@ -86,6 +86,7 @@ export function AtsMatchTab({ currentJob, onGoToSettings }: AtsMatchTabProps) {
           disabled={analyzing || !hasResume || !hasJobDesc}
           onClick={handleRunAnalysis}
         >
+          {analyzing && <span className="at-spinner" aria-hidden="true" />}
           {analyzing ? "Analyzing Keywords & Alignment..." : "🔍 Run ATS Match Analysis"}
         </button>
       </div>

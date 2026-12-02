@@ -84,6 +84,7 @@ export function OutreachTab({ currentJob }: OutreachTabProps) {
           disabled={generating}
           onClick={handleGenerate}
         >
+          {generating && <span className="at-spinner" aria-hidden="true" />}
           {generating ? "Crafting Outreach Notes..." : "⚡ Generate Outreach Drafts"}
         </button>
       </div>
