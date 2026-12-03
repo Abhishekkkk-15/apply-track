@@ -21,7 +21,7 @@ export function extractJobFromDocument(doc: Document, pageUrl: string): Extracte
   const generic = extractFromGenericDom(doc);
   const adapter = extractFromPlatformAdapter(doc, sourcePlatform);
 
-  const layers: PartialExtractedJob[] = [jsonLd, meta, generic, adapter];
+  const layers: PartialExtractedJob[] = [jsonLd, adapter, meta, generic];
 
   const title = pickFirst(...layers.map((l) => l.title));
   const companyName = pickFirst(...layers.map((l) => l.companyName));

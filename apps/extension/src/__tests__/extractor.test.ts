@@ -54,6 +54,7 @@ describe("extractJobFromDocument", () => {
 
   it("keeps missing fields null rather than fabricating them", () => {
     document.head.innerHTML = "";
+    document.title = "";
     document.body.innerHTML = `<h1>Founding Engineer</h1>`;
 
     const result = extractJobFromDocument(document, "https://startup.example.com/jobs");
@@ -61,5 +62,29 @@ describe("extractJobFromDocument", () => {
     expect(result.companyName).toBeNull();
     expect(result.location).toBeNull();
     expect(result.salaryMin).toBeNull();
+  });
+
+  it("extracts job data from modern my.greenhouse.io portal without JSON-LD", () => {
+    document.head.innerHTML = `
+      <title>Senior Platform Engineer at Acme Robotics | My Greenhouse</title>
+      <meta property="og:site_name" content="My Greenhouse" />
+    `;
+    document.body.innerHTML = `
+      <main>
+        <div class="job__title"><h1>Senior Platform Engineer</h1></div>
+        <div class="job__location">San Francisco, CA (Hybrid)</div>
+        <div class="job__description">Build distributed robotics telemetry pipelines.</div>
+      </main>
+    `;
+
+    const result = extractJobFromDocument(
+      document,
+      "https://my.greenhouse.io/view_job?job_id=987654",
+    );
+    expect(result.sourcePlatform).toBe("greenhouse");
+    expect(result.title).toBe("Senior Platform Engineer");
+    expect(result.companyName).toBe("Acme Robotics");
+    expect(result.location).toBe("San Francisco, CA (Hybrid)");
+    expect(result.description).toContain("robotics telemetry pipelines");
   });
 });
