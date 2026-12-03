@@ -7,6 +7,7 @@ import {
   Copy,
   Download,
   FileSpreadsheet,
+  FileText,
   KeyRound,
   Mail,
   RefreshCw,
@@ -22,8 +23,10 @@ import { Spinner } from "@/components/ui/spinner";
 import { formatDate } from "@/lib/utils";
 import { useReviewEmails } from "../email-review/api";
 import {
+  useConnectDocs,
   useConnectGmail,
   useConnectSheets,
+  useDisconnectDocs,
   useDisconnectGmail,
   useDisconnectSheets,
   useIntegrations,
@@ -31,6 +34,7 @@ import {
   useSyncGmail,
   useSyncSheets,
 } from "./api";
+import { DocsConfigModal } from "./DocsConfigModal";
 import { SheetsConfigModal } from "./SheetsConfigModal";
 
 export function IntegrationsPage() {
@@ -42,15 +46,19 @@ export function IntegrationsPage() {
   const connectGmail = useConnectGmail();
   const syncGmail = useSyncGmail();
   const disconnectGmail = useDisconnectGmail();
+  const connectDocs = useConnectDocs();
+  const disconnectDocs = useDisconnectDocs();
   const issueExtensionToken = useIssueExtensionToken();
   const [sheetsModalOpen, setSheetsModalOpen] = useState(false);
+  const [docsModalOpen, setDocsModalOpen] = useState(false);
   const [extensionToken, setExtensionToken] = useState<string | null>(null);
   const [tokenCopied, setTokenCopied] = useState(false);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
 
   const sheets = integrations?.find((i) => i.provider === "google_sheets");
   const gmail = integrations?.find((i) => i.provider === "gmail");
-  const connectedCount = [sheets, gmail].filter((i) => i?.status === "connected").length;
+  const docs = integrations?.find((i) => i.provider === "google_docs");
+  const connectedCount = [sheets, gmail, docs].filter((i) => i?.status === "connected").length;
   const pendingReviewCount = reviewEmails?.length ?? 0;
 
   return (
@@ -69,7 +77,7 @@ export function IntegrationsPage() {
           </p>
         </div>
         <div className="rounded border border-border/70 bg-card px-3 py-1.5 font-mono text-xs text-foreground">
-          {connectedCount} / 2 cloud connectors connected
+          {connectedCount} / 3 cloud connectors connected
         </div>
       </div>
 
@@ -328,6 +336,113 @@ export function IntegrationsPage() {
             </CardContent>
           </Card>
 
+          <Card className="overflow-hidden border-border/70 shadow-none">
+            <CardContent className="flex flex-col gap-4 p-5 sm:p-6">
+              <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
+                <div className="flex items-start gap-3.5">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded border border-border/70 bg-surface-low text-stitch-blue">
+                    <FileText className="size-5" />
+                  </div>
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h2 className="text-base font-semibold text-foreground">
+                        Google Docs AI Tailor
+                      </h2>
+                      <Badge
+                        className={
+                          docs?.status === "connected"
+                            ? "rounded bg-stitch-emerald-bg text-[11px] text-stitch-emerald"
+                            : "rounded bg-surface-low text-[11px] text-muted-foreground"
+                        }
+                      >
+                        {docs?.status ?? "disconnected"}
+                      </Badge>
+                    </div>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      Clones your base resume Google Doc per job application, applies AI-tailored
+                      edits while preserving formatting, and returns a direct Docs link.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex shrink-0 gap-6 rounded bg-surface-subtle px-4 py-2.5 text-xs">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                      Base Template
+                    </span>
+                    <span className="font-mono font-medium text-foreground">
+                      {String(docs?.settings?.template_title ?? "Not configured")}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                      Last Tailored
+                    </span>
+                    <span className="font-mono font-medium text-foreground">
+                      {formatDate(docs?.last_synced_at)}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {docs?.last_error && (
+                <div className="rounded border border-destructive/30 bg-stitch-red-bg/40 px-3 py-2 text-xs text-stitch-red">
+                  {docs.last_error}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/60 pt-4">
+                {docs?.status === "connected" ? (
+                  <>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="h-8 gap-1.5 text-xs"
+                        onClick={() => setDocsModalOpen(true)}
+                      >
+                        <Settings2 className="size-3.5" />
+                        Configure Base Doc
+                      </Button>
+                      {Boolean(docs?.settings?.template_document_id) && (
+                        <a
+                          href={`https://docs.google.com/document/d/${String(
+                            docs?.settings?.template_document_id,
+                          )}/edit`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          <Button size="sm" variant="ghost" className="h-8 gap-1 text-xs">
+                            Open Base Doc
+                            <ArrowRight className="size-3.5" />
+                          </Button>
+                        </a>
+                      )}
+                    </div>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      className="h-8 text-xs text-destructive hover:bg-stitch-red-bg/40 hover:text-destructive"
+                      onClick={() => disconnectDocs.mutate()}
+                      disabled={disconnectDocs.isPending}
+                    >
+                      Disconnect Google Docs
+                    </Button>
+                  </>
+                ) : (
+                  <Button
+                    size="sm"
+                    className="h-8 text-xs"
+                    onClick={() => connectDocs.mutate()}
+                    disabled={connectDocs.isPending}
+                  >
+                    Connect Google Docs
+                  </Button>
+                )}
+              </div>
+            </CardContent>
+          </Card>
+
           <Card className="overflow-hidden border-t-2 border-border/70 border-t-stitch-emerald-dot shadow-none">
             <CardContent className="flex flex-col gap-4 p-5 sm:p-6">
               <div className="flex items-start gap-3.5">
@@ -437,6 +552,7 @@ export function IntegrationsPage() {
       )}
 
       <SheetsConfigModal open={sheetsModalOpen} onClose={() => setSheetsModalOpen(false)} />
+      <DocsConfigModal open={docsModalOpen} onClose={() => setDocsModalOpen(false)} />
     </PageContainer>
   );
 }

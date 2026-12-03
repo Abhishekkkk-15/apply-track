@@ -23,6 +23,7 @@ class JobSource(StrEnum):
 class IntegrationProvider(StrEnum):
     GMAIL = "gmail"
     GOOGLE_SHEETS = "google_sheets"
+    GOOGLE_DOCS = "google_docs"
 
 
 class IntegrationStatus(StrEnum):

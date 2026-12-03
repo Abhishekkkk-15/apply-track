@@ -18,6 +18,7 @@ from app.modules.auth.router import router as auth_router
 from app.modules.companies.router import router as companies_router
 from app.modules.integrations.gmail.review_router import router as email_review_router
 from app.modules.integrations.gmail.router import router as gmail_router
+from app.modules.integrations.google_docs.router import router as docs_router
 from app.modules.integrations.google_sheets.router import router as sheets_router
 from app.modules.integrations.router import router as integrations_router
 from app.modules.jobs.router import router as jobs_router
@@ -102,6 +103,7 @@ def create_app() -> FastAPI:
     api_router.include_router(analytics_router)
     api_router.include_router(integrations_router)
     api_router.include_router(sheets_router)
+    api_router.include_router(docs_router)
     api_router.include_router(gmail_router)
     api_router.include_router(email_review_router)
     app.include_router(api_router)

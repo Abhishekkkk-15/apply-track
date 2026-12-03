@@ -27,6 +27,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { formatDate } from "@/lib/utils";
 import { InterviewPrepCard } from "./InterviewPrepCard";
+import { TailorGoogleDocCard } from "./TailorGoogleDocCard";
 import {
   useApplicationDetail,
   useApplicationEvents,
@@ -341,6 +342,13 @@ export function ApplicationDetailPage() {
             jobDescription={app.job_description}
             candidateNotes={notesDraft ?? app.notes}
             onAppendNotes={handleAppendNotes}
+          />
+
+          <TailorGoogleDocCard
+            applicationId={app.id}
+            roleTitle={app.job.title}
+            companyName={companyName}
+            jobDescription={app.job_description}
           />
 
           <Card className="border-border/70 shadow-none">

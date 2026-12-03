@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     google_redirect_uri: str = "http://localhost:8000/api/v1/auth/google/callback"
     google_sheets_redirect_uri: str = "http://localhost:8000/api/v1/integrations/sheets/callback"
     google_gmail_redirect_uri: str = "http://localhost:8000/api/v1/integrations/gmail/callback"
+    google_docs_redirect_uri: str = "http://localhost:8000/api/v1/integrations/docs/callback"
 
 
 @lru_cache

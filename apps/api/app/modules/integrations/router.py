@@ -28,7 +28,11 @@ async def list_integrations(
     )
     by_provider = {row.provider: row for row in rows}
     summaries: list[IntegrationSummaryResponse] = []
-    for provider in (IntegrationProvider.GMAIL, IntegrationProvider.GOOGLE_SHEETS):
+    for provider in (
+        IntegrationProvider.GMAIL,
+        IntegrationProvider.GOOGLE_SHEETS,
+        IntegrationProvider.GOOGLE_DOCS,
+    ):
         row = by_provider.get(str(provider))
         if row is not None:
             summaries.append(IntegrationSummaryResponse.model_validate(row))

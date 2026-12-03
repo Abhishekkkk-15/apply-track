@@ -185,3 +185,95 @@ Generate tailored, challenging, and insightful interview prep:`;
     return fallback;
   }
 }
+
+export interface DocTailorSuggestion {
+  find: string;
+  replace: string;
+  reason: string;
+}
+
+export async function generateDocTailorEdits(options: {
+  config: WebLLMConfig;
+  docText: string;
+  roleTitle: string;
+  companyName: string;
+  jobDescription?: string | null;
+}): Promise<DocTailorSuggestion[]> {
+  if (!options.config.endpoint.trim() || !options.config.selectedModel.trim()) {
+    throw new Error("Configure your LLM endpoint and model in AI Settings first.");
+  }
+
+  const endpoint = options.config.endpoint.trim().replace(/\/+$/, "");
+  const url = endpoint.endsWith("/chat/completions") ? endpoint : `${endpoint}/chat/completions`;
+
+  const systemPrompt = `You are an expert technical resume editor. Given a candidate's Google Doc text and a target job description, suggest 3 to 6 targeted text replacements to tailor the resume to the role.
+CRITICAL RULES:
+1. Never fabricate fake jobs, degrees, metrics, or skills the candidate does not have. Only reframe, emphasize, and mirror relevant terminology from their existing content.
+2. Each "find" value MUST be an exact verbatim substring from the provided document text so Google Docs replaceAllText can match it cleanly.
+3. Keep each "replace" value roughly similar in character length to "find" so formatting and page count stay clean.
+Return strictly valid JSON:
+{
+  "edits": [
+    { "find": "<exact verbatim substring>", "replace": "<tailored replacement>", "reason": "<short reason>" }
+  ]
+}`;
+
+  const userPrompt = `Target Role: ${options.roleTitle} at ${options.companyName}
+Job Description:
+${(options.jobDescription || "Not provided").slice(0, 2500)}
+
+Candidate Google Doc Text:
+${options.docText.slice(0, 4500)}`;
+
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    Accept: "application/json",
+  };
+  if (options.config.apiKey.trim()) {
+    headers.Authorization = `Bearer ${options.config.apiKey.trim()}`;
+  }
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      model: options.config.selectedModel,
+      messages: [
+        { role: "system", content: systemPrompt },
+        { role: "user", content: userPrompt },
+      ],
+      temperature: 0.3,
+    }),
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    throw new Error(`LLM request failed (${res.status}): ${errText.slice(0, 150)}`);
+  }
+
+  const data = (await res.json()) as any;
+  const content = data?.choices?.[0]?.message?.content;
+  if (!content) {
+    throw new Error("LLM returned an empty response.");
+  }
+
+  const cleaned = content.replace(/^```(?:json)?\n?/, "").replace(/\n?```$/, "").trim();
+  const parsed = JSON.parse(cleaned);
+  if (!Array.isArray(parsed.edits)) {
+    throw new Error("LLM response did not contain an edits array.");
+  }
+
+  return parsed.edits
+    .filter(
+      (e: any) =>
+        typeof e?.find === "string" &&
+        typeof e?.replace === "string" &&
+        e.find.trim().length > 0 &&
+        options.docText.includes(e.find),
+    )
+    .map((e: any) => ({
+      find: e.find,
+      replace: e.replace,
+      reason: typeof e.reason === "string" ? e.reason : "Tailored to role keywords",
+    }));
+}
