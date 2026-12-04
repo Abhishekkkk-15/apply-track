@@ -11,11 +11,18 @@ export interface IntegrationSummary {
   last_error: string | null;
 }
 
+export interface DocsStyledRun {
+  text: string;
+  bold: boolean;
+  italic: boolean;
+}
+
 export interface DocsTemplateResponse {
   document_id: string;
   title: string;
   paragraphs: string[];
   full_text: string;
+  runs?: DocsStyledRun[];
 }
 
 export interface DocsReplacement {

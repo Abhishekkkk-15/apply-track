@@ -3,6 +3,7 @@ export interface WebLLMConfig {
   apiKey: string;
   selectedModel: string;
   availableModels: string[];
+  customSystemPrompt: string;
 }
 
 export interface InterviewPrepResult {
@@ -20,6 +21,7 @@ export const DEFAULT_WEB_LLM_CONFIG: WebLLMConfig = {
   apiKey: "",
   selectedModel: "gpt-4o-mini",
   availableModels: [],
+  customSystemPrompt: "",
 };
 
 export function normalizeWebBaseUrl(endpoint: string): string {
@@ -37,6 +39,8 @@ export function getWebLLMConfig(): WebLLMConfig {
       apiKey: parsed.apiKey || "",
       selectedModel: parsed.selectedModel || DEFAULT_WEB_LLM_CONFIG.selectedModel,
       availableModels: Array.isArray(parsed.availableModels) ? parsed.availableModels : [],
+      customSystemPrompt:
+        typeof parsed.customSystemPrompt === "string" ? parsed.customSystemPrompt : "",
     };
   } catch {
     return { ...DEFAULT_WEB_LLM_CONFIG };
@@ -248,25 +252,51 @@ export interface DocTailorSuggestion {
   reason: string;
 }
 
+export interface DocStyledRunHint {
+  text: string;
+  bold: boolean;
+  italic: boolean;
+}
+
+function sanitizeTailorReplacement(find: string, replace: string): string {
+  let out = replace.replace(/\r\n/g, "\n").trim();
+  // Strip accidental Markdown bold/italic/code wrappers (Google Docs uses native styles)
+  out = out.replace(/\*\*(.+?)\*\*/g, "$1").replace(/__(.+?)__/g, "$1").replace(/`(.+?)`/g, "$1");
+  // Strip accidental leading bullet markers unless `find` started with one
+  if (!/^\s*[-•*]\s+/.test(find)) {
+    out = out.replace(/^\s*[-•*]\s+/, "");
+  }
+  // Keep single-line replacements single-line so paragraph breaks are preserved
+  if (!find.includes("\n")) {
+    out = out.replace(/\n+/g, " ").trim();
+  }
+  return out;
+}
+
 export async function generateDocTailorEdits(options: {
   config: WebLLMConfig;
   docText: string;
   roleTitle: string;
   companyName: string;
   jobDescription?: string | null;
+  runs?: DocStyledRunHint[];
+  customSystemPrompt?: string;
 }): Promise<DocTailorSuggestion[]> {
   if (!options.config.endpoint.trim() || !options.config.selectedModel.trim()) {
     throw new Error("Configure your LLM endpoint and model in AI Settings first.");
   }
 
-  const endpoint = options.config.endpoint.trim().replace(/\/+$/, "");
+  const endpoint = normalizeWebBaseUrl(options.config.endpoint);
   const url = endpoint.endsWith("/chat/completions") ? endpoint : `${endpoint}/chat/completions`;
 
-  const systemPrompt = `You are an expert technical resume editor. Given a candidate's Google Doc text and a target job description, suggest 3 to 6 targeted text replacements to tailor the resume to the role.
-CRITICAL RULES:
+  const baseSystemPrompt = `You are an expert technical resume editor. Given a candidate's Google Doc text and a target job description, suggest 3 to 6 targeted text replacements to tailor the resume to the role.
+CRITICAL RULES FOR ACCURACY & GOOGLE DOCS FORMATTING:
 1. Never fabricate fake jobs, degrees, metrics, or skills the candidate does not have. Only reframe, emphasize, and mirror relevant terminology from their existing content.
 2. Each "find" value MUST be an exact verbatim substring from the provided document text so Google Docs replaceAllText can match it cleanly.
-3. Keep each "replace" value roughly similar in character length to "find" so formatting and page count stay clean.
+3. Preserve inline formatting: if a line has a bold label prefix (e.g. "Languages: Python, Go"), set "find" to ONLY the unbolded/non-prefix portion (e.g. "Python, Go") or stay inside a single styled text run so bold headings, prefixes, and italics are never overwritten.
+4. Never emit Markdown (**bold**, __italic__, \`code\`, # headings), HTML tags, extra leading bullet symbols (•, -, *), or extra newlines—Google Docs already applies native styling and bullets.
+5. Match the original capitalization, verb tense, punctuation style (trailing period or not), and approximate character length (±15%) of "find" so the page layout and line wrapping stay intact.
+6. Never modify candidate name, contact details, company names, employment dates, job titles, or degrees unless explicitly instructed below.
 Return strictly valid JSON:
 {
   "edits": [
@@ -274,12 +304,32 @@ Return strictly valid JSON:
   ]
 }`;
 
-  const userPrompt = `Target Role: ${options.roleTitle} at ${options.companyName}
-Job Description:
-${(options.jobDescription || "Not provided").slice(0, 2500)}
+  const extraPrompt = (options.customSystemPrompt ?? options.config.customSystemPrompt ?? "").trim();
+  const systemPrompt = extraPrompt
+    ? `${baseSystemPrompt}\n\nUSER ADDITIONAL INSTRUCTIONS (ALWAYS FOLLOW UNLESS THEY BREAK JSON OUTPUT):\n${extraPrompt}`
+    : baseSystemPrompt;
 
-Candidate Google Doc Text:
-${options.docText.slice(0, 4500)}`;
+  const singleStyleHints = (options.runs ?? [])
+    .filter((r) => !r.bold && r.text.length >= 12)
+    .slice(0, 30)
+    .map((r) => `- ${r.text}`)
+    .join("\n");
+
+  const boldHints = (options.runs ?? [])
+    .filter((r) => r.bold && r.text.length >= 3)
+    .slice(0, 20)
+    .map((r) => r.text)
+    .join(" | ");
+
+  const userPrompt = [
+    `Target Role: ${options.roleTitle} at ${options.companyName}`,
+    `Job Description:\n${(options.jobDescription || "Not provided").slice(0, 2500)}`,
+    boldHints ? `Bold Runs to Preserve Untouched (do not include these prefixes in "find"):\n${boldHints}` : "",
+    singleStyleHints ? `Safe Unbolded Text Runs to Target:\n${singleStyleHints.slice(0, 2000)}` : "",
+    `Full Candidate Google Doc Text:\n${options.docText.slice(0, 4500)}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -329,7 +379,7 @@ ${options.docText.slice(0, 4500)}`;
     )
     .map((e: any) => ({
       find: e.find,
-      replace: e.replace,
+      replace: sanitizeTailorReplacement(e.find, e.replace),
       reason: typeof e.reason === "string" ? e.reason : "Tailored to role keywords",
     }));
 }

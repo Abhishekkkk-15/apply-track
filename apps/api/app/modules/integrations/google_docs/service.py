@@ -19,6 +19,7 @@ from app.modules.integrations.google_docs.client import GoogleDocsClient
 from app.modules.integrations.google_docs.schemas import (
     DocsConfigureRequest,
     DocsConfigureResponse,
+    DocsStyledRun,
     DocsTailorRequest,
     DocsTailorResponse,
     DocsTemplateResponse,
@@ -57,20 +58,42 @@ def parse_google_doc_id(raw: str) -> str:
     return candidate
 
 
-def _extract_paragraphs(elements: list[dict[str, Any]]) -> list[str]:
-    """Recursively extract non-empty text paragraphs from Google Docs structural elements."""
+def _extract_paragraphs_and_runs(
+    elements: list[dict[str, Any]],
+) -> tuple[list[str], list[DocsStyledRun]]:
+    """Recursively extract paragraphs and single-style text runs from Google Docs."""
     paragraphs: list[str] = []
+    styled_runs: list[DocsStyledRun] = []
     for item in elements:
         if "paragraph" in item:
             runs = item["paragraph"].get("elements", [])
-            line = "".join(r.get("textRun", {}).get("content", "") for r in runs).strip()
+            parts: list[str] = []
+            for r in runs:
+                text_run = r.get("textRun")
+                if not text_run:
+                    continue
+                content = str(text_run.get("content", ""))
+                parts.append(content)
+                clean_run = content.strip("\r\n").strip()
+                if len(clean_run) >= 3:
+                    style = text_run.get("textStyle", {})
+                    styled_runs.append(
+                        DocsStyledRun(
+                            text=clean_run,
+                            bold=bool(style.get("bold", False)),
+                            italic=bool(style.get("italic", False)),
+                        )
+                    )
+            line = "".join(parts).strip()
             if line:
                 paragraphs.append(line)
         elif "table" in item:
             for row in item["table"].get("tableRows", []):
                 for cell in row.get("tableCells", []):
-                    paragraphs.extend(_extract_paragraphs(cell.get("content", [])))
-    return paragraphs
+                    sub_p, sub_r = _extract_paragraphs_and_runs(cell.get("content", []))
+                    paragraphs.extend(sub_p)
+                    styled_runs.extend(sub_r)
+    return paragraphs, styled_runs
 
 
 def build_docs_connect_url(user_id: UUID) -> str:
@@ -236,12 +259,13 @@ async def read_template_document(
     doc = await _fetch_doc_or_raise(db, integration, docs_client, access_token, document_id)
 
     body_content = doc.get("body", {}).get("content", [])
-    paragraphs = _extract_paragraphs(body_content)
+    paragraphs, runs = _extract_paragraphs_and_runs(body_content)
     return DocsTemplateResponse(
         document_id=document_id,
         title=str(doc.get("title") or "Untitled Document"),
         paragraphs=paragraphs,
         full_text="\n".join(paragraphs),
+        runs=runs,
     )
 
 
@@ -302,16 +326,19 @@ async def tailor_google_doc(
         ) from exc
 
     new_doc_id = str(copied["id"])
-    requests = [
-        {
-            "replaceAllText": {
-                "containsText": {"text": item.find, "matchCase": True},
-                "replaceText": item.replace,
-            }
-        }
-        for item in payload.replacements
-        if item.find.strip() and item.find != item.replace
-    ]
+    requests: list[dict[str, Any]] = []
+    for item in payload.replacements:
+        find_text = item.find.replace("\r\n", "\n").strip("\n")
+        replace_text = item.replace.replace("\r\n", "\n").strip("\n")
+        if find_text.strip() and find_text != replace_text:
+            requests.append(
+                {
+                    "replaceAllText": {
+                        "containsText": {"text": find_text, "matchCase": True},
+                        "replaceText": replace_text,
+                    }
+                }
+            )
 
     if requests:
         try:

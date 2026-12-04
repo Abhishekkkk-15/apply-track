@@ -16,11 +16,18 @@ class DocsConfigureResponse(BaseModel):
     template_title: str
 
 
+class DocsStyledRun(BaseModel):
+    text: str
+    bold: bool = False
+    italic: bool = False
+
+
 class DocsTemplateResponse(BaseModel):
     document_id: str
     title: str
     paragraphs: list[str]
     full_text: str
+    runs: list[DocsStyledRun] = Field(default_factory=list)
 
 
 class DocsReplacement(BaseModel):

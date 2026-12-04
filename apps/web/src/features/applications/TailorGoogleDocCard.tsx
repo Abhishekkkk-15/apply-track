@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import {
   Check,
@@ -19,9 +19,8 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   generateDocTailorEdits,
   getWebLLMConfig,
-  subscribeWebLLMConfig,
+  saveWebLLMConfig,
   type DocTailorSuggestion,
-  type WebLLMConfig,
 } from "@/lib/ai-client";
 import {
   useFetchDocsTemplate,
@@ -51,17 +50,15 @@ export function TailorGoogleDocCard({
   const fetchTemplate = useFetchDocsTemplate();
   const tailorDoc = useTailorGoogleDoc(applicationId);
 
-  const [llmConfig, setLlmConfig] = useState<WebLLMConfig>(getWebLLMConfig());
+  const [customPrompt, setCustomPrompt] = useState<string>(
+    () => getWebLLMConfig().customSystemPrompt,
+  );
   const [configOpen, setConfigOpen] = useState(false);
   const [docTitle, setDocTitle] = useState(`Resume - ${companyName} - ${roleTitle}`);
   const [edits, setEdits] = useState<EditableEdit[] | null>(null);
   const [tailoringAI, setTailoringAI] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [createdDoc, setCreatedDoc] = useState<DocsTailorResponse | null>(null);
-
-  useEffect(() => {
-    return subscribeWebLLMConfig(setLlmConfig);
-  }, []);
 
   const docsIntegration = integrations?.find((i) => i.provider === "google_docs");
   const isConnected = docsIntegration?.status === "connected";
@@ -72,14 +69,17 @@ export function TailorGoogleDocCard({
     setErrorMsg(null);
     setCreatedDoc(null);
     setTailoringAI(true);
+    const saved = saveWebLLMConfig({ customSystemPrompt: customPrompt });
     try {
       const tpl = await fetchTemplate.mutateAsync(undefined);
       const suggestions = await generateDocTailorEdits({
-        config: llmConfig,
+        config: saved,
         docText: tpl.full_text,
         roleTitle,
         companyName,
         jobDescription,
+        runs: tpl.runs,
+        customSystemPrompt: customPrompt,
       });
       setEdits(suggestions.map((s) => ({ ...s, enabled: true })));
     } catch (err: unknown) {
@@ -159,6 +159,27 @@ export function TailorGoogleDocCard({
         {errorMsg && (
           <div className="mb-4 rounded border border-destructive/30 bg-stitch-red-bg/40 px-3 py-2 text-xs text-stitch-red">
             {errorMsg}
+          </div>
+        )}
+
+        {isConnected && templateId && !createdDoc && (
+          <div className="mb-4 rounded border border-border/60 bg-surface-subtle p-3">
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <label className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                Append System Prompt (Optional)
+              </label>
+              <span className="text-[10px] text-muted-foreground">
+                Preserves Google Docs fonts, bold runs &amp; bullet layout
+              </span>
+            </div>
+            <Textarea
+              rows={2}
+              className="text-xs"
+              placeholder="e.g. Emphasize distributed systems & Go/Kubernetes impact; keep bullets concise and metric-driven; do not modify my Summary section."
+              value={customPrompt}
+              onChange={(e) => setCustomPrompt(e.target.value)}
+              onBlur={() => saveWebLLMConfig({ customSystemPrompt: customPrompt })}
+            />
           </div>
         )}
 

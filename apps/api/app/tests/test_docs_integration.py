@@ -39,7 +39,12 @@ class _FakeDocsClient:
                     {
                         "paragraph": {
                             "elements": [
-                                {"textRun": {"content": "Alex Mercer - Senior Engineer\n"}}
+                                {
+                                    "textRun": {
+                                        "content": "Alex Mercer - Senior Engineer\n",
+                                        "textStyle": {"bold": True},
+                                    }
+                                }
                             ]
                         }
                     },
@@ -150,11 +155,15 @@ async def test_docs_connect_configure_read_tailor_and_disconnect(
     assert cfg_resp.json()["template_document_id"] == "1MasterDocId123"
     assert cfg_resp.json()["template_title"] == "Master Software Resume"
 
-    # Read template paragraphs (body + table cell)
+    # Read template paragraphs (body + table cell) and styled runs
     tpl_resp = await client.get("/api/v1/integrations/docs/template", headers=headers)
     assert tpl_resp.status_code == status.HTTP_200_OK
     assert "Alex Mercer - Senior Engineer" in tpl_resp.json()["paragraphs"]
     assert "Built Python APIs" in tpl_resp.json()["paragraphs"]
+    assert any(
+        r["text"] == "Alex Mercer - Senior Engineer" and r["bold"] is True
+        for r in tpl_resp.json()["runs"]
+    )
 
     # Create job + application
     job_id = (
