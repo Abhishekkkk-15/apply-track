@@ -2,6 +2,7 @@ export interface WebLLMConfig {
   endpoint: string;
   apiKey: string;
   selectedModel: string;
+  availableModels: string[];
 }
 
 export interface InterviewPrepResult {
@@ -12,12 +13,19 @@ export interface InterviewPrepResult {
 }
 
 const STORAGE_KEY = "applytrack_web_llm";
+const LLM_CONFIG_EVENT = "applytrack:llm-config-changed";
 
 export const DEFAULT_WEB_LLM_CONFIG: WebLLMConfig = {
   endpoint: "https://api.openai.com/v1",
   apiKey: "",
   selectedModel: "gpt-4o-mini",
+  availableModels: [],
 };
+
+export function normalizeWebBaseUrl(endpoint: string): string {
+  const cleaned = endpoint.trim().replace(/\/+$/, "");
+  return cleaned || DEFAULT_WEB_LLM_CONFIG.endpoint;
+}
 
 export function getWebLLMConfig(): WebLLMConfig {
   try {
@@ -28,6 +36,7 @@ export function getWebLLMConfig(): WebLLMConfig {
       endpoint: parsed.endpoint || DEFAULT_WEB_LLM_CONFIG.endpoint,
       apiKey: parsed.apiKey || "",
       selectedModel: parsed.selectedModel || DEFAULT_WEB_LLM_CONFIG.selectedModel,
+      availableModels: Array.isArray(parsed.availableModels) ? parsed.availableModels : [],
     };
   } catch {
     return { ...DEFAULT_WEB_LLM_CONFIG };
@@ -39,10 +48,57 @@ export function saveWebLLMConfig(config: Partial<WebLLMConfig>): WebLLMConfig {
   const updated = { ...current, ...config };
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new Event(LLM_CONFIG_EVENT));
+    }
   } catch {
     // Ignore storage quota errors
   }
   return updated;
+}
+
+export function subscribeWebLLMConfig(listener: (config: WebLLMConfig) => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const handler = () => listener(getWebLLMConfig());
+  window.addEventListener(LLM_CONFIG_EVENT, handler);
+  window.addEventListener("storage", handler);
+  return () => {
+    window.removeEventListener(LLM_CONFIG_EVENT, handler);
+    window.removeEventListener("storage", handler);
+  };
+}
+
+export async function fetchWebAvailableModels(
+  endpoint: string,
+  apiKey: string,
+): Promise<string[]> {
+  const base = normalizeWebBaseUrl(endpoint);
+  const url = base.endsWith("/models") ? base : `${base}/models`;
+
+  const headers: Record<string, string> = { Accept: "application/json" };
+  if (apiKey.trim()) {
+    headers.Authorization = `Bearer ${apiKey.trim()}`;
+  }
+
+  const res = await fetch(url, { method: "GET", headers });
+  if (!res.ok) {
+    const errorText = await res.text().catch(() => "");
+    throw new Error(
+      `Failed to fetch models (${res.status} ${res.statusText})${errorText ? `: ${errorText.slice(0, 120)}` : ""}`,
+    );
+  }
+
+  const data = (await res.json()) as any;
+  let models: string[] = [];
+  if (Array.isArray(data?.data)) {
+    models = data.data.map((m: any) => m?.id).filter(Boolean);
+  } else if (Array.isArray(data?.models)) {
+    models = data.models.map((m: any) => m?.name || m?.id).filter(Boolean);
+  } else if (Array.isArray(data)) {
+    models = data.map((m: any) => (typeof m === "string" ? m : m?.id || m?.name)).filter(Boolean);
+  }
+
+  return Array.from(new Set(models)).sort();
 }
 
 export function generateFallbackInterviewPrep(

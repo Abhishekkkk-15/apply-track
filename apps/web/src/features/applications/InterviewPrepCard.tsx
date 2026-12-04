@@ -15,12 +15,12 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import { LLMConfigPanel } from "@/components/shared/LLMConfigPanel";
 import { Spinner } from "@/components/ui/spinner";
 import {
   fetchInterviewPrep,
   getWebLLMConfig,
-  saveWebLLMConfig,
+  subscribeWebLLMConfig,
   type InterviewPrepResult,
   type WebLLMConfig,
 } from "@/lib/ai-client";
@@ -49,6 +49,7 @@ export function InterviewPrepCard({
 
   useEffect(() => {
     setLlmConfig(getWebLLMConfig());
+    return subscribeWebLLMConfig(setLlmConfig);
   }, []);
 
   async function handleGenerate() {
@@ -65,11 +66,6 @@ export function InterviewPrepCard({
     } finally {
       setLoading(false);
     }
-  }
-
-  function handleSaveConfig() {
-    saveWebLLMConfig(llmConfig);
-    setConfigOpen(false);
   }
 
   function formatFullText(data: InterviewPrepResult): string {
@@ -148,45 +144,8 @@ export function InterviewPrepCard({
       <CardContent className="pt-4">
         {/* Inline LLM Config Panel */}
         {configOpen && (
-          <div className="mb-4 rounded border border-border/70 bg-surface-subtle p-3 text-xs">
-            <span className="mb-2 block font-semibold text-foreground">
-              Client AI Endpoint Configuration (Saved Locally in Browser)
-            </span>
-            <div className="grid gap-2.5 sm:grid-cols-3">
-              <div>
-                <label className="mb-1 block text-[10px] text-muted-foreground">Endpoint</label>
-                <Input
-                  className="h-8 text-xs"
-                  placeholder="https://api.openai.com/v1"
-                  value={llmConfig.endpoint}
-                  onChange={(e) => setLlmConfig({ ...llmConfig, endpoint: e.target.value })}
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-[10px] text-muted-foreground">API Key</label>
-                <Input
-                  type="password"
-                  className="h-8 text-xs"
-                  placeholder="sk-..."
-                  value={llmConfig.apiKey}
-                  onChange={(e) => setLlmConfig({ ...llmConfig, apiKey: e.target.value })}
-                />
-              </div>
-              <div>
-                <label className="mb-1 block text-[10px] text-muted-foreground">Model</label>
-                <Input
-                  className="h-8 text-xs"
-                  placeholder="gpt-4o-mini"
-                  value={llmConfig.selectedModel}
-                  onChange={(e) => setLlmConfig({ ...llmConfig, selectedModel: e.target.value })}
-                />
-              </div>
-            </div>
-            <div className="mt-2.5 flex justify-end">
-              <Button size="sm" variant="outline" className="h-7 text-xs" onClick={handleSaveConfig}>
-                Save AI Settings
-              </Button>
-            </div>
+          <div className="mb-4 rounded border border-border/70 bg-surface-subtle p-3">
+            <LLMConfigPanel compact onSaved={() => setConfigOpen(false)} />
           </div>
         )}
 

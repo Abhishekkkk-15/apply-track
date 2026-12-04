@@ -1,5 +1,6 @@
-import { ShieldCheck, SunMoon, User } from "lucide-react";
+import { Cpu, ShieldCheck, SunMoon, User } from "lucide-react";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { LLMConfigPanel } from "@/components/shared/LLMConfigPanel";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCurrentUser } from "@/lib/auth";
 import { ThemeToggle, useTheme } from "@/lib/theme";
@@ -63,6 +64,22 @@ export function SettingsPage() {
                 {theme}
               </span>
             </p>
+          </CardContent>
+        </Card>
+
+        <Card className="border-border/70 shadow-none">
+          <CardHeader className="flex flex-row items-center gap-2.5 border-b border-border/60 pb-3">
+            <Cpu className="size-4 text-stitch-blue" />
+            <CardTitle className="text-xs font-semibold uppercase tracking-wider">
+              AI &amp; OpenAI-Compatible LLM Provider
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="pt-4">
+            <p className="mb-3 text-xs text-muted-foreground">
+              Connect any OpenAI-compatible provider (OpenAI, OpenRouter, Groq, Together, Ollama,
+              vLLM) for AI Interview Prep and Google Docs tailoring.
+            </p>
+            <LLMConfigPanel />
           </CardContent>
         </Card>
 
