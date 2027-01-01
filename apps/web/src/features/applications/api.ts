@@ -40,6 +40,13 @@ export interface ApplicationEventItem {
   occurred_at: string;
 }
 
+export interface StatusHistoryItem {
+  id: string;
+  from_status: string;
+  to_status: string;
+  changed_at: string;
+}
+
 export interface PaginatedApplications {
   items: ApplicationListItem[];
   total: number;
@@ -142,6 +149,14 @@ export function useApplicationEvents(applicationId: string) {
   return useQuery({
     queryKey: ["applications", "events", applicationId],
     queryFn: () => apiRequest<ApplicationEventItem[]>(`/applications/${applicationId}/events`),
+    enabled: Boolean(applicationId),
+  });
+}
+
+export function useApplicationStatusHistory(applicationId: string) {
+  return useQuery({
+    queryKey: ["applications", "status-history", applicationId],
+    queryFn: () => apiRequest<StatusHistoryItem[]>(`/applications/${applicationId}/status-history`),
     enabled: Boolean(applicationId),
   });
 }

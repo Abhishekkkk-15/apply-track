@@ -31,6 +31,7 @@ import { TailorGoogleDocCard } from "./TailorGoogleDocCard";
 import {
   useApplicationDetail,
   useApplicationEvents,
+  useApplicationStatusHistory,
   useCreateReminder,
   useReminders,
   useUpdateApplication,
@@ -41,6 +42,11 @@ export function ApplicationDetailPage() {
   const { applicationId = "" } = useParams();
   const { data: app, isLoading, isError } = useApplicationDetail(applicationId);
   const { data: events } = useApplicationEvents(applicationId);
+  const {
+    data: statusHistory,
+    isLoading: isStatusHistoryLoading,
+    isError: isStatusHistoryError,
+  } = useApplicationStatusHistory(applicationId);
   const { data: allReminders } = useReminders();
   const updateApp = useUpdateApplication(applicationId);
   const createReminder = useCreateReminder(applicationId);
@@ -350,6 +356,44 @@ export function ApplicationDetailPage() {
             companyName={companyName}
             jobDescription={app.job_description}
           />
+
+          <Card className="border-border/70 shadow-none">
+            <CardHeader className="flex flex-row items-center justify-between border-b border-border/60 pb-3">
+              <CardTitle className="text-[15px] font-semibold">
+                Status History
+              </CardTitle>
+              <span className="font-mono text-[11px] text-muted-foreground">
+                {statusHistory?.length ?? 0} Transitions
+              </span>
+            </CardHeader>
+            <CardContent className="pt-5">
+              {isStatusHistoryLoading ? (
+                <p className="text-xs text-muted-foreground">Loading status history...</p>
+              ) : isStatusHistoryError ? (
+                <p className="text-xs text-destructive">Failed to load status history.</p>
+              ) : !statusHistory?.length ? (
+                <p className="text-xs text-muted-foreground">No status changes recorded yet.</p>
+              ) : (
+                <ul className="flex flex-col gap-3">
+                  {statusHistory.map((item) => (
+                    <li
+                      key={item.id}
+                      className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/60 px-3 py-2"
+                    >
+                      <div className="flex items-center gap-2">
+                        <StatusBadge status={item.from_status} />
+                        <span className="text-xs text-muted-foreground">→</span>
+                        <StatusBadge status={item.to_status} />
+                      </div>
+                      <span className="font-mono text-[11px] text-muted-foreground">
+                        {formatDate(item.changed_at)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </CardContent>
+          </Card>
 
           <Card className="border-border/70 shadow-none">
             <CardHeader className="flex flex-row items-center justify-between border-b border-border/60 pb-3">

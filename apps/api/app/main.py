@@ -60,6 +60,7 @@ def get_health_probes() -> tuple[ProbeFn, ProbeFn]:
 def create_app() -> FastAPI:
     """Application factory for the ApplyTrack modular monolith."""
     settings = get_settings()
+    settings.validate_production_security()
     configure_logging(debug=settings.debug)
 
     app = FastAPI(

@@ -11,6 +11,7 @@ from app.modules.applications.schemas import (
     ApplicationCreate,
     ApplicationDetailResponse,
     ApplicationListItem,
+    ApplicationStatusHistoryItem,
     ApplicationUpdate,
     CompanySummary,
     JobSummary,
@@ -35,15 +36,14 @@ def _initial_event_for_status(app_status: str) -> tuple[ApplicationEventType, st
 
 
 async def _get_owned_application(
-    db: AsyncSession, user_id: UUID, application_id: UUID
+    db: AsyncSession, user_id: UUID, application_id: UUID, *, for_update: bool = False
 ) -> Application:
-    app = (
-        await db.execute(
-            select(Application).where(
-                Application.id == application_id, Application.user_id == user_id
-            )
-        )
-    ).scalar_one_or_none()
+    stmt = select(Application).where(
+        Application.id == application_id, Application.user_id == user_id
+    )
+    if for_update:
+        stmt = stmt.with_for_update()
+    app = (await db.execute(stmt)).scalar_one_or_none()
     if app is None:
         raise AppError(
             code="RESOURCE_NOT_FOUND",
@@ -268,7 +268,7 @@ async def update_application(
     *,
     event_source: JobSource | str = JobSource.MANUAL,
 ) -> ApplicationDetailResponse:
-    app = await _get_owned_application(db, user_id, application_id)
+    app = await _get_owned_application(db, user_id, application_id, for_update=True)
     updates = data.model_dump(exclude_unset=True)
     now = utcnow()
     old_status = app.status
@@ -324,10 +324,41 @@ async def get_events_for_application(
     return await list_application_events(db, user_id, application_id)
 
 
+async def get_status_history_for_application(
+    db: AsyncSession, user_id: UUID, application_id: UUID
+) -> list[ApplicationStatusHistoryItem]:
+    await _get_owned_application(db, user_id, application_id)
+    stmt = (
+        select(ApplicationEvent)
+        .where(
+            ApplicationEvent.user_id == user_id,
+            ApplicationEvent.application_id == application_id,
+            ApplicationEvent.event_type == ApplicationEventType.STATUS_CHANGED,
+        )
+        .order_by(ApplicationEvent.occurred_at.desc(), ApplicationEvent.created_at.desc())
+    )
+    events = (await db.execute(stmt)).scalars().all()
+    history: list[ApplicationStatusHistoryItem] = []
+    for ev in events:
+        meta = ev.event_metadata or {}
+        from_status = meta.get("from_status")
+        to_status = meta.get("to_status")
+        if from_status is not None and to_status is not None:
+            history.append(
+                ApplicationStatusHistoryItem(
+                    id=ev.id,
+                    from_status=str(from_status),
+                    to_status=str(to_status),
+                    changed_at=ev.occurred_at,
+                )
+            )
+    return history
+
+
 async def add_manual_event(
     db: AsyncSession, user_id: UUID, application_id: UUID, data: ApplicationEventCreate
 ) -> ApplicationEvent:
-    app = await _get_owned_application(db, user_id, application_id)
+    app = await _get_owned_application(db, user_id, application_id, for_update=True)
     now = utcnow()
     event = build_application_event(
         user_id=user_id,

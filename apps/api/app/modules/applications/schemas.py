@@ -69,3 +69,10 @@ class ApplicationListItem(BaseModel):
 class ApplicationDetailResponse(ApplicationListItem):
     external_reference: str | None
     job_description: str | None = None
+
+
+class ApplicationStatusHistoryItem(BaseModel):
+    id: UUID
+    from_status: str
+    to_status: str
+    changed_at: datetime

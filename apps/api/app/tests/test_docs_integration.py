@@ -1,3 +1,4 @@
+import uuid
 from collections.abc import AsyncGenerator
 from typing import Any
 
@@ -204,7 +205,7 @@ async def test_docs_connect_configure_read_tailor_and_disconnect(
     # Timeline event recorded
     events = (
         await db_session.execute(
-            select(ApplicationEvent).where(ApplicationEvent.application_id == app_id)
+            select(ApplicationEvent).where(ApplicationEvent.application_id == uuid.UUID(app_id))
         )
     ).scalars().all()
     assert any(ev.description == body["document_url"] for ev in events)

@@ -10,6 +10,7 @@ from app.modules.applications.schemas import (
     ApplicationCreate,
     ApplicationDetailResponse,
     ApplicationListItem,
+    ApplicationStatusHistoryItem,
     ApplicationUpdate,
 )
 from app.modules.applications.service import (
@@ -17,6 +18,7 @@ from app.modules.applications.service import (
     create_application,
     get_application_detail,
     get_events_for_application,
+    get_status_history_for_application,
     list_applications,
     update_application,
 )
@@ -93,6 +95,18 @@ async def get_application_events(
 ) -> list[ApplicationEventResponse]:
     events = await get_events_for_application(db, current_user.id, application_id)
     return [ApplicationEventResponse.model_validate(e) for e in events]
+
+
+@router.get(
+    "/{application_id}/status-history",
+    response_model=list[ApplicationStatusHistoryItem],
+)
+async def get_application_status_history(
+    application_id: UUID,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> list[ApplicationStatusHistoryItem]:
+    return await get_status_history_for_application(db, current_user.id, application_id)
 
 
 @router.post(

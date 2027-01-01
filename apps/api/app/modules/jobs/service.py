@@ -132,9 +132,9 @@ async def capture_job(
     application_id: UUID | None = None
     existing_app = (
         await db.execute(
-            select(Application).where(
-                Application.user_id == user_id, Application.job_id == job.id
-            )
+            select(Application)
+            .where(Application.user_id == user_id, Application.job_id == job.id)
+            .with_for_update()
         )
     ).scalar_one_or_none()
 
@@ -173,9 +173,24 @@ async def capture_job(
         else:
             application_id = existing_app.id
             if existing_app.status != ApplicationStatus.APPLIED:
+                old_status = existing_app.status
                 existing_app.status = ApplicationStatus.APPLIED
                 existing_app.applied_at = existing_app.applied_at or now
                 existing_app.last_activity_at = now
+                db.add(
+                    build_application_event(
+                        user_id=user_id,
+                        application_id=existing_app.id,
+                        event_type=ApplicationEventType.STATUS_CHANGED,
+                        title=f"Status changed from {old_status} to {ApplicationStatus.APPLIED}",
+                        source=data.source,
+                        metadata={
+                            "from_status": old_status,
+                            "to_status": str(ApplicationStatus.APPLIED),
+                        },
+                        occurred_at=now,
+                    )
+                )
                 db.add(
                     build_application_event(
                         user_id=user_id,
