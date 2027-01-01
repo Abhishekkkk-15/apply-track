@@ -45,7 +45,6 @@ export function ProfileSettingsTab() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const isPopupMode =
     typeof window !== "undefined" &&
-    window.innerWidth <= 450 &&
     !new URLSearchParams(window.location.search).get("full");
 
   function handleDropzoneClick() {
