@@ -7,14 +7,34 @@ export interface AtsMatchResult {
   missingSkills: string[];
   strengths: string[];
   recommendations: string[];
+  source: "ai" | "heuristic";
 }
 
+export const SKILL_SYNONYMS: Record<string, string> = {
+  k8s: "kubernetes",
+  postgres: "postgresql",
+  golang: "go",
+  js: "javascript",
+  ts: "typescript",
+  "react.js": "react",
+  reactjs: "react",
+  "node.js": "nodejs",
+  "next.js": "nextjs",
+  "vue.js": "vue",
+  vuejs: "vue",
+  csharp: "c#",
+  "amazon web services": "aws",
+  "google cloud": "gcp",
+  cicd: "ci/cd",
+};
+
 export const COMMON_SKILLS: string[] = [
-  "python", "typescript", "javascript", "golang", "go", "java", "rust", "c++", "c#", "ruby", "php", "swift", "kotlin",
-  "fastapi", "django", "flask", "express", "nestjs", "nodejs", "react", "vue", "angular", "nextjs", "svelte",
-  "postgresql", "postgres", "mysql", "mongodb", "redis", "elasticsearch", "sqlite", "cassandra", "dynamodb",
-  "docker", "kubernetes", "k8s", "terraform", "ansible", "helm", "ci/cd", "github actions", "gitlab", "jenkins",
-  "aws", "gcp", "azure", "graphql", "rest", "grpc", "microservices", "kafka", "rabbitmq", "celery", "airflow",
+  "python", "typescript", "ts", "javascript", "js", "golang", "go", "java", "rust", "c++", "c#", "csharp", "ruby", "php", "swift", "kotlin",
+  "fastapi", "django", "flask", "express", "nestjs", "nodejs", "node.js", "react", "react.js", "reactjs", "vue", "vue.js", "angular", "nextjs", "next.js", "svelte",
+  "postgresql", "postgres", "mysql", "mongodb", "redis", "elasticsearch", "sqlite", "cassandra", "dynamodb", "supabase", "prisma", "drizzle",
+  "docker", "kubernetes", "k8s", "terraform", "ansible", "helm", "ci/cd", "cicd", "github actions", "gitlab", "jenkins",
+  "aws", "amazon web services", "gcp", "google cloud", "azure", "graphql", "rest", "grpc", "microservices", "kafka", "rabbitmq", "celery", "airflow",
+  "llm", "rag", "pytorch", "tensorflow", "langchain", "openai", "prometheus", "grafana", "datadog", "snowflake", "spark", "dbt",
   "tailwind", "css", "html", "vite", "webpack", "linux", "git", "sql", "nosql", "agile", "scrum", "tdd"
 ];
 
@@ -23,11 +43,10 @@ export function extractKeywords(text: string): string[] {
   const found: string[] = [];
 
   for (const skill of COMMON_SKILLS) {
-    // Word boundary or non-word check
     const escaped = skill.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const regex = new RegExp(`(?:^|[^a-z0-9_#+])${escaped}(?:$|[^a-z0-9_#+])`, "i");
     if (regex.test(lower)) {
-      found.push(skill);
+      found.push(SKILL_SYNONYMS[skill] ?? skill);
     }
   }
 
@@ -42,6 +61,7 @@ export function computeHeuristicMatch(resumeText: string, jobDescription: string
       missingSkills: [],
       strengths: [],
       recommendations: ["Ensure your resume and the job description are both provided to run an analysis."],
+      source: "heuristic",
     };
   }
 
@@ -55,6 +75,7 @@ export function computeHeuristicMatch(resumeText: string, jobDescription: string
       missingSkills: [],
       strengths: ["Resume contains relevant engineering skills."],
       recommendations: ["Job posting has limited specific keywords; highlight your core architectural strengths."],
+      source: "heuristic",
     };
   }
 
@@ -96,6 +117,7 @@ export function computeHeuristicMatch(resumeText: string, jobDescription: string
     missingSkills,
     strengths,
     recommendations,
+    source: "heuristic",
   };
 }
 
@@ -178,6 +200,7 @@ Analyze ATS keyword match, skills alignment, missing keywords, and provide actio
       missingSkills: Array.isArray(parsed.missingSkills) && parsed.missingSkills.length > 0 ? parsed.missingSkills : heuristic.missingSkills,
       strengths: Array.isArray(parsed.strengths) && parsed.strengths.length > 0 ? parsed.strengths : heuristic.strengths,
       recommendations: Array.isArray(parsed.recommendations) && parsed.recommendations.length > 0 ? parsed.recommendations : heuristic.recommendations,
+      source: "ai",
     };
   } catch {
     return heuristic;

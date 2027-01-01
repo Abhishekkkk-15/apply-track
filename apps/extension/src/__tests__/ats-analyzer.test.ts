@@ -1,5 +1,9 @@
-import { describe, it, expect } from "vitest";
-import { computeHeuristicMatch, extractKeywords } from "../lib/ats-analyzer";
+import { describe, it, expect, vi } from "vitest";
+import {
+  analyzeAtsMatchWithAI,
+  computeHeuristicMatch,
+  extractKeywords,
+} from "../lib/ats-analyzer";
 
 describe("ATS Match Analyzer", () => {
   const sampleResume = `
@@ -49,5 +53,93 @@ Requirements:
     expect(result.score).toBe(0);
     expect(result.matchedSkills).toEqual([]);
     expect(result.missingSkills).toEqual([]);
+    expect(result.source).toBe("heuristic");
+  });
+
+  it("normalizes skill synonyms (k8s, postgres, golang) without duplicates", () => {
+    const resume = "Built microservices in Golang with Postgres and K8s.";
+    const jd = "Looking for Go, PostgreSQL, and Kubernetes experience.";
+    const result = computeHeuristicMatch(resume, jd);
+
+    expect(result.matchedSkills).toEqual(["go", "kubernetes", "postgresql"]);
+    expect(result.missingSkills).toEqual([]);
+    expect(result.score).toBe(98);
+    expect(result.source).toBe("heuristic");
+  });
+
+  it("reports source='ai' on valid LLM response and falls back to 'heuristic' on invalid JSON", async () => {
+    vi.restoreAllMocks();
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        choices: [
+          {
+            message: {
+              content: JSON.stringify({
+                score: 91,
+                matchedSkills: ["python", "fastapi"],
+                missingSkills: ["terraform"],
+                strengths: ["Strong backend fit"],
+                recommendations: ["Mention Terraform"],
+              }),
+            },
+          },
+        ],
+      }),
+    } as any);
+
+    const aiRes = await analyzeAtsMatchWithAI({
+      llmConfig: {
+        endpoint: "https://api.openai.com/v1",
+        apiKey: "sk-test",
+        selectedModel: "gpt-4o-mini",
+        availableModels: [],
+      },
+      userProfile: {
+        fullName: "Alex",
+        email: "a@b.com",
+        phone: "",
+        location: "",
+        linkedinUrl: "",
+        githubUrl: "",
+        portfolioUrl: "",
+        currentTitle: "",
+        yearsOfExperience: "",
+        resumeText: sampleResume,
+        customNotes: "",
+      },
+      jobDescription: sampleJobDescription,
+    });
+    expect(aiRes.source).toBe("ai");
+    expect(aiRes.score).toBe(91);
+
+    globalThis.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({ choices: [{ message: { content: "not-json" } }] }),
+    } as any);
+
+    const fallbackRes = await analyzeAtsMatchWithAI({
+      llmConfig: {
+        endpoint: "https://api.openai.com/v1",
+        apiKey: "sk-test",
+        selectedModel: "gpt-4o-mini",
+        availableModels: [],
+      },
+      userProfile: {
+        fullName: "Alex",
+        email: "a@b.com",
+        phone: "",
+        location: "",
+        linkedinUrl: "",
+        githubUrl: "",
+        portfolioUrl: "",
+        currentTitle: "",
+        yearsOfExperience: "",
+        resumeText: sampleResume,
+        customNotes: "",
+      },
+      jobDescription: sampleJobDescription,
+    });
+    expect(fallbackRes.source).toBe("heuristic");
   });
 });

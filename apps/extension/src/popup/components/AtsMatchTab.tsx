@@ -102,9 +102,14 @@ export function AtsMatchTab({ currentJob, onGoToSettings }: AtsMatchTabProps) {
               <span className="at-score-caption">ATS Match</span>
             </div>
             <div className="at-score-summary">
-              <span className="at-card-title">
-                {result.score >= 75 ? "Strong Candidate Match" : result.score >= 50 ? "Moderate Match" : "Significant Skill Gaps"}
-              </span>
+              <div className="at-card-header" style={{ marginBottom: 2 }}>
+                <span className="at-card-title">
+                  {result.score >= 75 ? "Strong Candidate Match" : result.score >= 50 ? "Moderate Match" : "Significant Skill Gaps"}
+                </span>
+                <span className={result.source === "ai" ? "at-tag at-tag-purple" : "at-tag at-tag-muted"}>
+                  {result.source === "ai" ? "AI Analysis" : "Local Heuristic"}
+                </span>
+              </div>
               <p className="at-card-desc">
                 {result.score >= 75
                   ? "Your resume strongly reflects the core skills required for this position."
