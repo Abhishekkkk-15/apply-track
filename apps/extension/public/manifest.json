@@ -3,7 +3,7 @@
   "name": "ApplyTrack Job Capture",
   "version": "0.1.0",
   "description": "Capture job listings from any website into ApplyTrack.",
-  "permissions": ["activeTab", "storage"],
+  "permissions": ["activeTab", "scripting", "storage"],
   "host_permissions": ["http://localhost:8000/*", "https://*/*"],
   "action": {
     "default_popup": "popup.html",

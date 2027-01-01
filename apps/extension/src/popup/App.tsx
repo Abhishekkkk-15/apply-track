@@ -42,13 +42,29 @@ export function App() {
         setScanning(false);
         return;
       }
-      chrome.tabs.sendMessage(tabId, { type: "EXTRACT_JOB" }, (resp) => {
-        setScanning(false);
-        if (chrome.runtime.lastError || !resp?.ok) {
-          return;
-        }
-        setJob(resp.job as ExtractedJob);
-      });
+      const extract = (retried = false) => {
+        chrome.tabs.sendMessage(tabId, { type: "EXTRACT_JOB" }, (resp) => {
+          if (chrome.runtime.lastError && !retried && chrome.scripting?.executeScript) {
+            chrome.scripting.executeScript(
+              { target: { tabId }, files: ["content.js"] },
+              () => {
+                if (chrome.runtime.lastError) {
+                  setScanning(false);
+                  return;
+                }
+                extract(true);
+              },
+            );
+            return;
+          }
+          setScanning(false);
+          if (chrome.runtime.lastError || !resp?.ok) {
+            return;
+          }
+          setJob(resp.job as ExtractedJob);
+        });
+      };
+      extract();
     });
   }, []);
 
